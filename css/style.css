@@ -1,19 +1,20 @@
 /* =========================================================================
    Nexus CAD Studio | site styles
    2026 design system: precise and technical. Indigo linework and cyan from
-   the logo, on drafting white. Sofia Pro for all text (Adobe Fonts, see
-   below), JetBrains Mono for prices, references and technical specs.
+   the logo, on drafting white. Poppins for all text, JetBrains Mono for prices, references and technical specs.
    The "2026 REDESIGN" block at the end of this file restyles the shared
    components; the sections in between are the original component styles.
    ========================================================================= */
 
-/* Sofia Pro is a commercial font licensed through Adobe Fonts: it may not be
-   self-hosted. To turn it on, make a web project for Sofia Pro on
-   fonts.adobe.com and put its CSS link in the line below (remove the comment
-   markers). Until then the site uses Figtree, a free look-alike (SIL OFL).
-   @import url("https://use.typekit.net/XXXXXXX.css");                        */
-@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 300 900; font-display: swap; src: url(../fonts/figtree-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'Figtree'; font-style: italic; font-weight: 300 900; font-display: swap; src: url(../fonts/figtree-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Poppins (SIL Open Font License, fonts/OFL-Poppins.txt): Latin subsets, one file per weight;
+   browsers download only the weights a page uses. */
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 300; font-display: swap; src: url(../fonts/poppins-300.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/poppins-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/poppins-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/poppins-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/poppins-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 800; font-display: swap; src: url(../fonts/poppins-800.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/poppins-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(../fonts/jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 
@@ -52,7 +53,7 @@
     --blue-text: #2e3192;
 
     /* Type */
-    --font-brand: 'sofia-pro', 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --font-brand: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
     --serif: var(--font-brand);   /* headings (the name is historical) */
     --sans: var(--font-brand);    /* body */
     --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -2131,7 +2132,7 @@ html:not([lang="en"]) .article-lang-note { display: block; }
 }
 
 /* Header: the menu folds into the ☰ button below 1080px */
-@media (max-width: 1240px) {
+@media (max-width: 1300px) {
     .menu-toggle { display: block; }
     .site-nav {
         position: fixed; inset: var(--header-h) 0 auto 0;
@@ -3191,7 +3192,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--indigo); box-sha
 .marquee { background: var(--navy); color: #c9cee6; padding: 16px 0; border-top: 1px solid var(--navy-2); }
 .marquee li { font-family: var(--mono); font-style: normal; font-size: .95rem; font-weight: 500; letter-spacing: .02em; }
 .marquee li::after { content: '+'; color: var(--cyan); font-size: 1rem; }
-@media (min-width: 1241px) and (max-width: 1420px) {
+@media (min-width: 1301px) and (max-width: 1440px) {
     .site-nav a:not(.nav-cta) { padding-left: 9px; padding-right: 9px; font-size: .9rem; }
     .header-tools { gap: 6px; }
     .brand-text { font-size: 1.05rem; }

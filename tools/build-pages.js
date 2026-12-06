@@ -24,7 +24,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://nexuscadstudio.github.io/';
 const WHATSAPP = '254708639473';
-const CSS_V = 'css/style.css?v=48';
+const CSS_V = 'css/style.css?v=49';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const written = {};   // every page built in this run, for the translation list at the end
@@ -300,7 +300,8 @@ function head({ title, description, url, image, type, jsonld, article }) {
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="preload" href="../fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../${CSS_V}">
     <script>
         document.documentElement.classList.add('js');
@@ -2442,7 +2443,7 @@ function wantedTranslations() {
             addFile(DATA.test(rel.split('?')[0]) ? rel.split('?')[0] : rel);   // data files are looked up without ?v= (sw.js)
         }
     });
-    ['fonts/figtree-latin.woff2', 'fonts/jetbrains-mono-latin.woff2', 'images/logo-mark.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.svg'].forEach(addFile);
+    ['fonts/poppins-400.woff2', 'fonts/poppins-500.woff2', 'fonts/poppins-600.woff2', 'fonts/jetbrains-mono-latin.woff2', 'images/logo-mark.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.svg'].forEach(addFile);
     const hash = require('crypto').createHash('sha1');
     list.forEach((u) => hash.update(u + '\n'));
     files.filter((f) => !/\.html$/.test(f) && !DATA.test(f)).forEach((f) => hash.update(fs.readFileSync(path.join(ROOT, f))));   // data changes often and is fetched fresh anyway

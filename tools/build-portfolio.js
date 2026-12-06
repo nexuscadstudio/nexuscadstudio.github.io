@@ -12,7 +12,8 @@ const path = require('path');
 const vm = require('vm');
 
 // The site's own fonts, embedded so the document looks the same everywhere (no Google Fonts needed)
-const SITE_FONTS = [['Figtree', 'figtree-latin.woff2', '300 900'], ['JetBrains Mono', 'jetbrains-mono-latin.woff2', '100 800']]
+const SITE_FONTS = [[300, 'poppins-300'], [400, 'poppins-400'], [500, 'poppins-500'], [600, 'poppins-600'], [700, 'poppins-700'], [800, 'poppins-800']]
+    .map(([w, file]) => ['Poppins', file + '.woff2', String(w)]).concat([['JetBrains Mono', 'jetbrains-mono-latin.woff2', '100 800']])
     .map(([f, file, w]) => `@font-face { font-family: '${f}'; font-weight: ${w}; src: url(data:font/woff2;base64,${require('fs').readFileSync(require('path').join(__dirname, '..', 'fonts', file)).toString('base64')}) format('woff2'); }`).join('\n');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -73,9 +74,9 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${SITE_FON
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Figtree', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 9.5pt; line-height: 1.45; letter-spacing: -0.005em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 9.5pt; line-height: 1.45; letter-spacing: -0.005em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .ic { width: 1em; height: 1em; }
-h1, h2, h3, b.serif { font-family: 'Figtree', Georgia, 'Times New Roman', serif; font-weight: 600; }
+h1, h2, h3, b.serif { font-family: 'Poppins', Georgia, 'Times New Roman', serif; font-weight: 600; }
 .page { width: 210mm; height: 297mm; padding: 16mm 16mm 20mm; position: relative; overflow: hidden; page-break-after: always; }
 .pfoot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7b8199; border-top: 1px solid #e3e5ef; padding-top: 3mm; }
 .kicker { font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #2e3192; }
@@ -91,8 +92,8 @@ h2 em { color: #2e3192; }
 .cover-inner { position: relative; z-index: 1; height: 100%; padding: 22mm 18mm; display: flex; flex-direction: column; }
 .brand { display: flex; align-items: center; gap: 4mm; }
 .mark img { width: 78%; height: 78%; object-fit: contain; }
-.mark { width: 13mm; height: 13mm; border-radius: 3.5mm; display: grid; place-items: center; background: #fff; color: #0c0f2e; font: 600 15pt 'Figtree', sans-serif; }
-.brand b { display: block; font: 600 14pt 'Figtree', sans-serif; }
+.mark { width: 13mm; height: 13mm; border-radius: 3.5mm; display: grid; place-items: center; background: #fff; color: #0c0f2e; font: 600 15pt 'Poppins', sans-serif; }
+.brand b { display: block; font: 600 14pt 'Poppins', sans-serif; }
 .brand small { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .cover-main { flex: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 10mm; align-items: center; }
 .cover-main .tag { display: inline-block; padding: 1.5mm 4mm; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: 8.5pt; font-weight: 600; }
@@ -101,7 +102,7 @@ h2 em { color: #2e3192; }
 .cover-main .sub { margin-top: 5mm; font-size: 13pt; color: rgba(255,255,255,.85); }
 .cover-main .tl { margin-top: 2mm; color: #00a3e0; font-weight: 600; font-size: 10pt; }
 .photo { width: 100%; aspect-ratio: 2/3; border-radius: 6mm; object-fit: cover; box-shadow: 0 10mm 25mm rgba(0,0,0,.4); border: 2mm solid rgba(255,255,255,.9); }
-.photo-ph { width: 100%; aspect-ratio: 2/3; border-radius: 6mm; background: linear-gradient(135deg,#1b1e4b,#0c0f2e); display: grid; place-items: center; font: 600 40pt 'Figtree', sans-serif; color: #00a3e0; }
+.photo-ph { width: 100%; aspect-ratio: 2/3; border-radius: 6mm; background: linear-gradient(135deg,#1b1e4b,#0c0f2e); display: grid; place-items: center; font: 600 40pt 'Poppins', sans-serif; color: #00a3e0; }
 .cover-contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 9pt; }
 .cover-contact div { padding: 3.5mm 4mm; border-radius: 3mm; background: rgba(255,255,255,.07); }
 .cover-contact span { display: block; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: #00a3e0; font-weight: 700; }
@@ -133,7 +134,7 @@ h4 { font-size: 8pt; font-weight: 700; letter-spacing: .14em; text-transform: up
 .pmedia.cover { position: relative; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; gap: 4mm; padding: 7mm; }
 .pmedia.cover::after { content: ''; position: absolute; right: -14mm; top: -14mm; width: 50mm; height: 50mm; border-radius: 50%; border: 7mm solid rgba(255,255,255,.12); }
 .cicon { width: 13mm; height: 13mm; border-radius: 3.5mm; display: grid; place-items: center; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3); font-size: 18pt; }
-.pmedia.cover b { font: 600 17pt/1.15 'Figtree', sans-serif; }
+.pmedia.cover b { font: 600 17pt/1.15 'Poppins', sans-serif; }
 .pmedia.imgs { display: grid; gap: 2mm; }
 .pmedia.imgs img { width: 100%; height: 100%; object-fit: cover; border-radius: 2mm; min-height: 0; }
 .pmedia.imgs.n2 { grid-template-rows: 1fr 1fr; }
@@ -150,7 +151,7 @@ h4 { font-size: 8pt; font-weight: 700; letter-spacing: .14em; text-transform: up
 /* services */
 .svc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm; }
 .svc div { padding: 4.5mm 5mm; border-radius: 3.5mm; border: 1px solid #e3e5ef; }
-.svc b { font: 600 12pt 'Figtree', sans-serif; color: #0c0f2e; }
+.svc b { font: 600 12pt 'Poppins', sans-serif; color: #0c0f2e; }
 .svc p { color: #4c5470; font-size: 9pt; margin-top: 1mm; }
 .svc em { display: block; margin-top: 2mm; font-style: normal; font-weight: 700; color: #137a49; font-size: 9.5pt; }
 .cta { margin-top: 8mm; padding: 8mm; border-radius: 5mm; background: #0c0f2e; color: #fff; display: grid; grid-template-columns: 1.2fr 1fr; gap: 6mm; align-items: center; }

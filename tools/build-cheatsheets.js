@@ -11,7 +11,8 @@ const fs = require('fs');
 const path = require('path');
 
 // The site's own fonts, embedded so the document looks the same everywhere (no Google Fonts needed)
-const SITE_FONTS = [['Figtree', 'figtree-latin.woff2', '300 900'], ['JetBrains Mono', 'jetbrains-mono-latin.woff2', '100 800']]
+const SITE_FONTS = [[300, 'poppins-300'], [400, 'poppins-400'], [500, 'poppins-500'], [600, 'poppins-600'], [700, 'poppins-700'], [800, 'poppins-800']]
+    .map(([w, file]) => ['Poppins', file + '.woff2', String(w)]).concat([['JetBrains Mono', 'jetbrains-mono-latin.woff2', '100 800']])
     .map(([f, file, w]) => `@font-face { font-family: '${f}'; font-weight: ${w}; src: url(data:font/woff2;base64,${require('fs').readFileSync(require('path').join(__dirname, '..', 'fonts', file)).toString('base64')}) format('woff2'); }`).join('\n');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -58,13 +59,13 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${SITE_FON
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Figtree', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 8.6pt; background: #f6f1e7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 8.6pt; background: #f6f1e7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { width: 210mm; height: 296.5mm; overflow: hidden; padding: 8mm; display: flex; flex-direction: column; gap: 4mm; }
 header { flex: none; background: #0c0f2e; color: #fff; border-radius: 5mm; padding: 7mm 8mm; display: flex; gap: 6mm; align-items: center; position: relative; overflow: hidden; }
 header::after { content: ''; position: absolute; right: -24mm; top: -26mm; width: 70mm; height: 70mm; border-radius: 50%; background: #7457f2; opacity: .35; filter: blur(8mm); }
 .mark img { width: 78%; height: 78%; object-fit: contain; }
-.mark { flex: none; width: 15mm; height: 15mm; border-radius: 4mm; display: grid; place-items: center; background: #fff; color: #0c0f2e; font: 600 16pt 'Figtree', sans-serif; }
-h1 { font: 600 21pt/1.08 'Figtree', sans-serif; letter-spacing: -.01em; }
+.mark { flex: none; width: 15mm; height: 15mm; border-radius: 4mm; display: grid; place-items: center; background: #fff; color: #0c0f2e; font: 600 16pt 'Poppins', sans-serif; }
+h1 { font: 600 21pt/1.08 'Poppins', sans-serif; letter-spacing: -.01em; }
 h1 em { font-style: normal; color: #00a3e0; }
 .sub { margin-top: 1.5mm; color: rgba(255,255,255,.75); }
 .how { position: relative; z-index: 1; margin-left: auto; max-width: 62mm; padding: 3mm 4mm; border-radius: 3mm; background: rgba(255,255,255,.08); border: 1px solid rgba(0,163,224,.5); line-height: 1.45; }
@@ -77,7 +78,7 @@ h2 span { width: 3mm; height: 3mm; border-radius: 50%; }
 table { width: 100%; border-collapse: collapse; }
 td { padding: .45mm 0; vertical-align: middle; color: #2a3250; }
 td.k { width: 27mm; padding-right: 2mm; }
-kbd { display: inline-block; min-width: 9mm; padding: .5mm 2mm; border-radius: 1.5mm; color: #fff; font: 700 7.6pt 'Figtree', sans-serif; text-align: center; white-space: nowrap; }
+kbd { display: inline-block; min-width: 9mm; padding: .5mm 2mm; border-radius: 1.5mm; color: #fff; font: 700 7.6pt 'Poppins', sans-serif; text-align: center; white-space: nowrap; }
 footer { flex: none; display: flex; justify-content: space-between; gap: 4mm; padding: 0 2mm; font-size: 7.8pt; color: #4c5470; }
 footer b { color: #0c0f2e; }
 </style></head><body><div class="page">

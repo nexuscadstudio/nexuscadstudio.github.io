@@ -11,7 +11,8 @@ const path = require('path');
 const vm = require('vm');
 
 // The site's own fonts, embedded so the document looks the same everywhere (no Google Fonts needed)
-const SITE_FONTS = [['Figtree', 'figtree-latin.woff2', '300 900'], ['JetBrains Mono', 'jetbrains-mono-latin.woff2', '100 800']]
+const SITE_FONTS = [[300, 'poppins-300'], [400, 'poppins-400'], [500, 'poppins-500'], [600, 'poppins-600'], [700, 'poppins-700'], [800, 'poppins-800']]
+    .map(([w, file]) => ['Poppins', file + '.woff2', String(w)]).concat([['JetBrains Mono', 'jetbrains-mono-latin.woff2', '100 800']])
     .map(([f, file, w]) => `@font-face { font-family: '${f}'; font-weight: ${w}; src: url(data:font/woff2;base64,${require('fs').readFileSync(require('path').join(__dirname, '..', 'fonts', file)).toString('base64')}) format('woff2'); }`).join('\n');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -46,16 +47,16 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${SITE_FON
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Figtree', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { width: 210mm; min-height: 297mm; display: flex; flex-direction: column; }
 header { flex: none; background: #0c0f2e; color: #fff; padding: 11mm 16mm 8mm; position: relative; overflow: hidden; }
 footer { flex: none; }
 header::after { content: ''; position: absolute; right: -30mm; top: -30mm; width: 90mm; height: 90mm; border-radius: 50%; background: linear-gradient(135deg, #00a3e0, #2e3192); opacity: .9; }
 .brand { display: flex; align-items: center; gap: 4mm; position: relative; z-index: 1; }
 .brand img { width: 13mm; height: 13mm; object-fit: contain; background: #fff; border-radius: 3mm; padding: 1.6mm; box-sizing: border-box; }
-.brand b { display: block; font-family: 'Figtree', Georgia, 'Times New Roman', serif; font-size: 15pt; }
+.brand b { display: block; font-family: 'Poppins', Georgia, 'Times New Roman', serif; font-size: 15pt; }
 .brand small { letter-spacing: .14em; text-transform: uppercase; font-size: 7.5pt; opacity: .75; }
-h1 { position: relative; z-index: 1; margin-top: 6mm; font-family: 'Figtree', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 30pt; letter-spacing: -.01em; }
+h1 { position: relative; z-index: 1; margin-top: 6mm; font-family: 'Poppins', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 30pt; letter-spacing: -.01em; }
 h1 em { color: #00a3e0; }
 .lede { position: relative; z-index: 1; margin-top: 2mm; max-width: 130mm; line-height: 1.5; color: rgba(255,255,255,.8); }
 main { flex: 1; padding: 6mm 16mm 0; }

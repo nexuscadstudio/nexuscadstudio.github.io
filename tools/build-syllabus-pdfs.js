@@ -26,7 +26,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'pdfs', 'syllabus');
 const HASHES = path.join(OUT, 'versions.json');
 const SITE = 'https://nexuscadstudio.github.io/';
-const DESIGN = '3';   // 3: green table layout   // bump to rebuild every PDF after changing the layout below
+const DESIGN = '4';   // 4: Poppins, Nexus palette   // bump to rebuild every PDF after changing the layout below
 const BG = '#e8f4ec';   // page background (soft green)
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const font = (f) => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'fonts', f)).toString('base64');
@@ -48,8 +48,18 @@ function html(c, pageUrl) {
     // Topics of a session: group headings in bold, topics separated by dots, so each session fits one table row
     const cell = (s) => s.groups.map((g) => `<p>${g.h ? `<b>${esc(g.h)}:</b> ` : ''}${g.items.map(esc).join(' · ')}</p>`).join('');
     return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(c.name)} training syllabus</title><style>
-@font-face { font-family: Jakarta; src: url(${font('figtree-latin.woff2')}) format('woff2'); font-weight: 300 900; }
-@font-face { font-family: Fraunces; src: url(${font('figtree-latin.woff2')}) format('woff2'); font-weight: 300 900; }
+@font-face { font-family: Jakarta; src: url(${font('poppins-300.woff2')}) format('woff2'); font-weight: 300; }
+@font-face { font-family: Jakarta; src: url(${font('poppins-400.woff2')}) format('woff2'); font-weight: 400; }
+@font-face { font-family: Jakarta; src: url(${font('poppins-500.woff2')}) format('woff2'); font-weight: 500; }
+@font-face { font-family: Jakarta; src: url(${font('poppins-600.woff2')}) format('woff2'); font-weight: 600; }
+@font-face { font-family: Jakarta; src: url(${font('poppins-700.woff2')}) format('woff2'); font-weight: 700; }
+@font-face { font-family: Jakarta; src: url(${font('poppins-800.woff2')}) format('woff2'); font-weight: 800; }
+@font-face { font-family: Fraunces; src: url(${font('poppins-300.woff2')}) format('woff2'); font-weight: 300; }
+@font-face { font-family: Fraunces; src: url(${font('poppins-400.woff2')}) format('woff2'); font-weight: 400; }
+@font-face { font-family: Fraunces; src: url(${font('poppins-500.woff2')}) format('woff2'); font-weight: 500; }
+@font-face { font-family: Fraunces; src: url(${font('poppins-600.woff2')}) format('woff2'); font-weight: 600; }
+@font-face { font-family: Fraunces; src: url(${font('poppins-700.woff2')}) format('woff2'); font-weight: 700; }
+@font-face { font-family: Fraunces; src: url(${font('poppins-800.woff2')}) format('woff2'); font-weight: 800; }
 @page { size: A4; margin: 14mm 0 16mm; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { background: ${BG}; }

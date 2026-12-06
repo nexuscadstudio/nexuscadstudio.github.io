@@ -17,8 +17,8 @@
     const imgCache = {};
 
     const fonts = Promise.all([
-        new FontFace('Fraunces', 'url(../fonts/figtree-latin.woff2)', { weight: '300 900' }).load(),
-        new FontFace('Jakarta', 'url(../fonts/figtree-latin.woff2)', { weight: '300 900' }).load()
+        ...[['Fraunces', 600]].concat([500, 600, 700, 800].map((w) => ['Jakarta', w]))   // Poppins under the names the drawing code uses
+            .map(([name, w]) => new FontFace(name, 'url(../fonts/poppins-' + w + '.woff2)', { weight: String(w) }).load())
     ]).then((f) => f.forEach((x) => document.fonts.add(x))).catch(() => { /* system fonts */ });
 
     function loadImg(src) {
