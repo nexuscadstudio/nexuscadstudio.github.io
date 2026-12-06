@@ -1,0 +1,270 @@
+<!-- Simba Corp Graduate Engineer Trainee prep guide: the content of pdfs/simba-corp-prep-guide.pdf.
+     Build the PDF with:  node tools/build-simba-guide.js
+     Maths: <i> for variables, <sub>/<sup>, and <span class="frac"><span>top</span><span>bottom</span></span> for fractions. -->
+<header class="doc-head">
+    <p class="kicker">Interview &amp; written test prep</p>
+    <h1>Simba Corp Graduate Engineer Trainee</h1>
+    <p class="lede">Interview &amp; Written Prep Guide</p>
+</header>
+
+<h2>Schedule &amp; important information</h2>
+<table class="info">
+    <tr><th>Date</th><td>Friday, 2nd October 2026</td></tr>
+    <tr><th>Written test</th><td>Be seated by 9:00 AM</td></tr>
+    <tr><th>Individual interview</th><td>11:30 AM – 12:00 PM (Candidate #6)</td></tr>
+    <tr><th>Venue</th><td>University Main Campus Engineering Boardroom</td></tr>
+    <tr><th>Requirements</th><td>Original stamped and signed academic transcripts</td></tr>
+</table>
+
+<h2 class="part"><span>Part 1</span> Core technical review &amp; high-yield principles</h2>
+
+<h3>1. Internal Combustion Engines (ICE) &amp; Thermodynamics</h3>
+<ul>
+    <li><b>Four-stroke operating cycles:</b>
+        <ul>
+            <li><b>Otto cycle:</b> constant-volume heat addition, with isentropic compression and expansion (<span class="m"><i>PV</i><sup><i>k</i></sup> = <i>C</i></span>). Thermal efficiency:
+                <span class="eq"><i>η</i> = 1 − <span class="frac"><span>1</span><span><i>r</i><sup><i>γ</i> − 1</sup></span></span></span>
+                where <i>r</i> is the compression ratio (typically 8:1 to 12:1).</li>
+            <li><b>Diesel cycle:</b> constant-pressure heat addition. Higher compression ratios (15:1 to 22:1) yield higher thermal efficiency due to self-ignition operation.</li>
+            <li><b>Dual / Sabathé cycle:</b> best represents modern high-speed diesel engines with common-rail direct injection, combining constant-volume and constant-pressure heat addition.</li>
+        </ul>
+    </li>
+    <li><b>Valvetrain dynamics &amp; breathing:</b>
+        <ul>
+            <li><b>Valve overlap:</b> the period during which both intake and exhaust valves remain open around TDC, using the inertia of the exhaust gas column for scavenging and exhaust cooling.</li>
+            <li><b>Volumetric efficiency (<i>η</i><sub>v</sub>):</b> ratio of the actual air mass inducted to the theoretical swept-volume displacement at ambient conditions. Maximised with turbocharging, variable valve timing (VVT) and tuned intake runners.</li>
+        </ul>
+    </li>
+    <li><b>Fuel injection &amp; combustion phenomena:</b>
+        <ul>
+            <li><b>Knock / pre-ignition (SI engines):</b> uncontrolled auto-ignition of unburned end-gas ahead of the spark flame front, caused by high compression temperatures, excessive spark advance or low-octane fuel.</li>
+            <li><b>Diesel knock (CI engines):</b> an excessively long ignition delay leads to sudden ignition of a large accumulated fuel mass, causing a rapid rate of pressure rise (<span class="m"><i>dP</i>/<i>dt</i></span>).</li>
+            <li><b>Common Rail Direct Injection (CRDI):</b> a high-pressure accumulator rail (1,600 to 2,500+ bar) enabling precise multi-stage injection (pilot, main, post) to minimise noise, vibration and emissions.</li>
+        </ul>
+    </li>
+</ul>
+
+<h3>2. Automotive Chassis, Powertrain &amp; Dynamics</h3>
+<ul>
+    <li><b>Transmission systems:</b>
+        <ul>
+            <li><b>Manual &amp; dual-clutch (DCT):</b> a DCT uses two concentric input shafts (odd and even gear sets) with dual wet/dry clutches to shift with minimal torque interruption.</li>
+            <li><b>Planetary automatic (AT):</b> hydrodynamic torque converter with a lock-up clutch, coupled to epicyclic planetary gearsets actuated by hydraulic clutches and brake bands.</li>
+            <li><b>Continuously Variable Transmission (CVT):</b> push-belt or steel chain running across variable-width conical pulleys for seamless, stepless ratio change.</li>
+        </ul>
+    </li>
+    <li><b>Differential &amp; final drive:</b>
+        <ul>
+            <li><b>Open differential:</b> splits torque equally (50/50) between the driven wheels while allowing different rotational speeds:
+                <span class="eq"><i>N</i><sub>cage</sub> = <span class="frac"><span><i>N</i><sub>left</sub> + <i>N</i><sub>right</sub></span><span>2</span></span></span>
+                If one wheel loses traction, total drive torque is limited by the slipping wheel.</li>
+            <li><b>Limited-slip differential (LSD) / torque vectoring:</b> uses clutch packs, Torsen gearing or electronic braking to send available torque to the wheel with more grip.</li>
+        </ul>
+    </li>
+    <li><b>Steering &amp; wheel alignment:</b>
+        <ul>
+            <li><b>Ackermann steering:</b> geometry that turns the inner wheel at a sharper angle than the outer wheel when cornering, to prevent tyre scrubbing:
+                <span class="eq">cot <i>θ</i><sub>outer</sub> − cot <i>θ</i><sub>inner</sub> = <span class="frac"><span>track</span><span>wheelbase</span></span></span></li>
+            <li><b>Caster:</b> backward tilt of the steering axis (positive caster) gives directional stability and a self-centring return force.</li>
+            <li><b>Camber:</b> inclination of the wheel's vertical axis relative to the ground, optimising the cornering contact patch.</li>
+            <li><b>Toe:</b> inward (toe-in) or outward (toe-out) alignment of the tyres relative to the vehicle centreline.</li>
+        </ul>
+    </li>
+</ul>
+
+<h3>3. Electric Vehicles (EV) &amp; Electrification</h3>
+<ul>
+    <li><b>Traction motors:</b>
+        <ul>
+            <li><b>Permanent Magnet Synchronous Motors (PMSM):</b> high power density and excellent efficiency across variable speed ranges, ideal for urban and stop-and-go driving.</li>
+            <li><b>AC induction motors (IM):</b> robust, lower manufacturing cost, no rare-earth materials, and zero drag losses when coasting unpowered.</li>
+        </ul>
+    </li>
+    <li><b>Battery technology &amp; BMS:</b>
+        <ul>
+            <li><b>Chemistries:</b> Lithium Iron Phosphate (LFP) offers superior thermal stability and long cycle life; Nickel Manganese Cobalt (NMC) gives higher gravimetric and volumetric energy density.</li>
+            <li><b>Battery Management System (BMS):</b> monitors State of Charge (SoC), State of Health (SoH) and cell temperatures, controls cell balancing, and oversees safety interlocks such as the High-Voltage Interlock Loop (HVIL).</li>
+        </ul>
+    </li>
+    <li><b>Power electronics:</b>
+        <ul>
+            <li><b>Inverter:</b> converts DC from the battery pack into three-phase, variable-frequency AC using PWM and high-speed SiC or IGBT switches.</li>
+            <li><b>DC–DC converter:</b> steps the high traction voltage (400 V / 800 V) down to the standard 12 V auxiliary supply.</li>
+            <li><b>Regenerative braking:</b> runs the motor as a generator during deceleration, turning kinetic energy into electrical energy stored back in the battery.</li>
+        </ul>
+    </li>
+</ul>
+
+<h3>4. Mechanics, Fluids &amp; Heat Transfer</h3>
+<ul>
+    <li><b>Mechanics of materials:</b>
+        <ul>
+            <li><b>Normal stress:</b> <span class="eq"><i>σ</i> = <span class="frac"><span><i>P</i></span><span><i>A</i></span></span></span></li>
+            <li><b>Shear stress:</b> <span class="eq"><i>τ</i> = <span class="frac"><span><i>V</i> · <i>Q</i></span><span><i>I</i> · <i>t</i></span></span></span></li>
+            <li><b>Torsion formula:</b> <span class="eq"><span class="frac"><span><i>T</i></span><span><i>J</i></span></span> = <span class="frac"><span><i>τ</i></span><span><i>r</i></span></span> = <span class="frac"><span><i>G</i> · <i>θ</i></span><span><i>L</i></span></span></span><br>
+                Maximum shear stress in a solid circular shaft: <span class="eq"><i>τ</i><sub>max</sub> = <span class="frac"><span>16 · <i>T</i></span><span><i>π</i> · <i>d</i><sup>3</sup></span></span></span></li>
+            <li><b>Bending formula:</b> <span class="eq"><i>σ</i><sub>b</sub> = <span class="frac"><span><i>M</i> · <i>y</i></span><span><i>I</i></span></span></span></li>
+            <li><b>Factor of safety (FoS):</b> <span class="eq">FoS = <span class="frac"><span>Yield strength</span><span>Working stress</span></span></span></li>
+        </ul>
+    </li>
+    <li><b>Fluid mechanics &amp; heat transfer:</b>
+        <ul>
+            <li><b>Bernoulli equation:</b> <span class="eq"><i>P</i><sub>1</sub> + ½<i>ρv</i><sub>1</sub><sup>2</sup> + <i>ρgz</i><sub>1</sub> = <i>P</i><sub>2</sub> + ½<i>ρv</i><sub>2</sub><sup>2</sup> + <i>ρgz</i><sub>2</sub> = constant</span></li>
+            <li><b>Radiator &amp; cooling systems:</b> pressurised cooling loops raise the coolant boiling point to prevent localised vapour lock, cavitation and thermal hot spots.</li>
+        </ul>
+    </li>
+</ul>
+
+<h2 class="part"><span>Part 2</span> Practice technical exam questions &amp; solutions</h2>
+
+<div class="q">
+    <h3>Question 1 <small>ICE &amp; Thermodynamics</small></h3>
+    <p>In a four-stroke turbocharged diesel engine, what is the primary objective of valve overlap?</p>
+    <ol class="opts" type="A">
+        <li>To compress residual combustion gases back into the cylinder</li>
+        <li class="right">To use exhaust kinetic energy to scavenge residual gases and cool the combustion chamber</li>
+        <li>To prevent the piston from reaching TDC under high load</li>
+        <li>To delay fuel atomisation until the exhaust stroke ends</li>
+    </ol>
+    <p class="ans"><b>Answer: B.</b> Scavenging, and thermal management of the exhaust valves and combustion chamber.</p>
+</div>
+
+<div class="q">
+    <h3>Question 2 <small>ICE Combustion</small></h3>
+    <p>What primarily causes “diesel knock” in a compression-ignition engine?</p>
+    <p class="ans"><b>Answer:</b> an excessively long ignition delay. Unburnt fuel accumulates in the chamber and ignites all at once when auto-ignition begins, giving an extreme rate of pressure rise (<span class="m"><i>dP</i>/<i>dt</i></span>).</p>
+</div>
+
+<div class="q">
+    <h3>Question 3 <small>Engine Calculation</small></h3>
+    <p>An engine cylinder has a bore of 80 mm, a stroke of 90 mm and a clearance volume of 50 cm³. Find the compression ratio (<i>r</i>).</p>
+    <div class="sol">
+        <p>Bore <i>d</i> = 8 cm, stroke <i>L</i> = 9 cm, clearance volume <i>V</i><sub>c</sub> = 50 cm³</p>
+        <p class="eq">Swept volume <i>V</i><sub>s</sub> = <span class="frac"><span><i>π</i></span><span>4</span></span> × <i>d</i><sup>2</sup> × <i>L</i> = <span class="frac"><span><i>π</i></span><span>4</span></span> × 8<sup>2</sup> × 9 = 452.39 cm³</p>
+        <p class="eq"><i>r</i> = <span class="frac"><span><i>V</i><sub>s</sub> + <i>V</i><sub>c</sub></span><span><i>V</i><sub>c</sub></span></span> = <span class="frac"><span>452.39 + 50</span><span>50</span></span> = <b>10.05 : 1</b></p>
+    </div>
+</div>
+
+<div class="q">
+    <h3>Question 4 <small>Powertrain Dynamics</small></h3>
+    <p>A vehicle with an open differential has a driveshaft turning at 1,200 RPM and a final drive ratio of 4:1. In a turn, the inner wheel rotates at 260 RPM. What is the speed of the outer wheel?</p>
+    <div class="sol">
+        <p class="eq">Differential cage speed <i>N</i><sub>cage</sub> = <span class="frac"><span>1,200</span><span>4</span></span> = 300 RPM</p>
+        <p class="eq">Using <i>N</i><sub>cage</sub> = <span class="frac"><span><i>N</i><sub>inner</sub> + <i>N</i><sub>outer</sub></span><span>2</span></span> :&nbsp; 300 = <span class="frac"><span>260 + <i>N</i><sub>outer</sub></span><span>2</span></span></p>
+        <p class="eq">600 = 260 + <i>N</i><sub>outer</sub> &nbsp;⇒&nbsp; <b><i>N</i><sub>outer</sub> = 340 RPM</b></p>
+    </div>
+</div>
+
+<div class="q">
+    <h3>Question 5 <small>Electric Vehicles</small></h3>
+    <p>What is the primary role of the High-Voltage Interlock Loop (HVIL)?</p>
+    <p class="ans"><b>Answer:</b> the HVIL is a continuous low-voltage safety circuit routed through every high-voltage connector and access cover. If any high-voltage connection or service disconnect is opened or compromised, the loop breaks and signals the BMS to open the main traction contactors immediately, isolating high-voltage power.</p>
+</div>
+
+<div class="q">
+    <h3>Question 6 <small>EV Energy Calculation</small></h3>
+    <p>A 75 kWh EV battery pack charges from 20% to 80% State of Charge (SoC) in 20 minutes on a DC fast charger. What is the average power delivered?</p>
+    <div class="sol">
+        <p class="eq">Energy transferred = 75 kWh × (0.80 − 0.20) = 45 kWh</p>
+        <p class="eq">Time <i>t</i> = 20 minutes = <span class="frac"><span>1</span><span>3</span></span> hour</p>
+        <p class="eq">Average power = <span class="frac"><span>45 kWh</span><span>(1/3) h</span></span> = <b>135 kW</b></p>
+    </div>
+</div>
+
+<div class="q">
+    <h3>Question 7 <small>Mechanics Calculation</small></h3>
+    <p>A solid circular steel driveshaft of diameter 40 mm transmits a torque of 500 N·m. Calculate the maximum shear stress.</p>
+    <div class="sol">
+        <p class="eq"><i>τ</i><sub>max</sub> = <span class="frac"><span>16 · <i>T</i></span><span><i>π</i> · <i>d</i><sup>3</sup></span></span></p>
+        <p>Given: <i>T</i> = 500 N·m, <i>d</i> = 0.040 m</p>
+        <p class="eq"><i>τ</i><sub>max</sub> = <span class="frac"><span>16 × 500</span><span><i>π</i> × (0.040)<sup>3</sup></span></span> = <span class="frac"><span>8,000</span><span><i>π</i> × 0.000064</span></span> = <span class="frac"><span>8,000</span><span>0.00020106</span></span> ≈ <b>39.79 MPa</b></p>
+    </div>
+</div>
+
+<h2 class="part"><span>Part 3</span> Written test &amp; interview strategy</h2>
+
+<h3>1. Written test time management (9:00 AM)</h3>
+<ul>
+    <li><b>Rapid first pass:</b> answer every direct theory and definition question straight away (cycles, BMS functions, steering geometry).</li>
+    <li><b>Calculations second pass:</b> write out the knowns and unknowns methodically, and keep strict track of unit conversions (mm to m, RPM to rad/s, minutes to hours).</li>
+</ul>
+
+<h3>2. Boardroom interview tips (11:30 AM)</h3>
+<ul>
+    <li><b>Commercial &amp; brand context:</b> link core technical principles to Simba Corp's main product lines (Mitsubishi Fuso commercial vehicles, Mahindra, Proton). Be ready to discuss commercial diesel maintenance (DPF regeneration, SCR/AdBlue systems, CRDI diagnostics) and fleet electrification trends.</li>
+    <li><b>Structured technical answers:</b> state the governing engineering principle first, explain the mechanism behind it, and finish with its practical use in vehicle design or maintenance.</li>
+</ul>
+
+<h2 class="part"><span>Part 4</span> CV-specific interview questions &amp; model answers</h2>
+
+<h3>1. Electric vehicle battery cooling pack</h3>
+<div class="qa">
+    <p class="qq">“Walk us through your design and thermal simulation of the EV battery cooling pack. Which coolant did you assume, and what flow arrangement did you use?”</p>
+    <p class="aa">“I modelled an indirect liquid cooling system using serpentine cooling plates sandwiched between the battery modules, with a 50/50 water–ethylene glycol mixture for its balanced specific heat capacity and its anti-freeze and anti-corrosion properties. The flow arrangement used parallel U-flow channels to keep the pressure drop across the pack low and the flow evenly distributed. In SolidWorks/Inventor I set up conjugate heat transfer boundary conditions with transient heat generation based on high C-rate discharge pulses, targeting a cell temperature between 20 °C and 40 °C with an inter-cell gradient under 5 °C to avoid localised degradation.”</p>
+</div>
+<div class="qa">
+    <p class="qq">“What is the ideal operating temperature window for Li-ion cells, and what happens mechanically and electrochemically during thermal runaway?”</p>
+    <p class="aa">“The optimal range is 15 °C to 35 °C (acceptable up to 40 °C). Below 0 °C, internal resistance rises sharply and lithium plating occurs during charging, causing capacity loss and dendrite growth. Above 55–60 °C the Solid Electrolyte Interphase (SEI) layer starts to decompose exothermically. If heat dissipation can't keep up with heat generation, self-sustaining reactions follow: the anode reacts with the electrolyte, the separator melts and shorts the electrodes, the cathode breaks down releasing oxygen, and the cell vents and burns, leading to cascading thermal runaway.”</p>
+</div>
+<div class="qa">
+    <p class="qq">“How did you validate your thermal simulation results in SolidWorks/Inventor against real-world boundary conditions?”</p>
+    <p class="aa">“Through analytical heat transfer checks and conservative boundary conditions. I calculated theoretical Reynolds and Nusselt numbers in the cooling channels using standard empirical correlations (Dittus–Boelter) to check the convective heat transfer coefficients the solver produced. For boundary conditions I applied peak summer ambient temperatures (35–40 °C), included contact resistance between the cell surfaces and the thermal interface pads, and confirmed mesh independence by refining the mesh along thermal interfaces until temperatures changed by less than 2%.”</p>
+</div>
+
+<h3>2. Practical manufacturing &amp; workshop experience (KIRDI)</h3>
+<div class="qa">
+    <p class="qq">“You worked with laser cutting, shaft milling and lathe operations at KIRDI. If a machined shaft shows excessive runout or vibration when installed, how do you troubleshoot the machining or alignment setup?”</p>
+    <div class="aa"><p>“I follow a systematic procedure:</p>
+        <ol>
+            <li><b>Workpiece inspection:</b> mount the shaft on V-blocks or between centres and use a dial test indicator (DTI) at several axial positions to tell bent stock, eccentricity and out-of-roundness apart.</li>
+            <li><b>Machine &amp; tooling check:</b> check spindle runout, chuck jaw trueness, tailstock alignment, tool overhang and tool sharpness to rule out chatter or tool deflection.</li>
+            <li><b>Assembly &amp; mounting:</b> verify bearing seat clearances, keyway symmetry, coupling concentricity and dynamic balance before installation.”</li>
+        </ol>
+    </div>
+</div>
+<div class="qa">
+    <p class="qq">“How did you apply Design for Manufacturability (DFM) and tolerances when fabricating sheet-metal components?”</p>
+    <p class="aa">“I designed parts around standard sheet gauges to avoid unnecessary stock costs. For laser-cut parts I kept bend radii at least equal to the sheet thickness (<i>R</i> ≥ <i>t</i>) to prevent outer-fibre cracking, and placed cut-outs and holes at least twice the sheet thickness from bend lines to avoid distortion on the press brake. For tolerancing I used ISO 2768 medium for non-critical features and tighter bilateral tolerances on mating tab-and-slot joints to minimise rework during assembly.”</p>
+</div>
+<div class="qa">
+    <p class="qq">“Tell us about the poultry de-feathering machine. What drive mechanism did you use, and how did you size the motor?”</p>
+    <p class="aa">“We used a V-belt drive from an electric motor to the central plucking drum shaft. A V-belt absorbs sudden shock loads, damps vibration and slips safely if the mechanism jams. We sized the motor from the total torque, the starting inertia of the loaded drum plus the friction of the rubber plucker fingers against the birds, at the target speed (about 300–400 RPM). With a service factor of 1.5 we chose a single-phase induction motor with enough starting torque.”</p>
+</div>
+
+<h3>3. Final-year project: FEA &amp; material failure</h3>
+<div class="qa">
+    <p class="qq">“Explain your final-year project in simple terms. What is the significance of the Nakajima test and Forming Limit Curves (FLC) in vehicle body stamping?”</p>
+    <p class="aa">“The Nakajima test presses a hemispherical punch into sheet specimens of different widths, putting the metal into different strain states, from uniaxial tension through plane strain to equibiaxial tension. Mapping the major and minor principal strains at the onset of necking gives the Forming Limit Curve. In body-in-white stamping the FLC tells engineers exactly how far a panel can be drawn before it thins, tears or splits, which avoids costly die recuts.”</p>
+</div>
+<div class="qa">
+    <p class="qq">“Why did you use the coupled GTN–Hill’48 model for additively manufactured AlSi10Mg? What anisotropy or void nucleation were you modelling?”</p>
+    <p class="aa">“AlSi10Mg made by laser powder bed fusion has direction-dependent properties from the layer-by-layer build, plus micro-porosity from printing. An isotropic yield criterion such as von Mises can't capture that. Hill’48 models the anisotropic yield behaviour across orientations, while the Gurson–Tvergaard–Needleman (GTN) model captures ductile damage: void nucleation, growth and coalescence leading to micro-cracking and final fracture.”</p>
+</div>
+<div class="qa">
+    <p class="qq">“How does simulation save cost in tooling and die design before physical sheet-metal prototyping?”</p>
+    <p class="aa">“Stamping dies are made from expensive tool steel with precision CNC machining. Finite element simulation finds failure modes such as wrinkling, springback and tearing virtually, so engineers can optimise blank-holder force, draw-bead geometry, lubrication and the blank outline before cutting steel. That removes physical trial loops and cuts tooling lead time and scrap.”</p>
+</div>
+
+<h3>4. Automotive industry &amp; Simba Corp fit</h3>
+<div class="qa">
+    <p class="qq">“Simba Corp works extensively with commercial fleets (like Fuso trucks) and passenger cars. How does your background in CAD and simulation translate to diagnosing drivetrain or engine faults on the floor?”</p>
+    <p class="aa">“CAD and FEA give a first-principles understanding of stress, fluid dynamics and thermodynamics. When analysing field failures, such as turbocharger boost leaks, crankshaft bearing scoring or premature clutch wear, I don't just read the fault codes (DTCs); I understand the mechanisms behind them. That speeds up root-cause diagnosis, whether it's a common-rail pressure drop or a driveline vibration.”</p>
+</div>
+<div class="qa">
+    <p class="qq">“How does servicing a combustion-engined commercial vehicle differ from maintaining an EV powertrain?”</p>
+    <p class="aa">“Diesel commercial vehicles need scheduled fluid and consumable maintenance: engine oil, fuel and air filters, coolant flushes, valve lash adjustment, DPF regeneration and SCR/AdBlue service. EV powertrains have far fewer moving parts, so engine and gearbox mechanical service almost disappears. Instead the focus is on high-voltage safety and diagnostics: battery coolant condition, isolation resistance and insulation checks, BMS cell-balancing health, power-electronics cooling and HVIL checks.”</p>
+</div>
+<div class="qa">
+    <p class="qq">“Where do you see yourself contributing most during your rotations in the Graduate Engineer programme?”</p>
+    <p class="aa">“In workshop diagnostics and assembly. KIRDI gave me a real appreciation of shop-floor work, assembly precision and machining tolerances. I want to build strong diagnostic skills on commercial drivetrains and assembly lines first, while adding value in technical fleet analysis, telematics data and Simba Corp's coming EV products.”</p>
+</div>
+
+<h3>5. Behavioural &amp; leadership</h3>
+<div class="qa">
+    <p class="qq">“You coordinated workshop and exhibition planning for WIESS 4.0. Tell us about a conflict or unexpected delay during the summit and how you resolved it.”</p>
+    <p class="aa">“An exhibitor arrived late with a display that blocked a safety corridor and clashed with the power allocation, causing friction with neighbouring student teams. Instead of escalating, I held a quick on-site meeting, reviewed the floor plan, found an under-used corner with its own power supply and helped their team move quickly. The aisles stayed clear, we met campus safety rules, and every exhibitor opened on time.”</p>
+</div>
+<div class="qa">
+    <p class="qq">“Why Simba Corp for your Graduate Engineer Trainee programme, and how does your long-term career fit automotive engineering?”</p>
+    <p class="aa">“Simba Corp is an established leader in Kenya's automotive and mobility sector, representing world-class brands such as Mitsubishi Fuso, Mahindra and Proton, with strong local assembly and service operations. As a mechanical engineer interested in both commercial vehicles and electric mobility, Simba Corp offers exactly the hands-on breadth I want, from heavy commercial transport to modern passenger vehicles, to grow into a well-rounded automotive engineer and contribute to the company's growth.”</p>
+</div>

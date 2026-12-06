@@ -106,13 +106,6 @@ window.SEARCH_INDEX = [
   "x": "whatsapp email phone call message linkedin instagram facebook"
  },
  {
-  "k": "page",
-  "t": "Make a payment",
-  "d": "Pay a deposit by M-Pesa.",
-  "u": "index.html#pay",
-  "x": "mpesa m-pesa till pay deposit lipa payment"
- },
- {
   "k": "project",
   "t": "Sustainable Outdoor Hub",
   "d": "Autodesk Designathon 2025 · Honorable Mention",

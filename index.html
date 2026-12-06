@@ -43,7 +43,7 @@
     <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="css/style.css?v=49">
+    <link rel="stylesheet" href="css/style.css?v=50">
     <script>
         document.documentElement.classList.add('js');
         (function () {
@@ -787,7 +787,7 @@
                 <p class="pricing-note" data-reveal>Every project is different. Prices are a starting point and your final quote depends on scope and deadline.</p>
                 <p class="usd-note" data-usd-note hidden>Prices in US dollars are approximate and based on the current exchange rate. International clients can pay by card or bank transfer: ask me on WhatsApp.</p>
                 <div class="pricing-download" data-reveal>
-                    <button type="button" class="btn btn-green" data-open-modal="pay-modal" data-payment hidden><svg aria-hidden="true"><use href="#i-wallet"/></svg> Pay a deposit by M-Pesa</button>
+                    <a class="btn btn-green" href="pay/index.html" data-payment data-track="payment-opened" hidden><svg aria-hidden="true"><use href="#i-wallet"/></svg> Pay a deposit by M-Pesa</a>
                     <a class="btn btn-outline" href="training/index.html"><svg aria-hidden="true"><use href="#i-cap"/></svg> CAD training courses</a>
                     <a class="btn btn-outline" href="pdfs/nexus-cad-studio-rate-card.pdf" download data-if-pdf hidden><svg aria-hidden="true"><use href="#i-doc"/></svg> Download the rate card (PDF)</a>
                 </div>
@@ -1421,7 +1421,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>How do I pay?</summary>
-                        <div class="faq-body"><p>Once you accept your quote, you pay the deposit shown on it to confirm your project, by M-Pesa to Buy Goods Till <strong>8438334</strong> (EDISON OCHIENG). Tap <button type="button" class="inline-link" data-open-modal="pay-modal">Pay a deposit</button> for the till number and QR code. International clients can pay by card or bank transfer: just ask me on WhatsApp.</p></div>
+                        <div class="faq-body"><p>Once you accept your quote, you pay the deposit shown on it to confirm your project, by M-Pesa to Buy Goods Till <strong>8438334</strong> (EDISON OCHIENG). Tap <a href="pay/index.html">Pay a deposit</a> for the till number and QR code. International clients can pay by card or bank transfer: just ask me on WhatsApp.</p></div>
                     </details>
                     <details class="faq-item">
                         <summary>Can I see your work in 3D before I hire you?</summary>
@@ -1484,7 +1484,7 @@
                             </a>
                         </li>
                         <li data-payment hidden>
-                            <a href="#pay" data-open-modal="pay-modal">
+                            <a href="pay/index.html" data-track="payment-opened">
                                 <span class="c-icon bg-green"><svg><use href="#i-wallet"/></svg></span>
                                 <span><strong>Pay by M-Pesa</strong>Buy Goods Till <b class="till-number" data-till-number></b></span>
                             </a>
@@ -1589,7 +1589,7 @@
                 <a href="account/index.html#create">Create account</a>
                 <a href="track/index.html">Track a project</a>
                 <a href="pay/index.html">Make a payment</a>
-                <a href="#pay" data-open-modal="pay-modal" data-payment hidden>Pay a deposit</a>
+                <a href="pay/index.html" data-payment hidden>Pay a deposit</a>
                 <a href="cv/index.html">About Edison</a>
             </nav>
             <div class="footer-col footer-social">
@@ -1791,7 +1791,7 @@
                         <span class="brief-ref-hint">Save it: your quote will appear on your tracking page, where you can accept it.</span>
                         <a class="btn btn-navy" id="cart-track" href="track/"><svg><use href="#i-chart"/></svg> Track your project</a>
                     </div>
-                    <p class="pay-hint" data-payment hidden>Already agreed on a quote? <button type="button" class="inline-link" data-open-modal="pay-modal">Pay your deposit</button></p>
+                    <p class="pay-hint" data-payment hidden>Already agreed on a quote? <a class="inline-link" href="pay/index.html" data-track="payment-opened">Pay your deposit</a></p>
                     <button type="button" class="btn btn-outline" data-cart-close>Close</button>
                 </div>
             </div>
@@ -1817,42 +1817,6 @@
         <span class="toast-icon"><svg><use href="#i-check"/></svg></span>
         <span class="toast-text" id="toast-text"></span>
         <button type="button" class="toast-action" id="toast-action">View quote</button>
-    </div>
-
-    <!-- ===================== PAY A DEPOSIT (popup, details in js/config.js) ===================== -->
-    <div class="modal form-modal" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-title" aria-hidden="true">
-        <div class="modal-backdrop" data-close></div>
-        <div class="modal-panel form-panel pay-panel">
-            <button class="modal-close" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
-            <p class="kicker">Secure payment</p>
-            <h2 id="pay-title">Pay a deposit</h2>
-            <p class="form-intro">Pay a deposit, an instalment or your full balance. Your project starts once the deposit is confirmed.</p>
-            <a class="btn btn-sun btn-block pay-ref-cta" href="pay/index.html" data-track="pay-with-reference"><svg aria-hidden="true"><use href="#i-wallet"/></svg> Pay any amount with your project reference</a>
-            <p class="pay-or"><span>or pay the till directly</span></p>
-
-            <div class="pay-tabs" role="tablist" id="pay-tabs">
-                <button type="button" role="tab" class="pay-tab is-active" data-pay-tab="mpesa" aria-selected="true">M-Pesa</button>
-                <button type="button" role="tab" class="pay-tab" data-pay-tab="card" aria-selected="false">Card / online</button>
-            </div>
-
-            <div class="pay-pane" data-pay-pane="mpesa">
-                <ol class="pay-steps" id="mpesa-steps"></ol>
-                <div class="pay-number" id="mpesa-number"></div>
-                <figure class="pay-qr" id="mpesa-qr" hidden>
-                    <img src="" alt="Lipa na M-Pesa QR code" width="150" height="150" loading="lazy">
-                    <figcaption>On a computer? Scan this code with the M-Pesa app on your phone (Lipa na M-PESA, then Scan QR).</figcaption>
-                </figure>
-            </div>
-            <div class="pay-pane" data-pay-pane="card" hidden>
-                <p class="pay-card-text">Pay securely online with M-Pesa, card or bank via Paystack.</p>
-                <a class="btn btn-sun btn-lg btn-block" id="paystack-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-arrow"/></svg> Continue to secure checkout</a>
-            </div>
-
-            <div class="pay-confirm">
-                <p>After paying, send me your confirmation message so I can start right away.</p>
-                <a class="btn btn-green btn-block" id="pay-wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg> Send payment confirmation</a>
-            </div>
-        </div>
     </div>
 
     <!-- ===================== REVIEW FORM (popup) ===================== -->
@@ -1970,12 +1934,12 @@
     <script defer src="js/forms.js?v=14"></script>
     <script defer src="js/instagram-snapshot.js?v=1"></script>
     <script defer src="js/shop.js?v=5"></script>
-    <script defer src="js/extras.js?v=10"></script>
+    <script defer src="js/extras.js?v=11"></script>
     <script defer src="js/account.js?v=5" data-api="https://script.google.com/macros/s/AKfycbzhZ6fb-p7uUTFm7GCl3dvCEaiIM1p___NvuTYyAhejrTvfyUEGOq5fXxVbpROj9ok0/exec"></script>
     <script defer src="js/analytics.js?v=3"></script>
     <script defer src="js/promo.js?v=1"></script>
-    <script defer src="js/search.js?v=1"></script>
+    <script defer src="js/search.js?v=2"></script>
     <script defer src="js/colours.js?v=1"></script>
-    <script defer src="js/pdf-viewer.js?v=4"></script>
+    <script defer src="js/pdf-viewer.js?v=5"></script>
 </body>
 </html>

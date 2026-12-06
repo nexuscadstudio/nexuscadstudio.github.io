@@ -14,51 +14,18 @@
     const track = (name) => { if (typeof window.track === 'function') window.track(name); };
 
     /* ======================================================================
-       DEPOSIT PAYMENTS (M-Pesa Till / Paybill, optional Paystack)
+       PAYMENTS: every "pay" link opens pay/index.html, which sends the M-Pesa
+       prompt (STK push) to the client's phone, with the till as a fallback there.
        ====================================================================== */
     const pay = CONFIG.payments || {};
-    const till = String(pay.mpesaTill || '').trim();
-    const paybill = String(pay.mpesaPaybill || '').trim();
-    const paystack = String(pay.paystackUrl || '').trim();
-    if ((till || paybill || paystack) && $('#pay-modal')) {
-        $$('[data-payment]').forEach((el) => { el.hidden = false; });
-        $$('[data-till-number]').forEach((el) => { el.textContent = till; if (!till) el.closest('[data-payment]').hidden = true; });
-        const name = pay.mpesaName || 'Nexus CAD Studio';
-        let steps, number;
-        if (till) {
-            steps = ['Open <strong>M-PESA</strong> on your phone', 'Select <strong>Lipa na M-PESA</strong>', 'Choose <strong>Buy Goods and Services</strong>',
-                'Enter Till Number <strong>' + esc(till) + '</strong>', 'Enter the deposit amount from your quote', 'Enter your PIN and confirm. The name shown is <strong>' + esc(name) + '</strong>'];
-            number = '<span>Till number</span><strong>' + esc(till) + '</strong>';
-        } else if (paybill) {
-            const acc = pay.mpesaAccount ? '<strong>' + esc(pay.mpesaAccount) + '</strong>' : 'your <strong>full name</strong>';
-            steps = ['Open <strong>M-PESA</strong> on your phone', 'Select <strong>Lipa na M-PESA</strong>', 'Choose <strong>Pay Bill</strong>',
-                'Enter Business Number <strong>' + esc(paybill) + '</strong>', 'Enter Account Number: ' + acc, 'Enter the deposit amount from your quote, then your PIN'];
-            number = '<span>Paybill</span><strong>' + esc(paybill) + '</strong>' + (pay.mpesaAccount ? '<span>Account</span><strong>' + esc(pay.mpesaAccount) + '</strong>' : '');
-        }
-        if (steps) {
-            $('#mpesa-steps').innerHTML = steps.map((s) => '<li><span>' + s + '</span></li>').join('');
-            $('#mpesa-number').innerHTML = number;
-        }
-        const qr = $('#mpesa-qr');
-        if (till && pay.mpesaQr && qr && window.Site && window.Site.fileExists) {
-            window.Site.fileExists(pay.mpesaQr).then((ok) => { if (!ok) return; $('img', qr).src = pay.mpesaQr; qr.hidden = false; });
-        }
-        const tabs = $$('[data-pay-tab]');
-        const panes = $$('[data-pay-pane]');
-        const show = (id) => {
-            tabs.forEach((t) => { const on = t.dataset.payTab === id; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', String(on)); });
-            panes.forEach((p) => { p.hidden = p.dataset.payPane !== id; });
-        };
-        if (!steps) { tabs[0].hidden = true; show('card'); }
-        if (!paystack) tabs[1].hidden = true; else $('#paystack-link').href = paystack;
-        if (!steps || !paystack) $('#pay-tabs').classList.add('is-single');
-        tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.payTab)));
-        $('#pay-wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hi Edison, I have paid my project deposit. My name is ... and the M-Pesa confirmation code is ...');
-        $('#pay-wa').addEventListener('click', () => track('payment-confirmation'));
-        document.addEventListener('click', (e) => { if (e.target.closest('[data-open-modal="pay-modal"]')) track('payment-opened'); });
-        // Links to index.html#pay open the payment window
-        if (location.hash === '#pay') window.addEventListener('load', () => { const l = $('[data-open-modal="pay-modal"]'); if (l) l.click(); });
-    }
+    if (String(pay.mpesaTill || pay.mpesaPaybill || pay.paystackUrl || '').trim()) $$('[data-payment]').forEach((el) => { el.hidden = false; });
+    // Old links (index.html#pay, or a "pay-modal" button in older content) go to the payment page
+    const payPage = () => { location.href = 'pay/index.html'; };
+    if (location.hash === '#pay') { history.replaceState(null, '', location.pathname); payPage(); }
+    document.addEventListener('click', (e) => {
+        const old = e.target.closest('[data-open-modal="pay-modal"]');
+        if (old) { e.preventDefault(); e.stopImmediatePropagation(); track('payment-opened'); payPage(); }
+    }, true);
 
     /* ======================================================================
        WEBINAR: countdown to the next weekly session + past recordings

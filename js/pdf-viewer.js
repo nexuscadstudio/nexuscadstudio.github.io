@@ -40,7 +40,7 @@
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     /* How much of the available screen the book fills (0.6 smaller, 0.95 bigger) */
-    const FIT = 0.86;
+    const FIT = 0.96;
     const WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     const LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js'];
     // The PDF libraries (~120 KB) are only downloaded when a document is opened
@@ -104,7 +104,7 @@
                 <span class="pdf-counter" id="pdf-counter">1 / 1</span>
                 <input type="range" id="pdf-slider" min="1" max="1" value="1" aria-label="Page">
             </div>
-            <div class="pdf-loading" id="pdf-loading"><div class="pdf-spinner"></div><span id="pdf-loading-text">Loading…</span></div>`;
+            <div class="pdf-loading" id="pdf-loading" role="status" aria-live="polite" aria-hidden="true" hidden><div class="pdf-spinner"></div><span id="pdf-loading-text"></span></div>`;
         document.body.appendChild(v);
         return v;
     }
@@ -178,11 +178,21 @@
     let pdfDoc = null, flip = null, pageEls = [], current = null, token = 0, ratio = 1.414, lastFocus = null;
     const rendered = new Set(), rendering = new Set();
 
+    let loaderTimer = 0;
     function setLoading(show, text, isError) {
         const box = $('pdf-loading');
-        box.classList.toggle('show', !!show);
+        clearTimeout(loaderTimer);
         box.classList.toggle('error', !!isError);
-        $('pdf-loading-text').textContent = text || '';
+        if (show) {
+            box.hidden = false;
+            box.setAttribute('aria-hidden', 'false');
+            $('pdf-loading-text').textContent = text || '';
+            requestAnimationFrame(() => box.classList.add('show'));
+        } else {
+            box.classList.remove('show');            // fades out (CSS), then leaves the page entirely
+            box.setAttribute('aria-hidden', 'true');
+            loaderTimer = setTimeout(() => { box.hidden = true; $('pdf-loading-text').textContent = ''; }, 300);
+        }
     }
     function teardown() {
         try { if (flip) flip.destroy(); } catch (e) { /* ignore */ }
@@ -215,15 +225,23 @@
         if (typeof window.track === 'function') window.track('library-open-' + (item.id || 'pdf'));
         try {
             const task = pdfjsLib.getDocument(url(item.file));
-            task.onProgress = (p) => { if (my === token && p.total) setLoading(true, 'Loading ' + Math.min(100, Math.round((p.loaded / p.total) * 100)) + '%'); };
+            let done = false;   // progress events can arrive after the document is ready: ignore them then
+            task.onProgress = (p) => {
+                if (done || my !== token || !p.total) return;
+                const pct = Math.min(100, Math.round((p.loaded / p.total) * 100));
+                if (pct < 100) setLoading(true, 'Loading ' + pct + '%');
+            };
             const doc = await task.promise;
             if (my !== token) { doc.destroy(); return; }
             pdfDoc = doc;
             const first = await doc.getPage(1);
             const vp = first.getViewport({ scale: 1 });
             ratio = vp.height / vp.width;
+            done = true;
             buildBook(doc.numPages, Math.max(0, Math.min(doc.numPages - 1, startPage || 0)));
-            setLoading(false);
+            const shown = flip ? flip.getCurrentPageIndex() : 0;    // the visible page is drawn before the loader goes
+            for (let t = 0; t < 60 && my === token && !rendered.has(shown); t++) await new Promise((r) => setTimeout(r, 50));
+            if (my === token) setLoading(false);
         } catch (e) {
             console.error('PDF error:', e);
             if (my === token) setLoading(true, location.protocol === 'file:' ? 'Open the live website, not the file on your computer.' : 'Could not load this document. Please try again later.', true);
@@ -232,18 +250,24 @@
 
     /* Size the book so both pages always fit on screen, centred */
     function fitBook() {
-        const book = stage.querySelector('.pdf-book');
-        if (!book) return;
-        const aw = stage.clientWidth, ah = stage.clientHeight;
+        const frame = stage.querySelector('.pdf-frame');
+        if (!frame) return;
+        const cs = getComputedStyle(stage), aw = stage.clientWidth, ah = stage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
         const portrait = aw < 640;
-        const pageW = Math.min(portrait ? aw : aw / 2, ah / ratio) * FIT;
-        const w = Math.round(pageW * (portrait ? 1 : 2)), h = Math.round(pageW * ratio);
-        book.style.cssText = 'position:absolute;right:auto;bottom:auto;width:' + w + 'px;height:' + h + 'px;left:' + Math.round((aw - w) / 2) + 'px;top:' + Math.round((ah - h) / 2) + 'px;';
+        const pageW = Math.floor(Math.min(portrait ? aw : aw / 2, ah / ratio) * FIT);
+        frame.style.width = pageW * (portrait ? 1 : 2) + 'px';
+        frame.style.height = Math.floor(pageW * ratio) + 'px';
+        frame.classList.toggle('is-portrait', portrait);
     }
     function buildBook(n, start) {
+        // .pdf-frame: sized here and centred by the stage grid; .pdf-book: handed to page-flip, which fills the frame
+        const frame = document.createElement('div');
+        frame.className = 'pdf-frame';
+        frame.innerHTML = '<span class="pdf-spine" aria-hidden="true"></span>';
         const book = document.createElement('div');
         book.className = 'pdf-book';
-        stage.appendChild(book);
+        frame.prepend(book);
+        stage.appendChild(frame);
         pageEls = [];
         for (let i = 0; i < n; i++) {
             const p = document.createElement('div');
@@ -252,9 +276,12 @@
             pageEls.push(p);
         }
         fitBook();
+        // Phones: one page at a time. page-flip only switches to one page when a page would be narrower than
+        // minWidth, so on narrow screens minWidth is set just above half the frame
+        const single = frame.classList.contains('is-portrait'), minW = single ? Math.ceil(frame.clientWidth / 2) + 2 : 120;
         flip = new St.PageFlip(book, {
             width: 400, height: Math.round(400 * ratio), size: 'stretch',
-            minWidth: 120, maxWidth: 4000, minHeight: Math.round(120 * ratio), maxHeight: Math.round(4000 * ratio),
+            minWidth: minW, maxWidth: 4000, minHeight: Math.round(minW * ratio), maxHeight: Math.round(4000 * ratio),
             showCover: true, usePortrait: true, drawShadow: true, maxShadowOpacity: 0.4,
             flippingTime: 650, mobileScrollSupport: false, startPage: start || 0
         });
@@ -269,6 +296,8 @@
         if (!pdfDoc || !flip) return;
         const n = pdfDoc.numPages;
         const spread = flip.getOrientation() === 'landscape' && idx > 0 && idx < n - 1;
+        const frame = stage.querySelector('.pdf-frame');
+        if (frame) { frame.classList.toggle('is-spread', spread); frame.classList.toggle('is-cover', !spread && flip.getOrientation() === 'landscape' && idx === 0); frame.classList.toggle('is-back', !spread && flip.getOrientation() === 'landscape' && idx >= n - 1); }
         $('pdf-counter').textContent = (spread ? (idx + 1) + '–' + (idx + 2) : (idx + 1)) + ' / ' + n;
         $('pdf-slider').value = idx + 1;
         [0, 1, 2, -1, 3, 4, -2, 5].forEach((o) => renderPage(idx + o));
@@ -427,7 +456,17 @@
                 if (!$('pdf-zoom').hidden) closeZoom(); else if (!panel.hidden) panel.hidden = true; else closePdf();
             }
         });
-        const refit = () => { if (flip) { fitBook(); flip.update(); } };
+        const refit = () => {
+            if (!flip || !pdfDoc) return;
+            const frame = stage.querySelector('.pdf-frame'), was = frame && frame.classList.contains('is-portrait');
+            fitBook();
+            if (frame && frame.classList.contains('is-portrait') !== was) {   // phone <-> wide screen: rebuild for one or two pages
+                const idx = flip.getCurrentPageIndex();
+                try { flip.destroy(); } catch (e) { /* ignore */ }
+                flip = null; stage.innerHTML = ''; rendered.clear(); rendering.clear();
+                buildBook(pdfDoc.numPages, idx);
+            } else flip.update();
+        };
         window.addEventListener('resize', refit);
         document.addEventListener('fullscreenchange', () => setTimeout(refit, 150));
         document.addEventListener('webkitfullscreenchange', () => setTimeout(refit, 150));

@@ -24,7 +24,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://nexuscadstudio.github.io/';
 const WHATSAPP = '254708639473';
-const CSS_V = 'css/style.css?v=49';
+const CSS_V = 'css/style.css?v=50';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const written = {};   // every page built in this run, for the translation list at the end
@@ -435,7 +435,7 @@ function footer(extraScripts = '') {
 ${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=40" data-sw="../js/i18n-sw.js?v=37" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
     <script defer src="../js/pages.js?v=20"></script>
     <script defer src="../js/account.js?v=5" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
-    <script defer src="../js/search.js?v=1"></script>
+    <script defer src="../js/search.js?v=2"></script>
 </body>
 </html>
 `;
@@ -2203,7 +2203,7 @@ function libraryPage() {
             </div>
         </section>
     </main>
-` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/pdf-viewer.js?v=4"></script>\n');
+` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/pdf-viewer.js?v=5"></script>\n');
 }
 
 /* ---------- Homepage cards ---------- */
@@ -2257,8 +2257,7 @@ const SECTIONS = [
     ['Start a project', 'Send a project brief in about two minutes.', '#brief', 'brief form quote hire order request'],
     ['FAQ', 'Answers to common questions.', '#faq', 'questions help answers'],
     ['Instagram', 'Latest posts from Instagram.', '#instagram', 'social media posts photos'],
-    ['Contact', 'WhatsApp, email, LinkedIn and Instagram.', '#contact', 'whatsapp email phone call message linkedin instagram facebook'],
-    ['Make a payment', 'Pay a deposit by M-Pesa.', '#pay', 'mpesa m-pesa till pay deposit lipa payment']
+    ['Contact', 'WhatsApp, email, LinkedIn and Instagram.', '#contact', 'whatsapp email phone call message linkedin instagram facebook']
 ];
 
 function searchIndex(projects, posts) {
@@ -2301,6 +2300,7 @@ function faqItemsHtml(list) {
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
         .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, txt, href) => {
             const h = href.replace(/&amp;/g, '&');
+            if (h === '#open:pay-modal') return '<a href="pay/index.html">' + txt + '</a>';   // payments: the M-Pesa prompt page
             if (/^#open:[\w-]+$/.test(h)) return '<button type="button" class="inline-link" data-open-modal="' + h.slice(6) + '">' + txt + '</button>';
             if (/^https?:\/\//i.test(h)) return '<a href="' + esc(h) + '" target="_blank" rel="noopener">' + txt + '</a>';
             if (/^(#[\w-]*|[\w./-]+\.html(#[\w-]*)?)$/.test(h)) return '<a href="' + esc(h) + '">' + txt + '</a>';

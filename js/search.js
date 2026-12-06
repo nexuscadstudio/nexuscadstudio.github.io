@@ -156,7 +156,6 @@
             e.preventDefault();
             close(false);
             const hash = u.slice(10);
-            if (hash === '#pay') { const p = $('[data-open-modal="pay-modal"]'); if (p) p.click(); return; }
             const link = document.createElement('a');
             link.href = hash;
             link.hidden = true;
