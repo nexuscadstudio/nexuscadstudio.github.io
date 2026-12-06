@@ -10,7 +10,7 @@
    deleted when the new worker takes over. Don't edit between the markers.
    ========================================================================= */
 /* PRECACHE:START */
-const VERSION = '65fb4547f1';
+const VERSION = '0a93695abf';
 const PRECACHE = [
     "./",
     "index.html",
@@ -18,7 +18,7 @@ const PRECACHE = [
     "favicon.svg",
     "apple-touch-icon.png",
     "site.webmanifest",
-    "css/style.css?v=50",
+    "css/style.css?v=51",
     "js/config.js",
     "js/live-data.js?v=2",
     "js/currency.js?v=1",

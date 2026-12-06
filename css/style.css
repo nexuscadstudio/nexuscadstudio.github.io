@@ -439,6 +439,27 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
 .pillar-link svg { width: 18px; height: 18px; transition: transform 0.35s var(--ease-out); }
 .pillar-link:hover svg { transform: translateX(5px); }
 
+/* Digital Platforms & Tools (GatePass) */
+.platforms { margin-top: clamp(40px, 5vw, 64px); }
+.platforms-kicker { text-align: center; margin-bottom: 18px; }
+.pillar-platform { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.pillar-platform::before { background: linear-gradient(90deg, var(--violet), var(--sun)); }
+.pillar-platform .pillar-head { margin-bottom: 18px; }
+.pillar-platform .pillar-icon { background: linear-gradient(135deg, var(--violet), var(--sun)); box-shadow: 0 10px 24px rgba(0, 163, 224, 0.3); }
+.pillar-platform h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); }
+.platform-lede { color: var(--text-soft); line-height: 1.6; margin-bottom: 24px; }
+.platform-cta svg { width: 18px; height: 18px; }
+.platform-note { margin-top: 10px; font-size: 0.82rem; color: var(--muted); }
+.platform-list { grid-template-columns: 1fr 1fr; gap: 22px 26px; }
+.pillar-platform .s-icon { background: rgba(0, 163, 224, 0.12); color: var(--sun); }
+.pillar-platform li:nth-child(even) .s-icon { background: rgba(91, 95, 199, 0.12); color: var(--violet); }
+@media (max-width: 960px) {
+    .pillar-platform { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+    .platform-list { grid-template-columns: 1fr; }
+}
+
 /* ---------- Work ---------- */
 .work { background: var(--paper); }
 .filters { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 999px; background: var(--cream); }

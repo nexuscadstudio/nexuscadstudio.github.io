@@ -24,7 +24,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://nexuscadstudio.github.io/';
 const WHATSAPP = '254708639473';
-const CSS_V = 'css/style.css?v=50';
+const CSS_V = 'css/style.css?v=51';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const written = {};   // every page built in this run, for the translation list at the end
@@ -405,6 +405,7 @@ function footer(extraScripts = '') {
                 <a href="../calculators/index.html">Calculators</a>
                 <a href="../cv-tailor/index.html">CV tailor</a>
                 <a href="../start/index.html">Choose your path</a>
+                <a href="https://gatepass.edisonochieng24.workers.dev" target="_blank" rel="noopener">GatePass Ticketing</a>
             </nav>
             <nav class="footer-col" aria-label="Account">
                 <h2>Account</h2>
