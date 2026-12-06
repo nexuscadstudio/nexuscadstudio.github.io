@@ -10,6 +10,10 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+// The site's own fonts, embedded so the document looks the same everywhere (no Google Fonts needed)
+const SITE_FONTS = [['Figtree', 'figtree-latin.woff2', '300 900'], ['JetBrains Mono', 'jetbrains-mono-latin.woff2', '100 800']]
+    .map(([f, file, w]) => `@font-face { font-family: '${f}'; font-weight: ${w}; src: url(data:font/woff2;base64,${require('fs').readFileSync(require('path').join(__dirname, '..', 'fonts', file)).toString('base64')}) format('woff2'); }`).join('\n');
+
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'pdfs/nexus-cad-studio-rate-card.pdf');
 let playwright;
@@ -27,8 +31,8 @@ const TILL = ((cfg.window.SITE_CONFIG || {}).payments || {}).mpesaTill || '';
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const GROUPS = [['engineering', 'Engineering design'], ['graphic', 'Graphic design'], ['training', 'Training']];
-const COLOURS = { blue: '#2f6bff', teal: '#13a89e', violet: '#7457f2', coral: '#ff6b4a', sun: '#f2a20c', rose: '#e2457a', green: '#1fae6a' };
-const logo = fs.readFileSync(path.join(ROOT, 'icon-192.png')).toString('base64');
+const COLOURS = { blue: '#2f6bff', teal: '#13a89e', violet: '#7457f2', coral: '#2e3192', sun: '#f2a20c', rose: '#e2457a', green: '#1fae6a' };
+const logo = fs.readFileSync(path.join(ROOT, 'images', 'nexus-cad-studio-logo.png')).toString('base64');
 const year = new Date().getFullYear();
 
 const rows = (cat) => PACKAGES.filter((p) => p.category === cat).map((p) => `
@@ -38,37 +42,37 @@ const rows = (cat) => PACKAGES.filter((p) => p.category === cat).map((p) => `
             <td class="price">${p.price ? (p.from ? '<small>From</small>' : '') + esc(p.price) : 'Custom quote'}</td>
         </tr>`).join('');
 
-const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${SITE_FONTS}</style>
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Figtree', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { width: 210mm; min-height: 297mm; display: flex; flex-direction: column; }
-header { flex: none; background: #0e1a3a; color: #fff; padding: 11mm 16mm 8mm; position: relative; overflow: hidden; }
+header { flex: none; background: #0c0f2e; color: #fff; padding: 11mm 16mm 8mm; position: relative; overflow: hidden; }
 footer { flex: none; }
-header::after { content: ''; position: absolute; right: -30mm; top: -30mm; width: 90mm; height: 90mm; border-radius: 50%; background: linear-gradient(135deg, #ffb627, #ff6b4a); opacity: .9; }
+header::after { content: ''; position: absolute; right: -30mm; top: -30mm; width: 90mm; height: 90mm; border-radius: 50%; background: linear-gradient(135deg, #00a3e0, #2e3192); opacity: .9; }
 .brand { display: flex; align-items: center; gap: 4mm; position: relative; z-index: 1; }
-.brand img { width: 13mm; height: 13mm; border-radius: 3mm; }
-.brand b { display: block; font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-size: 15pt; }
+.brand img { width: 13mm; height: 13mm; object-fit: contain; background: #fff; border-radius: 3mm; padding: 1.6mm; box-sizing: border-box; }
+.brand b { display: block; font-family: 'Figtree', Georgia, 'Times New Roman', serif; font-size: 15pt; }
 .brand small { letter-spacing: .14em; text-transform: uppercase; font-size: 7.5pt; opacity: .75; }
-h1 { position: relative; z-index: 1; margin-top: 6mm; font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 30pt; letter-spacing: -.01em; }
-h1 em { color: #ffb627; }
+h1 { position: relative; z-index: 1; margin-top: 6mm; font-family: 'Figtree', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 30pt; letter-spacing: -.01em; }
+h1 em { color: #00a3e0; }
 .lede { position: relative; z-index: 1; margin-top: 2mm; max-width: 130mm; line-height: 1.5; color: rgba(255,255,255,.8); }
 main { flex: 1; padding: 6mm 16mm 0; }
-h2 { margin: 5mm 0 2mm; font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: #ff6b4a; }
+h2 { margin: 5mm 0 2mm; font-size: 8.5pt; letter-spacing: .16em; text-transform: uppercase; color: #2e3192; }
 table { width: 100%; border-collapse: collapse; }
-td { padding: 2.1mm 2mm; border-bottom: 1px solid #e9e0d0; vertical-align: top; }
+td { padding: 2.1mm 2mm; border-bottom: 1px solid #e3e5ef; vertical-align: top; }
 td.name { width: 44%; }
 .nm { display: flex; gap: 3mm; }
 td.name p { color: #4c5470; font-size: 9pt; margin-top: .6mm; }
 .dot { flex: 0 0 3mm; height: 3mm; border-radius: 50%; margin-top: 1.4mm; }
 td.inc { color: #4c5470; font-size: 8.6pt; }
-td.price { width: 24mm; text-align: right; font-weight: 700; white-space: nowrap; color: #0e1a3a; }
+td.price { width: 24mm; text-align: right; font-weight: 700; white-space: nowrap; color: #0c0f2e; }
 td.price small { display: block; font-weight: 600; font-size: 7pt; letter-spacing: .08em; text-transform: uppercase; color: #7b8199; }
-.notes { margin-top: 6mm; padding: 4mm 5mm; border-radius: 3mm; background: #fbf6ee; font-size: 9pt; color: #4c5470; }
+.notes { margin-top: 6mm; padding: 4mm 5mm; border-radius: 3mm; background: #f6f7fb; font-size: 9pt; color: #4c5470; }
 .notes li { margin-left: 4mm; margin-top: 1mm; }
-footer { margin: 6mm 16mm 12mm; padding-top: 4mm; border-top: 2px solid #0e1a3a; display: flex; justify-content: space-between; gap: 6mm; font-size: 9pt; }
-footer b { color: #0e1a3a; }
+footer { margin: 6mm 16mm 12mm; padding-top: 4mm; border-top: 2px solid #0c0f2e; display: flex; justify-content: space-between; gap: 6mm; font-size: 9pt; }
+footer b { color: #0c0f2e; }
 </style></head><body><div class="page">
 <header>
     <div class="brand"><img src="data:image/png;base64,${logo}" alt=""><div><b>Nexus CAD Studio</b><small>Edison Ochieng · Nairobi, Kenya</small></div></div>
@@ -97,8 +101,12 @@ ${GROUPS.map(([cat, title]) => `    <h2>${title}</h2>\n    <table>${rows(cat)}\n
     const browser = await playwright.chromium.launch();
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);   // the website's fonts (Google Fonts)
+    await page.evaluate(() => document.fonts.ready);   // the website's fonts (embedded above)
     await page.pdf({ path: OUT, format: 'A4', printBackground: true, preferCSSPageSize: true });
+    // Page-1 cover for the library card (js/pdf-viewer.js), so it always matches the PDF
+    await page.emulateMedia({ media: 'print' });
+    await page.setViewportSize({ width: 794, height: 1123 });
+    await page.screenshot({ path: path.join(ROOT, 'images', 'pdf-covers', 'nexus-cad-studio-rate-card.jpg'), type: 'jpeg', quality: 80, clip: { x: 0, y: 0, width: 794, height: 1123 }, scale: 'css' });
     await browser.close();
     console.log('wrote ' + path.relative(ROOT, OUT));
 })();

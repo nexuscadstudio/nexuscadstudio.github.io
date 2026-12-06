@@ -11,6 +11,10 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
+// The site's own fonts, embedded so the document looks the same everywhere (no Google Fonts needed)
+const SITE_FONTS = [['Figtree', 'figtree-latin.woff2', '300 900'], ['JetBrains Mono', 'jetbrains-mono-latin.woff2', '100 800']]
+    .map(([f, file, w]) => `@font-face { font-family: '${f}'; font-weight: ${w}; src: url(data:font/woff2;base64,${require('fs').readFileSync(require('path').join(__dirname, '..', 'fonts', file)).toString('base64')}) format('woff2'); }`).join('\n');
+
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'pdfs/edison-ochieng-portfolio.pdf');
 const SITE = 'https://nexuscadstudio.github.io/';
@@ -35,7 +39,7 @@ const sprite = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<sv
 const icon = (n) => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
 const COVERS = {
     teal: 'linear-gradient(135deg,#12b3a4,#1a73d9)', blue: 'linear-gradient(135deg,#3b7bff,#1b2f7a)', violet: 'linear-gradient(135deg,#8b6cff,#c24fd0)',
-    green: 'linear-gradient(135deg,#22c07a,#0f7f6e)', rose: 'linear-gradient(135deg,#ff6f91,#b5245e)', sun: 'linear-gradient(135deg,#ffbe3d,#ff6b4a)', coral: 'linear-gradient(135deg,#ff7a59,#e2457a)'
+    green: 'linear-gradient(135deg,#22c07a,#0f7f6e)', rose: 'linear-gradient(135deg,#ff6f91,#b5245e)', sun: 'linear-gradient(135deg,#ffbe3d,#2e3192)', coral: 'linear-gradient(135deg,#ff7a59,#e2457a)'
 };
 const photo = dataUri('images/profile/edison-portrait.jpg') || dataUri('images/profile/edison.jpg');
 const year = new Date().getFullYear();
@@ -65,100 +69,101 @@ const pairs = [];
 for (let i = 0; i < PROJECTS.length; i += 2) pairs.push(PROJECTS.slice(i, i + 2));
 const page = (inner, cls = '') => '<section class="page ' + cls + '">' + inner + '<footer class="pfoot"><span>Edison Ochieng · Nexus CAD Studio</span><span>' + esc(SITE.replace('https://', '')) + '</span></footer></section>';
 
-const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${SITE_FONTS}</style>
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 9.5pt; line-height: 1.45; letter-spacing: -0.005em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: 'Figtree', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #18203a; font-size: 9.5pt; line-height: 1.45; letter-spacing: -0.005em; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .ic { width: 1em; height: 1em; }
-h1, h2, h3, b.serif { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 500; }
+h1, h2, h3, b.serif { font-family: 'Figtree', Georgia, 'Times New Roman', serif; font-weight: 600; }
 .page { width: 210mm; height: 297mm; padding: 16mm 16mm 20mm; position: relative; overflow: hidden; page-break-after: always; }
-.pfoot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7b8199; border-top: 1px solid #e9e0d0; padding-top: 3mm; }
-.kicker { font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #c43d22; }
-h2 { font-size: 22pt; color: #0e1a3a; margin: 2mm 0 6mm; letter-spacing: -.01em; }
-h2 em { color: #c43d22; }
+.pfoot { position: absolute; left: 16mm; right: 16mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 8pt; color: #7b8199; border-top: 1px solid #e3e5ef; padding-top: 3mm; }
+.kicker { font-size: 8pt; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #2e3192; }
+h2 { font-size: 22pt; color: #0c0f2e; margin: 2mm 0 6mm; letter-spacing: -.01em; }
+h2 em { color: #2e3192; }
 /* cover */
-.cover-page { background: #0e1a3a; color: #fff; padding: 0; }
+.cover-page { background: #0c0f2e; color: #fff; padding: 0; }
 .cover-page .pfoot { border-color: rgba(255,255,255,.15); color: rgba(255,255,255,.6); }
 .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
 .b1 { width: 120mm; height: 120mm; background: #7457f2; top: -40mm; left: -40mm; }
-.b2 { width: 110mm; height: 110mm; background: #ff6b4a; bottom: 20mm; right: -40mm; opacity: .45; }
+.b2 { width: 110mm; height: 110mm; background: #2e3192; bottom: 20mm; right: -40mm; opacity: .45; }
 .b3 { width: 80mm; height: 80mm; background: #13a89e; bottom: -30mm; left: 30mm; opacity: .4; }
 .cover-inner { position: relative; z-index: 1; height: 100%; padding: 22mm 18mm; display: flex; flex-direction: column; }
 .brand { display: flex; align-items: center; gap: 4mm; }
-.mark { width: 13mm; height: 13mm; border-radius: 3.5mm; display: grid; place-items: center; background: linear-gradient(135deg,#ffb627,#ff6b4a); color: #0e1a3a; font: 600 15pt Georgia, serif; }
-.brand b { display: block; font: 600 14pt Georgia, serif; }
+.mark img { width: 78%; height: 78%; object-fit: contain; }
+.mark { width: 13mm; height: 13mm; border-radius: 3.5mm; display: grid; place-items: center; background: #fff; color: #0c0f2e; font: 600 15pt 'Figtree', sans-serif; }
+.brand b { display: block; font: 600 14pt 'Figtree', sans-serif; }
 .brand small { font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
 .cover-main { flex: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 10mm; align-items: center; }
 .cover-main .tag { display: inline-block; padding: 1.5mm 4mm; border-radius: 99px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: 8.5pt; font-weight: 600; }
 .cover-main h1 { margin-top: 6mm; font-size: 44pt; line-height: 1.02; letter-spacing: -.02em; }
-.cover-main h1 em { color: #ffb627; font-style: italic; }
+.cover-main h1 em { color: #00a3e0; font-style: italic; }
 .cover-main .sub { margin-top: 5mm; font-size: 13pt; color: rgba(255,255,255,.85); }
-.cover-main .tl { margin-top: 2mm; color: #ffb627; font-weight: 600; font-size: 10pt; }
+.cover-main .tl { margin-top: 2mm; color: #00a3e0; font-weight: 600; font-size: 10pt; }
 .photo { width: 100%; aspect-ratio: 2/3; border-radius: 6mm; object-fit: cover; box-shadow: 0 10mm 25mm rgba(0,0,0,.4); border: 2mm solid rgba(255,255,255,.9); }
-.photo-ph { width: 100%; aspect-ratio: 2/3; border-radius: 6mm; background: linear-gradient(135deg,#172656,#0e1a3a); display: grid; place-items: center; font: 600 40pt Georgia, serif; color: #ffb627; }
+.photo-ph { width: 100%; aspect-ratio: 2/3; border-radius: 6mm; background: linear-gradient(135deg,#1b1e4b,#0c0f2e); display: grid; place-items: center; font: 600 40pt 'Figtree', sans-serif; color: #00a3e0; }
 .cover-contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; font-size: 9pt; }
 .cover-contact div { padding: 3.5mm 4mm; border-radius: 3mm; background: rgba(255,255,255,.07); }
-.cover-contact span { display: block; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: #ffb627; font-weight: 700; }
+.cover-contact span { display: block; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: #00a3e0; font-weight: 700; }
 /* about */
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 9mm; }
 .lead { font-size: 11pt; color: #4c5470; }
 .stats { margin: 7mm 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
-.stats div { padding: 4mm; border-radius: 3mm; background: #fbf6ee; }
-.stats b { display: block; font: 600 20pt Georgia, serif; color: #0e1a3a; }
+.stats div { padding: 4mm; border-radius: 3mm; background: #f6f7fb; }
+.stats b { display: block; font: 600 20pt 'JetBrains Mono', monospace; color: #0c0f2e; }
 .stats span { font-size: 8.5pt; color: #4c5470; }
 h4 { font-size: 8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #646a82; margin: 6mm 0 3mm; }
 .ticks { list-style: none; display: grid; gap: 1.6mm; }
 .ticks li { position: relative; padding-left: 5mm; color: #4c5470; }
 .ticks li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #1fae6a; }
-.side { padding: 5mm 5.5mm; border-radius: 4mm; background: #fbf6ee; font-size: 8.6pt; line-height: 1.4; }
+.side { padding: 5mm 5.5mm; border-radius: 4mm; background: #f6f7fb; font-size: 8.6pt; line-height: 1.4; }
 .side h4 { margin: 4mm 0 1.5mm; }
 .side h4:first-child { margin-top: 0; }
 .cert { margin-top: 1.6mm; }
-.cert b { display: inline; font-weight: 600; color: #0e1a3a; }
+.cert b { display: inline; font-weight: 600; color: #0c0f2e; }
 .cert span { color: #646a82; }
 .cert span::before { content: ' · '; }
 .exp { margin-top: 2mm; }
-.exp b { color: #0e1a3a; font-weight: 600; }
+.exp b { color: #0c0f2e; font-weight: 600; }
 .exp span { display: block; font-size: 8pt; color: #646a82; }
 /* projects */
-.project { display: grid; grid-template-columns: 78mm 1fr; gap: 7mm; padding: 6mm 0; border-bottom: 1px solid #e9e0d0; height: 118mm; }
+.project { display: grid; grid-template-columns: 78mm 1fr; gap: 7mm; padding: 6mm 0; border-bottom: 1px solid #e3e5ef; height: 118mm; }
 .project:last-of-type { border-bottom: 0; }
 .pmedia { border-radius: 4mm; overflow: hidden; height: 100%; }
 .pmedia.cover { position: relative; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; gap: 4mm; padding: 7mm; }
 .pmedia.cover::after { content: ''; position: absolute; right: -14mm; top: -14mm; width: 50mm; height: 50mm; border-radius: 50%; border: 7mm solid rgba(255,255,255,.12); }
 .cicon { width: 13mm; height: 13mm; border-radius: 3.5mm; display: grid; place-items: center; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.3); font-size: 18pt; }
-.pmedia.cover b { font: 600 17pt/1.15 Georgia, serif; }
+.pmedia.cover b { font: 600 17pt/1.15 'Figtree', sans-serif; }
 .pmedia.imgs { display: grid; gap: 2mm; }
 .pmedia.imgs img { width: 100%; height: 100%; object-fit: cover; border-radius: 2mm; min-height: 0; }
 .pmedia.imgs.n2 { grid-template-rows: 1fr 1fr; }
 .pmedia.imgs.n3 { grid-template-rows: 1.4fr 1fr; grid-template-columns: 1fr 1fr; }
 .pmedia.imgs.n3 img:first-child { grid-column: 1 / -1; }
-.pcat { font-size: 7.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #c43d22; }
-.project h3 { font-size: 15pt; line-height: 1.2; color: #0e1a3a; margin-top: 1mm; }
+.pcat { font-size: 7.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #2e3192; }
+.project h3 { font-size: 15pt; line-height: 1.2; color: #0c0f2e; margin-top: 1mm; }
 .psub { font-size: 9pt; color: #646a82; font-weight: 600; margin-top: .5mm; }
 .psum { margin: 3mm 0; color: #4c5470; }
 .project .ticks { gap: 1mm; font-size: 9pt; }
 .ptags { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 1.5mm; }
-.ptags span { padding: .8mm 2.5mm; border-radius: 99px; background: #f3eadb; font-size: 7.5pt; font-weight: 600; color: #4c5470; }
+.ptags span { padding: .8mm 2.5mm; border-radius: 99px; background: #eceef6; font-size: 7.5pt; font-weight: 600; color: #4c5470; }
 .plink { margin-top: 3mm; font-size: 7.5pt; color: #2f6bff; }
 /* services */
 .svc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm; }
-.svc div { padding: 4.5mm 5mm; border-radius: 3.5mm; border: 1px solid #e9e0d0; }
-.svc b { font: 600 12pt Georgia, serif; color: #0e1a3a; }
+.svc div { padding: 4.5mm 5mm; border-radius: 3.5mm; border: 1px solid #e3e5ef; }
+.svc b { font: 600 12pt 'Figtree', sans-serif; color: #0c0f2e; }
 .svc p { color: #4c5470; font-size: 9pt; margin-top: 1mm; }
 .svc em { display: block; margin-top: 2mm; font-style: normal; font-weight: 700; color: #137a49; font-size: 9.5pt; }
-.cta { margin-top: 8mm; padding: 8mm; border-radius: 5mm; background: #0e1a3a; color: #fff; display: grid; grid-template-columns: 1.2fr 1fr; gap: 6mm; align-items: center; }
+.cta { margin-top: 8mm; padding: 8mm; border-radius: 5mm; background: #0c0f2e; color: #fff; display: grid; grid-template-columns: 1.2fr 1fr; gap: 6mm; align-items: center; }
 .cta h3 { font-size: 18pt; }
 .cta p { color: rgba(255,255,255,.75); margin-top: 2mm; }
 .cta ul { list-style: none; display: grid; gap: 2mm; font-size: 9.5pt; }
-.cta li span { display: block; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: #ffb627; font-weight: 700; }
+.cta li span { display: block; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: #00a3e0; font-weight: 700; }
 </style></head><body>${sprite}
 
 <section class="page cover-page">
     <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
     <div class="cover-inner">
-        <div class="brand"><span class="mark">EO</span><div><b>Nexus CAD Studio</b><small>Engineering · Graphic design · Training</small></div></div>
+        <div class="brand"><span class="mark"><img src="${'data:image/png;base64,' + require('fs').readFileSync(require('path').join(__dirname, '..', 'images', 'nexus-cad-studio-logo.png')).toString('base64')}" alt=""></span><div><b>Nexus CAD Studio</b><small>Engineering · Graphic design · Training</small></div></div>
         <div class="cover-main">
             <div>
                 <span class="tag">Portfolio ${year}</span>
@@ -225,9 +230,9 @@ ${page(`
     const browser = await playwright.chromium.launch();
     const pg = await browser.newPage();
     await pg.setContent(html, { waitUntil: 'networkidle' });
-    await pg.evaluate(() => document.fonts.ready);   // the website's fonts (Google Fonts)
+    await pg.evaluate(() => document.fonts.ready);   // the website's fonts (embedded above)
     // Downscale photos so the PDF stays small enough to email
-    await pg.evaluate(() => Promise.all([...document.images].filter((i) => i.src.startsWith('data:')).map((img) => {
+    await pg.evaluate(() => Promise.all([...document.images].filter((i) => i.src.startsWith('data:') && !i.closest('.mark')).map((img) => {
         const max = img.classList.contains('photo') ? 900 : 1100;
         const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
         const c = document.createElement('canvas');
@@ -237,6 +242,10 @@ ${page(`
         return img.decode().catch(() => {});
     })));
     await pg.pdf({ path: OUT, format: 'A4', printBackground: true, preferCSSPageSize: true });
+    // Page-1 cover for the library card (js/pdf-viewer.js), so it always matches the PDF
+    await pg.emulateMedia({ media: 'print' });
+    await pg.setViewportSize({ width: 794, height: 1123 });
+    await pg.screenshot({ path: path.join(ROOT, 'images', 'pdf-covers', 'edison-ochieng-portfolio.jpg'), type: 'jpeg', quality: 80, clip: { x: 0, y: 0, width: 794, height: 1123 }, scale: 'css' });
     await browser.close();
     console.log('wrote ' + path.relative(ROOT, OUT));
 })();

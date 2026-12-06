@@ -17,8 +17,8 @@
     const imgCache = {};
 
     const fonts = Promise.all([
-        new FontFace('Fraunces', 'url(../fonts/fraunces-latin.woff2)', { weight: '300 900' }).load(),
-        new FontFace('Jakarta', 'url(../fonts/plus-jakarta-sans-latin.woff2)', { weight: '200 800' }).load()
+        new FontFace('Fraunces', 'url(../fonts/figtree-latin.woff2)', { weight: '300 900' }).load(),
+        new FontFace('Jakarta', 'url(../fonts/figtree-latin.woff2)', { weight: '300 900' }).load()
     ]).then((f) => f.forEach((x) => document.fonts.add(x))).catch(() => { /* system fonts */ });
 
     function loadImg(src) {
@@ -71,21 +71,21 @@
         if (!c) return;
         await fonts;
         // Background
-        ctx.fillStyle = '#0e1a3a'; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = '#0c0f2e'; ctx.fillRect(0, 0, W, H);
         const g1 = ctx.createRadialGradient(W * 0.9, 120, 40, W * 0.9, 120, 760); g1.addColorStop(0, 'rgba(255,182,39,.55)'); g1.addColorStop(1, 'rgba(255,182,39,0)');
         ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
         const g2 = ctx.createRadialGradient(80, H - 160, 40, 80, H - 160, 820); g2.addColorStop(0, 'rgba(226,69,122,.45)'); g2.addColorStop(1, 'rgba(226,69,122,0)');
         ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
         let y = 150;
         // Brand
-        ctx.fillStyle = '#ffb627'; ctx.font = '800 34px Jakarta, Arial'; ctx.fillText('NEXUS CAD STUDIO', PAD, y);
+        ctx.fillStyle = '#00a3e0'; ctx.font = '800 34px Jakarta, Arial'; ctx.fillText('NEXUS CAD STUDIO', PAD, y);
         ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '500 30px Jakarta, Arial'; ctx.fillText('Edison Ochieng · Nairobi', PAD, y + 48);
         y += 140;
         // Badge
         ctx.font = '800 32px Jakarta, Arial';
         const bw = Math.min(W - 2 * PAD, ctx.measureText(c.badge.toUpperCase()).width + 64);
-        rounded(PAD, y, bw, 70, 35); ctx.fillStyle = '#ffb627'; ctx.fill();
-        ctx.fillStyle = '#0e1a3a'; ctx.fillText(c.badge.toUpperCase(), PAD + 32, y + 47, bw - 64);
+        rounded(PAD, y, bw, 70, 35); ctx.fillStyle = '#00a3e0'; ctx.fill();
+        ctx.fillStyle = '#0c0f2e'; ctx.fillText(c.badge.toUpperCase(), PAD + 32, y + 47, bw - 64);
         y += 130;
         // Title
         const tl = wrap(c.title, '600 104px Fraunces, Georgia', W - 2 * PAD, 4);
@@ -120,14 +120,14 @@
         // Detail lines (the countdown / seats left in the highlight colour)
         ctx.font = '500 44px Jakarta, Arial';
         laid.forEach((ls, i) => {
-            ctx.fillStyle = /^(Starts|Only|Offer ends)/.test(c.lines[i]) ? '#ffb627' : 'rgba(255,255,255,.9)';
+            ctx.fillStyle = /^(Starts|Only|Offer ends)/.test(c.lines[i]) ? '#00a3e0' : 'rgba(255,255,255,.9)';
             for (const t of ls) { if (y + 40 > bottom) return; ctx.fillText(t, PAD, y + 40); y += 60; }
             y += 14;
         });
         // Call to action + contacts (pinned to the bottom)
         const by = H - 330;
-        rounded(PAD, by, W - 2 * PAD, 130, 65); ctx.fillStyle = '#ffb627'; ctx.fill();
-        ctx.fillStyle = '#0e1a3a'; ctx.font = '800 50px Jakarta, Arial'; ctx.textAlign = 'center';
+        rounded(PAD, by, W - 2 * PAD, 130, 65); ctx.fillStyle = '#00a3e0'; ctx.fill();
+        ctx.fillStyle = '#0c0f2e'; ctx.font = '800 50px Jakarta, Arial'; ctx.textAlign = 'center';
         ctx.fillText(c.cta, W / 2, by + 82, W - 2 * PAD - 60);
         ctx.fillStyle = '#ffffff'; ctx.font = '600 40px Jakarta, Arial';
         ctx.fillText('WhatsApp ' + D.whatsapp, W / 2, H - 120);
@@ -148,7 +148,7 @@
                 const lx = gx + i * (leaf + 10);
                 ctx.fillStyle = '#13a89e';
                 for (let k = 1; k < 12; k++) ctx.fillRect(lx + k * leaf / 12 - 3, gy, 7, gh);
-                ctx.strokeStyle = '#0e1a3a'; ctx.lineWidth = f; ctx.strokeRect(lx + f / 2, gy + f / 2, leaf - f, gh - f);
+                ctx.strokeStyle = '#0c0f2e'; ctx.lineWidth = f; ctx.strokeRect(lx + f / 2, gy + f / 2, leaf - f, gh - f);
                 ctx.fillStyle = '#2b3c7d'; ctx.fillRect(lx, gy + gh / 2 - 6, leaf, 12);
             }
         } else if (kind === 'sheet') {
@@ -159,23 +159,23 @@
             const fx = x + w * 0.55, fy = y + h * 0.18, fw = w * 0.34, fh = h * 0.6;
             ctx.fillStyle = 'rgba(19,168,158,.18)'; ctx.fillRect(fx, fy, fw, fh);
             ctx.strokeStyle = '#13a89e'; ctx.lineWidth = 6; ctx.strokeRect(fx, fy, fw, fh);
-            ctx.strokeStyle = '#ff6b4a'; ctx.setLineDash([22, 14]); ctx.lineWidth = 6;
+            ctx.strokeStyle = '#2e3192'; ctx.setLineDash([22, 14]); ctx.lineWidth = 6;
             [0.32, 0.68].forEach((p) => { ctx.beginPath(); ctx.moveTo(fx + fw * p, fy); ctx.lineTo(fx + fw * p, fy + fh); ctx.stroke(); });
             ctx.setLineDash([]);
-            ctx.fillStyle = '#0e1a3a'; ctx.font = '700 34px Jakarta, Arial'; ctx.textAlign = 'center';
+            ctx.fillStyle = '#0c0f2e'; ctx.font = '700 34px Jakarta, Arial'; ctx.textAlign = 'center';
             ctx.fillText('KES 264 each', ux + uw / 2, y + h - 30); ctx.fillText('flat 104 × 120', fx + fw / 2, y + h - 30);
             ctx.textAlign = 'left';
         } else {
             // A quotation page
             const pw = w * 0.56, ph = h * 0.84, px = cx - pw / 2, py = cy - ph / 2;
             ctx.fillStyle = '#ffffff'; ctx.shadowColor = 'rgba(14,26,58,.2)'; ctx.shadowBlur = 30; ctx.fillRect(px, py, pw, ph); ctx.shadowBlur = 0;
-            ctx.fillStyle = '#ffb627'; rounded(px + 30, py + 30, 110, 70, 14); ctx.fill();
-            ctx.fillStyle = '#0e1a3a'; ctx.font = '800 26px Jakarta, Arial'; ctx.fillText('LOGO', px + 50, py + 74);
+            ctx.fillStyle = '#00a3e0'; rounded(px + 30, py + 30, 110, 70, 14); ctx.fill();
+            ctx.fillStyle = '#0c0f2e'; ctx.font = '800 26px Jakarta, Arial'; ctx.fillText('LOGO', px + 50, py + 74);
             ctx.font = '600 40px Fraunces, Georgia'; ctx.textAlign = 'right'; ctx.fillText('QUOTATION', px + pw - 30, py + 76); ctx.textAlign = 'left';
             ctx.fillStyle = '#13a89e'; ctx.fillRect(px + 30, py + 124, pw - 60, 6);
-            ctx.fillStyle = '#0e1a3a'; ctx.fillRect(px + 30, py + 160, pw - 60, 40);
+            ctx.fillStyle = '#0c0f2e'; ctx.fillRect(px + 30, py + 160, pw - 60, 40);
             ctx.fillStyle = '#e3e6ee'; for (let i = 0; i < 4; i++) ctx.fillRect(px + 30, py + 228 + i * 46, pw - 60 - (i % 2) * 80, 18);
-            ctx.fillStyle = '#0e1a3a'; ctx.font = '800 34px Jakarta, Arial'; ctx.textAlign = 'right'; ctx.fillText('KES 69,798', px + pw - 30, py + ph - 40); ctx.textAlign = 'left';
+            ctx.fillStyle = '#0c0f2e'; ctx.font = '800 34px Jakarta, Arial'; ctx.textAlign = 'right'; ctx.fillText('KES 69,798', px + pw - 30, py + ph - 40); ctx.textAlign = 'left';
         }
         ctx.restore();
     }

@@ -48,8 +48,8 @@ function html(c, pageUrl) {
     // Topics of a session: group headings in bold, topics separated by dots, so each session fits one table row
     const cell = (s) => s.groups.map((g) => `<p>${g.h ? `<b>${esc(g.h)}:</b> ` : ''}${g.items.map(esc).join(' · ')}</p>`).join('');
     return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(c.name)} training syllabus</title><style>
-@font-face { font-family: Jakarta; src: url(${font('plus-jakarta-sans-latin.woff2')}) format('woff2'); font-weight: 200 800; }
-@font-face { font-family: Fraunces; src: url(${font('fraunces-latin.woff2')}) format('woff2'); font-weight: 300 900; }
+@font-face { font-family: Jakarta; src: url(${font('figtree-latin.woff2')}) format('woff2'); font-weight: 300 900; }
+@font-face { font-family: Fraunces; src: url(${font('figtree-latin.woff2')}) format('woff2'); font-weight: 300 900; }
 @page { size: A4; margin: 14mm 0 16mm; }
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { background: ${BG}; }

@@ -295,6 +295,13 @@ window.SEARCH_INDEX = [
   "x": "blog articles tips tutorials"
  },
  {
+  "k": "page",
+  "t": "Library",
+  "d": "Reports, guides and profiles to read as a flipbook: zoom, full screen and share a page.",
+  "u": "library/index.html",
+  "x": "library pdf report guide profile flipbook read document portfolio rate card"
+ },
+ {
   "k": "article",
   "t": "Building a bench vise in SolidWorks: inside our end-of-course project",
   "d": "Why trainees finish the SolidWorks course by designing a working bench vise: lead screw, guide rods, serrated jaws, a sheet-metal base plate, a screw mate and a full drawing set.",

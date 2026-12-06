@@ -24,7 +24,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://nexuscadstudio.github.io/';
 const WHATSAPP = '254708639473';
-const CSS_V = 'css/style.css?v=46';
+const CSS_V = 'css/style.css?v=48';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const written = {};   // every page built in this run, for the translation list at the end
@@ -273,7 +273,7 @@ function head({ title, description, url, image, type, jsonld, article }) {
     <meta name="description" content="${esc(description)}">
     <meta name="author" content="Edison Ochieng">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0e1a3a">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${url}">
     <link rel="alternate" hreflang="fr" href="${lang('fr')}">
@@ -300,8 +300,7 @@ function head({ title, description, url, image, type, jsonld, article }) {
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="preload" href="../fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../${CSS_V}">
     <script>
         document.documentElement.classList.add('js');
@@ -330,20 +329,19 @@ function header(current) {
 
     <header class="site-header" id="site-header">
         <div class="container header-inner">
-            <a href="../index.html" class="brand">
-                <span class="brand-mark">EO</span>
-                <span class="brand-text">Edison Ochieng<small>Nexus CAD Studio</small></span>
+            <a href="../index.html" class="brand" aria-label="Nexus CAD Studio home">
+                <img class="brand-logo" src="../images/logo-mark.png" alt="" width="30" height="32">
+                <span class="brand-text">Nexus <span>CAD Studio</span></span>
             </a>
 
             <nav class="site-nav" id="site-nav" aria-label="Primary">
-                ${a('../start/index.html', 'Start here', 'start')}
                 ${a('../index.html#services', 'Services')}
                 ${a('../index.html#work', 'Work', 'work')}
+                ${a('../training/index.html', 'Training', 'training')}
+                ${a('../library/index.html', 'Library', 'library')}
+                ${a('../calculators/index.html', 'Free tools', 'calculators')}
                 ${a('../blog/index.html', 'CAD Tips', 'blog')}
                 ${a('../index.html#pricing', 'Pricing')}
-                ${a('../training/index.html', 'Training', 'training')}
-                ${a('../calculators/index.html', 'Free tools', 'calculators')}
-                ${a('../index.html#contact', 'Contact')}
                 <button type="button" class="nav-search" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Search</button>
                 <a href="../index.html#brief" class="btn btn-sun nav-cta">Start a project</a>
             </nav>
@@ -376,45 +374,55 @@ function footer(extraScripts = '') {
     <footer class="site-footer">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <a href="../index.html" class="brand brand-light">
-                    <span class="brand-mark">EO</span>
-                    <span class="brand-text">Edison Ochieng<small>Nexus CAD Studio</small></span>
+                <a href="../index.html" class="brand brand-light" aria-label="Nexus CAD Studio home">
+                    <img class="brand-logo" src="../images/logo-mark.png" alt="" width="30" height="32">
+                    <span class="brand-text">Nexus <span>CAD Studio</span></span>
                 </a>
-                <p>CAD design, FEA simulation and CAD training from Nairobi, Kenya.</p>
+                <p>Mechanical design, simulation, graphic design and CAD training, from Nairobi, Kenya.</p>
+                <p class="footer-contact"><a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">+254 708 639 473</a><br><a href="../index.html#contact" class="js-email" data-user="edisonochieng24" data-domain="gmail.com">Email</a></p>
             </div>
-            <nav class="footer-col" aria-label="Footer">
-                <h2>Explore</h2>
-                <a href="../start/index.html">Start here: choose your path</a>
-                <a href="../account/index.html">My account</a>
-                <a href="../pay/index.html">Make a payment</a>
+            <nav class="footer-col" aria-label="Hire">
+                <h2>Hire</h2>
                 <a href="../index.html#services">Services</a>
-                <a href="../index.html#work">Work</a>
-                <a href="../blog/index.html">CAD Tips</a>
-                <a href="../training/index.html">CAD training</a>
-                <a href="../calculators/index.html">Free tools</a>
-                <a href="../quote/index.html">Sheet-metal quote tool</a>
-                <a href="../steel/index.html">Gate &amp; grill estimator</a>
-                <a href="../exams/index.html">SolidWorks exam practice</a>
+                <a href="../index.html#work">Projects</a>
                 <a href="../index.html#pricing">Pricing</a>
                 <a href="../index.html#brief">Start a project</a>
-                <a href="../track/index.html">Track your project</a>
-                <a href="../verify/index.html">Verify a certificate</a>
-                <a href="../cv/index.html">Online CV</a>
-                <a href="../cv-tailor/index.html">Free CV tailor</a>
                 <a href="../index.html#faq">FAQ</a>
             </nav>
-            <div class="footer-col">
+            <nav class="footer-col" aria-label="Learn">
+                <h2>Learn</h2>
+                <a href="../training/index.html">CAD training</a>
+                <a href="../exams/index.html">SolidWorks exam practice</a>
+                <a href="../library/index.html">Library</a>
+                <a href="../blog/index.html">CAD Tips</a>
+                <a href="../verify/index.html">Verify a certificate</a>
+            </nav>
+            <nav class="footer-col" aria-label="Tools">
+                <h2>Tools</h2>
+                <a href="../quote/index.html">Sheet-metal quotes</a>
+                <a href="../steel/index.html">Gate &amp; grill estimator</a>
+                <a href="../calculators/index.html">Calculators</a>
+                <a href="../cv-tailor/index.html">CV tailor</a>
+                <a href="../start/index.html">Choose your path</a>
+            </nav>
+            <nav class="footer-col" aria-label="Account">
+                <h2>Account</h2>
+                <a href="../account/index.html">Sign in</a>
+                <a href="../account/index.html#create">Create account</a>
+                <a href="../track/index.html">Track a project</a>
+                <a href="../pay/index.html">Make a payment</a>
+                <a href="../cv/index.html">About Edison</a>
+            </nav>
+            <div class="footer-col footer-social">
                 <h2>Connect</h2>
-                <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp</a>
-                <a href="../index.html#contact" class="js-email" data-user="edisonochieng24" data-domain="gmail.com">Email</a>
                 <a href="https://www.linkedin.com/in/edison-ochieng-870a37229/" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://edisonengineer.github.io/" target="_blank" rel="noopener" class="footer-recruit">Job portfolio (for recruiters)</a>
                 <a href="https://www.instagram.com/e_d_i_s_o_n_engineer/" target="_blank" rel="noopener">Instagram</a>
                 <a href="https://maps.app.goo.gl/zQxnkEdhVsguUnKh7" target="_blank" rel="noopener">Google Maps</a>
+                <a href="https://edisonengineer.github.io/" target="_blank" rel="noopener" class="footer-recruit">Job portfolio</a>
             </div>
         </div>
         <div class="container footer-bottom">
-            <p>&copy; <span id="year">2026</span> Edison Ochieng &middot; Nexus CAD Studio</p>
+            <p>&copy; <span id="year">2026</span> Nexus CAD Studio &middot; Edison Ochieng</p>
             <div class="footer-bottom-links">
                 <a href="#main">Back to top &uarr;</a>
             </div>
@@ -425,7 +433,7 @@ function footer(extraScripts = '') {
 
 ${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=40" data-sw="../js/i18n-sw.js?v=37" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
     <script defer src="../js/pages.js?v=20"></script>
-    <script defer src="../js/account.js?v=4" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
+    <script defer src="../js/account.js?v=5" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
     <script defer src="../js/search.js?v=1"></script>
 </body>
 </html>
@@ -2107,8 +2115,8 @@ function accountPage() {
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">My account</span>
                 </nav>
                 <p class="page-kicker">My account</p>
-                <h1 class="page-title">Everything in one place.</h1>
-                <p class="page-lede">Your exam pass, Quote Pro, practice results, training, projects and invoices, on any phone or computer. No password: you log in with a code sent to your email.</p>
+                <h1 class="page-title">One account for <em>everything</em>.</h1>
+                <p class="page-lede">Projects, quotes, M-Pesa payments, files, training, your exam pass and Quote Pro, on any phone or computer. No password: you log in with a code sent to your email. Sent a project brief? Your account is already made with that email.</p>
             </div>
         </section>
 
@@ -2160,6 +2168,43 @@ function verifyPage() {
 ` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/verify.js?v=1"></script>\n');
 }
 
+/* ---------- Library: flipbook reader for the PDFs listed in js/pdf-viewer.js ---------- */
+function libraryPage() {
+    const url = SITE + 'library/';
+    const description = 'Reports, guides and profiles from Nexus CAD Studio. Read them as a page-turning book in your browser, zoom in, or share a link to any page.';
+    return head({ title: 'Library: reports, guides & profiles | Nexus CAD Studio', description, url, image: SITE + 'og-image.jpg?v=2', type: 'website', jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Library', url, description } }) + '\n' + header('library') + `
+    <main id="main">
+        <section class="page-hero theme-blue">
+            <div class="container page-hero-inner">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Library</span>
+                </nav>
+                <p class="page-kicker">Library</p>
+                <h1 class="page-title">Flip through reports, guides and <em>profiles</em>.</h1>
+                <p class="page-lede">Read every document as a real book, right in your browser, with nothing to download first.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="library-intro">
+                    <div>
+                        <p class="kicker">All documents</p>
+                        <div class="pdf-filters" id="pdf-filters" role="group" aria-label="Filter documents"></div>
+                    </div>
+                    <ul class="library-tips">
+                        <li>${icon('check')} <span>Turn pages with a swipe, the arrow keys or the slider. Phones show one page at a time.</span></li>
+                        <li>${icon('check')} <span>Zoom in on drawings and tables, see every page at once, or read full screen.</span></li>
+                        <li>${icon('check')} <span>Share a link that opens on the page you are reading.</span></li>
+                    </ul>
+                </div>
+                <div id="pdf-grid" data-filters="pdf-filters"></div>
+            </div>
+        </section>
+    </main>
+` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/pdf-viewer.js?v=4"></script>\n');
+}
+
 /* ---------- Homepage cards ---------- */
 function homeCards(posts) {
     return posts.slice(0, 3).map((x) => postCard(x, 'blog/')).join('\n                    ');
@@ -2186,6 +2231,7 @@ ${[
         u('steel/', '0.8', 'monthly'),
         u('exams/', '0.8', 'monthly'),
         u('verify/', '0.4', 'yearly'),
+        u('library/', '0.7', 'monthly'),
         ...(loadCampaign() ? [u('offer/', '0.6', 'weekly')] : []),
         ...posts.map((p) => u('blog/' + p.slug + '.html', '0.7', 'yearly', p.updated || p.date)),
         ...projects.map((p) => u('projects/' + p.id + '.html', '0.7', 'yearly'))
@@ -2239,6 +2285,7 @@ function searchIndex(projects, posts) {
         { k: 'page', t: 'Verify a certificate', d: 'Check a Nexus CAD Studio training certificate with its code.', u: 'verify/index.html', x: 'verify certificate code training trainee check authentic employer' },
         { k: 'page', t: 'Track your project', d: 'Check the status of your project with your reference.', u: 'track/index.html', x: 'status progress order client reference tracker delivery' },
         { k: 'page', t: 'CAD Tips', d: 'All articles on CAD software, DFM and working with a designer.', u: 'blog/index.html', x: 'blog articles tips tutorials' },
+        { k: 'page', t: 'Library', d: 'Reports, guides and profiles to read as a flipbook: zoom, full screen and share a page.', u: 'library/index.html', x: 'library pdf report guide profile flipbook read document portfolio rate card' },
         ...posts.map((p) => ({ k: 'article', t: p.title, d: p.description, u: 'blog/' + p.slug + '.html', x: (p.tags || []).join(' ') + ' ' + strip(p.body).slice(0, 1200) })),
         ...ctxP.window.PACKAGES.map((p) => ({ k: 'service', t: p.name, d: p.description, p: p.price ? 'From ' + p.price : '', u: 'index.html#pricing', x: (p.includes || []).join(' ') + ' ' + p.category })),
         ...faqs
@@ -2291,6 +2338,7 @@ const CAMPAIGN = loadCampaign();
 write('offer/index.html', offerPage(CAMPAIGN));
 write('share/index.html', sharePage(TRAINING, CAMPAIGN));
 write('verify/index.html', verifyPage());
+write('library/index.html', libraryPage());
 write('start/index.html', startPage());
 write(LEAD.page, cheatSheetPage());
 write('account/index.html', accountPage());
@@ -2394,7 +2442,7 @@ function wantedTranslations() {
             addFile(DATA.test(rel.split('?')[0]) ? rel.split('?')[0] : rel);   // data files are looked up without ?v= (sw.js)
         }
     });
-    ['fonts/plus-jakarta-sans-latin.woff2', 'fonts/fraunces-latin.woff2', 'fonts/fraunces-italic-latin.woff2', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.svg'].forEach(addFile);
+    ['fonts/figtree-latin.woff2', 'fonts/jetbrains-mono-latin.woff2', 'images/logo-mark.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'favicon.svg'].forEach(addFile);
     const hash = require('crypto').createHash('sha1');
     list.forEach((u) => hash.update(u + '\n'));
     files.filter((f) => !/\.html$/.test(f) && !DATA.test(f)).forEach((f) => hash.update(fs.readFileSync(path.join(ROOT, f))));   // data changes often and is fetched fresh anyway

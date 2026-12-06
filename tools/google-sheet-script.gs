@@ -309,14 +309,17 @@ function brief_(p) {
         ['Project', project], ['Budget', clean_(p.budget, 80)], ['Deadline', clean_(p.deadline, 80)], ['Discount code', clean_(p.code, 30)], ['Details', cleanLong_(p.details, 5000)]]
     });
   } catch (err) { console.error('brief alert: ' + err); }   // the brief is saved either way
+  let madeAccount = false;
+  try { madeAccount = accountFromBrief_(email, name, clean_(p.phone, 40), ref); } catch (err) { console.error('brief account: ' + err); }
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     try {
       mail_(email, 'We received your project brief (' + ref + ')', name,
-        'Thank you for your project brief' + (p.project ? ' for <b>' + html_(clean_(p.project, 160)) + '</b>' : '') + '. I will review it and get back to you with a quote and timeline as soon as possible.',
+        'Thank you for your project brief' + (p.project ? ' for <b>' + html_(clean_(p.project, 160)) + '</b>' : '') + '. I will review it and get back to you with a quote and timeline as soon as possible. ' +
+        '<br><br>' + (madeAccount ? 'Your Nexus CAD Studio account is ready. ' : '') + 'Follow your project, quotes, payments and files at <a href="' + SITE_URL + 'account/">' + SITE_URL + 'account/</a>: log in with this email address (we send you a 6-digit code, no password needed).',
         'Brief received', 0, '', ref);
     } catch (err) { /* email quota reached: the brief is still saved */ }
   }
-  return { ok: true, ref: ref };
+  return { ok: true, ref: ref, account: madeAccount ? 'new' : 'existing' };
 }
 
 /* ---------- Articles and Works written in the sheet (published by the website's GitHub automation) ---------- */
@@ -2844,7 +2847,7 @@ function proChanged_(sh, row) {
     htmlBody: '<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#0e1a3a">' +
       '<p style="font-size:13px;letter-spacing:.08em;color:#c4422a;font-weight:bold;margin:0 0 6px">NEXUS CAD STUDIO · ' + name.toUpperCase() + '</p>' +
       '<p>Hello ' + html_(business) + ',</p><p>Thank you! Your payment is confirmed and your ' + name + ' is ' + (until ? 'renewed' : 'ready') + '. It is valid until <b>' + when + '</b>.</p>' +
-      '<p style="font-size:20px;background:#fbf6ec;border-left:4px solid #ffb627;padding:12px 14px;letter-spacing:2px"><b>' + html_(key) + '</b></p>' +
+      '<p style="font-size:20px;background:#f6f7fb;border-left:4px solid #00a3e0;padding:12px 14px;letter-spacing:2px"><b>' + html_(key) + '</b></p>' +
       '<p><a href="' + link + '" style="background:#ffb627;color:#0e1a3a;padding:12px 20px;border-radius:99px;text-decoration:none;font-weight:bold">' + (exam ? 'Start practising' : 'Open Quote Pro') + '</a></p>' +
       '<p style="font-size:13px;color:#555">' + howTo + '</p>' +
       '<p style="font-size:13px;color:#555">Questions? Reply to this email or <a href="https://wa.me/' + WHATSAPP + '">message me on WhatsApp</a>.</p>' +
@@ -3327,13 +3330,17 @@ function filesReady_(sh, row) {
 /* ---------- Accounts: log in with a code sent by email (no passwords) ----------
    ACCOUNTS tab: one row per person. "Blocked" in Status switches an account off at once.
    EXAM RESULTS tab: the practice exams each account has finished.
-   A login is a signed token kept in the browser for 30 days. The account page shows the
+   One account for every service: it is made when someone logs in for the first time, or
+   automatically from the email on a project brief (brief_ below).
+   A login is a signed token that lasts 3 hours and is renewed while the person is active on
+   the website (action=account-refresh, and every account request), so they are signed out
+   after 3 hours without activity. The account page shows the
    person's own rows from your other tabs, matched by their email: exam pass and Quote Pro
    keys (Quote Pro tab), training (Trainees), projects (Projects) and invoices (Invoices). */
 const ACCOUNTS = 'Accounts', EXRESULTS = 'Exam results';
 const ACHEAD = ['Email', 'Name', 'Phone', 'Created', 'Last login', 'Status (Active / Blocked)', 'Notes'];
 const XRHEAD = ['Date', 'Email', 'Test', 'Score %', 'Points', 'Minutes', 'By topic'];
-const ACCT_DAYS = 30;
+const ACCT_HOURS = 3;   // sliding: renewed while the person is active
 function accounts_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sh = ss.getSheetByName(ACCOUNTS);
@@ -3368,7 +3375,7 @@ function acctSecret_() {
 const hex_ = (bytes) => bytes.map((b) => ((b + 256) % 256).toString(16).padStart(2, '0')).join('');
 const acctSig_ = (text) => hex_(Utilities.computeHmacSha256Signature(text, acctSecret_())).slice(0, 40);
 function acctToken_(email) {
-  const payload = email + '|' + (Date.now() + ACCT_DAYS * 864e5);
+  const payload = email + '|' + (Date.now() + ACCT_HOURS * 3600e3);
   return Utilities.base64EncodeWebSafe(payload, Utilities.Charset.UTF_8).replace(/=+$/, '') + '.' + acctSig_(payload);
 }
 // The account a token belongs to: { email, row (1-based), r } or null (bad, expired or blocked)
@@ -3399,10 +3406,10 @@ function loginStart_(q) {
   const code = String(Math.floor(100000 + Math.random() * 900000));
   cache.put('login:' + email, JSON.stringify({ h: acctSig_('code|' + email + '|' + code), tries: 0 }), 600);
   MailApp.sendEmail({ to: email, name: SENDER, subject: code + ' is your Nexus CAD Studio login code',
-    htmlBody: '<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0e1a3a">' +
-      '<p style="font-size:13px;letter-spacing:.08em;color:#c4422a;font-weight:bold;margin:0 0 6px">NEXUS CAD STUDIO · MY ACCOUNT</p>' +
-      '<p>Your login code is:</p><p style="font-size:30px;letter-spacing:8px;font-weight:bold;background:#fbf6ec;border-left:4px solid #ffb627;padding:12px 16px">' + code + '</p>' +
-      '<p>Type it on the website within 10 minutes. If you didn\'t ask for it, ignore this email: nobody can log in without the code.</p>' +
+    htmlBody: '<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0c0f2e">' +
+      '<p style="font-size:13px;letter-spacing:.08em;color:#2e3192;font-weight:bold;margin:0 0 6px">NEXUS CAD STUDIO · MY ACCOUNT</p>' +
+      '<p>Your login code is:</p><p style="font-size:30px;letter-spacing:8px;font-weight:bold;background:#f6f7fb;border-left:4px solid #00a3e0;padding:12px 16px">' + code + '</p>' +
+      '<p>Type it on the website within 10 minutes. New here? Entering it creates your free account. If you didn\'t ask for it, ignore this email: nobody can log in without the code.</p>' +
       '<p>Edison Ochieng<br><span style="color:#555;font-size:13px">Nexus CAD Studio</span></p></div>',
     body: 'Your Nexus CAD Studio login code is ' + code + '. It works for 10 minutes. If you did not ask for it, ignore this email.' });
   return { ok: true };
@@ -3496,7 +3503,31 @@ function accountGet_(q) {
   const cache = CacheService.getScriptCache(), n = Number(cache.get('acct-get:' + a.email) || 0);
   if (n >= 120) return { ok: false, error: 'busy' };
   cache.put('acct-get:' + a.email, String(n + 1), 3600);
-  return { ok: true, account: accountData_(a.email) };
+  return { ok: true, token: acctToken_(a.email), account: accountData_(a.email) };
+}
+// The website renews the login while the person is active (sliding 3-hour session)
+function accountRefresh_(q) {
+  const a = acctFromToken_(q.t);
+  if (!a) return { ok: false, error: 'login' };
+  const cache = CacheService.getScriptCache(), n = Number(cache.get('acct-refresh:' + a.email) || 0);
+  if (n >= 60) return { ok: false, error: 'busy' };
+  cache.put('acct-refresh:' + a.email, String(n + 1), 3600);
+  return { ok: true, token: acctToken_(a.email) };
+}
+// A project brief makes the account for its email (if there isn't one), so the client can log in and follow it
+function accountFromBrief_(email, name, phone, ref) {
+  email = String(email || '').trim().toLowerCase();
+  if (!validEmail_(email)) return false;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = accounts_(), rows = sh.getDataRange().getValues();
+    if (rows.some((r, k) => k > 0 && String(r[0]).trim().toLowerCase() === email)) return false;
+    sh.appendRow([email, name || '', phone || '', new Date(), '', 'Active', 'Made from project brief ' + ref]);
+    return true;
+  } finally {
+    lock.releaseLock();
+  }
 }
 // From the website: a finished practice exam, or new profile details
 function accountPost_(p) {
@@ -3626,6 +3657,7 @@ function doGet(e) {
   if (q.action === 'login-start') return out_(loginStart_(q));
   if (q.action === 'login') return out_(loginVerify_(q));
   if (q.action === 'account') return out_(accountGet_(q));
+  if (q.action === 'account-refresh') return out_(accountRefresh_(q));
   if (q.action === 'cv-get') return out_(cvGet_(q));
   if (q.action === 'pay-info') return out_(payInfo_(q.ref));
   return out_(reviews_());

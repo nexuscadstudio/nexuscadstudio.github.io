@@ -7,7 +7,7 @@
     <meta name="description" content="Predicting the forming limit curve of additively manufactured AlSi10Mg sheet through a coupled GTN–Hill’48 simulation of the Nakajima test, so that…">
     <meta name="author" content="Edison Ochieng">
     <meta name="robots" content="index, follow">
-    <meta name="theme-color" content="#0e1a3a">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://nexuscadstudio.github.io/projects/final-year-project.html">
     <link rel="alternate" hreflang="en" href="https://nexuscadstudio.github.io/projects/final-year-project.html">
     <link rel="alternate" hreflang="fr" href="https://nexuscadstudio.github.io/projects/final-year-project.html?lang=fr">
@@ -34,9 +34,8 @@
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <link rel="manifest" href="../site.webmanifest">
-    <link rel="preload" href="../fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/style.css?v=46">
+    <link rel="preload" href="../fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../css/style.css?v=48">
     <script>
         document.documentElement.classList.add('js');
         (function () {
@@ -96,6 +95,8 @@
             <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8l2.83 5.73 6.32.92-4.58 4.46 1.08 6.3L12 17.24l-5.65 2.97 1.08-6.3L2.85 9.45l6.32-.92z"/></symbol>
             <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1 M9.5 20a1 1 0 1 0 0 .1 M17 20a1 1 0 1 0 0 .1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
             <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5h15.5v12H4z M4 7.5 15.5 4v3.5 M15.5 12.5h4v3h-4a1.5 1.5 0 0 1 0-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+            <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M4.5 20.5c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+            <symbol id="i-lock" viewBox="0 0 24 24"><path d="M5.5 10.5h13v10h-13z M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
             <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 6.5h16V20H4z M4 10.5h16 M8.5 4v4 M15.5 4v4 M8 14h2.5 M13.5 14H16 M8 17h2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         </defs>
     </svg>
@@ -105,20 +106,19 @@
 
     <header class="site-header" id="site-header">
         <div class="container header-inner">
-            <a href="../index.html" class="brand">
-                <span class="brand-mark">EO</span>
-                <span class="brand-text">Edison Ochieng<small>Nexus CAD Studio</small></span>
+            <a href="../index.html" class="brand" aria-label="Nexus CAD Studio home">
+                <img class="brand-logo" src="../images/logo-mark.png" alt="" width="30" height="32">
+                <span class="brand-text">Nexus <span>CAD Studio</span></span>
             </a>
 
             <nav class="site-nav" id="site-nav" aria-label="Primary">
-                <a href="../start/index.html">Start here</a>
                 <a href="../index.html#services">Services</a>
                 <a href="../index.html#work" class="is-current" aria-current="page">Work</a>
+                <a href="../training/index.html">Training</a>
+                <a href="../library/index.html">Library</a>
+                <a href="../calculators/index.html">Free tools</a>
                 <a href="../blog/index.html">CAD Tips</a>
                 <a href="../index.html#pricing">Pricing</a>
-                <a href="../training/index.html">Training</a>
-                <a href="../calculators/index.html">Free tools</a>
-                <a href="../index.html#contact">Contact</a>
                 <button type="button" class="nav-search" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Search</button>
                 <a href="../index.html#brief" class="btn btn-sun nav-cta">Start a project</a>
             </nav>
@@ -237,45 +237,55 @@
     <footer class="site-footer">
         <div class="container footer-grid">
             <div class="footer-brand">
-                <a href="../index.html" class="brand brand-light">
-                    <span class="brand-mark">EO</span>
-                    <span class="brand-text">Edison Ochieng<small>Nexus CAD Studio</small></span>
+                <a href="../index.html" class="brand brand-light" aria-label="Nexus CAD Studio home">
+                    <img class="brand-logo" src="../images/logo-mark.png" alt="" width="30" height="32">
+                    <span class="brand-text">Nexus <span>CAD Studio</span></span>
                 </a>
-                <p>CAD design, FEA simulation and CAD training from Nairobi, Kenya.</p>
+                <p>Mechanical design, simulation, graphic design and CAD training, from Nairobi, Kenya.</p>
+                <p class="footer-contact"><a href="https://wa.me/254708639473" target="_blank" rel="noopener">+254 708 639 473</a><br><a href="../index.html#contact" class="js-email" data-user="edisonochieng24" data-domain="gmail.com">Email</a></p>
             </div>
-            <nav class="footer-col" aria-label="Footer">
-                <h2>Explore</h2>
-                <a href="../start/index.html">Start here: choose your path</a>
-                <a href="../account/index.html">My account</a>
-                <a href="../pay/index.html">Make a payment</a>
+            <nav class="footer-col" aria-label="Hire">
+                <h2>Hire</h2>
                 <a href="../index.html#services">Services</a>
-                <a href="../index.html#work">Work</a>
-                <a href="../blog/index.html">CAD Tips</a>
-                <a href="../training/index.html">CAD training</a>
-                <a href="../calculators/index.html">Free tools</a>
-                <a href="../quote/index.html">Sheet-metal quote tool</a>
-                <a href="../steel/index.html">Gate &amp; grill estimator</a>
-                <a href="../exams/index.html">SolidWorks exam practice</a>
+                <a href="../index.html#work">Projects</a>
                 <a href="../index.html#pricing">Pricing</a>
                 <a href="../index.html#brief">Start a project</a>
-                <a href="../track/index.html">Track your project</a>
-                <a href="../verify/index.html">Verify a certificate</a>
-                <a href="../cv/index.html">Online CV</a>
-                <a href="../cv-tailor/index.html">Free CV tailor</a>
                 <a href="../index.html#faq">FAQ</a>
             </nav>
-            <div class="footer-col">
+            <nav class="footer-col" aria-label="Learn">
+                <h2>Learn</h2>
+                <a href="../training/index.html">CAD training</a>
+                <a href="../exams/index.html">SolidWorks exam practice</a>
+                <a href="../library/index.html">Library</a>
+                <a href="../blog/index.html">CAD Tips</a>
+                <a href="../verify/index.html">Verify a certificate</a>
+            </nav>
+            <nav class="footer-col" aria-label="Tools">
+                <h2>Tools</h2>
+                <a href="../quote/index.html">Sheet-metal quotes</a>
+                <a href="../steel/index.html">Gate &amp; grill estimator</a>
+                <a href="../calculators/index.html">Calculators</a>
+                <a href="../cv-tailor/index.html">CV tailor</a>
+                <a href="../start/index.html">Choose your path</a>
+            </nav>
+            <nav class="footer-col" aria-label="Account">
+                <h2>Account</h2>
+                <a href="../account/index.html">Sign in</a>
+                <a href="../account/index.html#create">Create account</a>
+                <a href="../track/index.html">Track a project</a>
+                <a href="../pay/index.html">Make a payment</a>
+                <a href="../cv/index.html">About Edison</a>
+            </nav>
+            <div class="footer-col footer-social">
                 <h2>Connect</h2>
-                <a href="https://wa.me/254708639473" target="_blank" rel="noopener">WhatsApp</a>
-                <a href="../index.html#contact" class="js-email" data-user="edisonochieng24" data-domain="gmail.com">Email</a>
                 <a href="https://www.linkedin.com/in/edison-ochieng-870a37229/" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://edisonengineer.github.io/" target="_blank" rel="noopener" class="footer-recruit">Job portfolio (for recruiters)</a>
                 <a href="https://www.instagram.com/e_d_i_s_o_n_engineer/" target="_blank" rel="noopener">Instagram</a>
                 <a href="https://maps.app.goo.gl/zQxnkEdhVsguUnKh7" target="_blank" rel="noopener">Google Maps</a>
+                <a href="https://edisonengineer.github.io/" target="_blank" rel="noopener" class="footer-recruit">Job portfolio</a>
             </div>
         </div>
         <div class="container footer-bottom">
-            <p>&copy; <span id="year">2026</span> Edison Ochieng &middot; Nexus CAD Studio</p>
+            <p>&copy; <span id="year">2026</span> Nexus CAD Studio &middot; Edison Ochieng</p>
             <div class="footer-bottom-links">
                 <a href="#main">Back to top &uarr;</a>
             </div>
@@ -286,7 +296,7 @@
 
     <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=40" data-sw="../js/i18n-sw.js?v=37" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
     <script defer src="../js/pages.js?v=20"></script>
-    <script defer src="../js/account.js?v=4" data-api="https://script.google.com/macros/s/AKfycbzhZ6fb-p7uUTFm7GCl3dvCEaiIM1p___NvuTYyAhejrTvfyUEGOq5fXxVbpROj9ok0/exec"></script>
+    <script defer src="../js/account.js?v=5" data-api="https://script.google.com/macros/s/AKfycbzhZ6fb-p7uUTFm7GCl3dvCEaiIM1p___NvuTYyAhejrTvfyUEGOq5fXxVbpROj9ok0/exec"></script>
     <script defer src="../js/analytics.js?v=3" data-code="necuscad"></script>
     <script defer src="../js/search.js?v=1"></script>
 </body>

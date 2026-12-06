@@ -6,6 +6,10 @@
      is turned on automatically, on any phone or computer.
    - account/index.html: the log-in form and "My account" (#account-app).
    - window.NexusAccount: user(), data(force), saveResult(r), logout(), onChange(fn)
+   - One account for every service: log in here, or send a project brief (the sheet
+     makes the account from the brief's email). Same email = same account.
+   - Sliding session: signed out after 3 hours without activity. While the person
+     is active the token is renewed (action=account-refresh), so it never expires mid-task.
    The Google Sheet (tools/google-sheet-script.gs, "Accounts" section) sends the
    codes, keeps the Accounts and Exam results tabs, and checks every request.
    ========================================================================= */
@@ -21,8 +25,15 @@
     const load = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
     const save = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
 
-    let session = load(SESSION);   // { t, email, name, exp }
-    if (session && !(session.exp > Date.now())) { session = null; save(SESSION, null); save(CACHED, null); }
+    const IDLE = 3 * 3600e3;            // signed out after 3 hours without activity
+    const RENEW = 20 * 60e3;            // while active, ask for a fresh token every 20 minutes
+    const NOTE = 'nca-signed-out';      // why the last session ended (shown on the log-in card)
+    const note = (why) => { try { if (why) sessionStorage.setItem(NOTE, why); else sessionStorage.removeItem(NOTE); } catch (e) { /* private mode */ } };
+    const lastNote = () => { try { return sessionStorage.getItem(NOTE) || ''; } catch (e) { return ''; } };
+
+    let session = load(SESSION);   // { t, email, name, exp, last, iat }
+    const idleFor = (x) => Date.now() - ((x && (x.last || (x.exp ? x.exp - IDLE : 0))) || 0);
+    if (session && (!(session.exp > Date.now()) || idleFor(session) > IDLE)) { session = null; save(SESSION, null); save(CACHED, null); note('idle'); }
     const hooks = [];
     const changed = () => { paintButton(); hooks.forEach((fn) => { try { fn(session); } catch (e) { /* ignore */ } }); };
 
@@ -38,13 +49,56 @@
     const post = (params) => (API ? fetch(API, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(params) }).catch(() => {}) : Promise.resolve());
 
     function login(r) {
-        session = { t: r.token, email: r.account.email, name: r.account.name || '', exp: Date.now() + 29 * 864e5 };
+        const now = Date.now();
+        session = { t: r.token, email: r.account.email, name: r.account.name || '', last: now, iat: now, exp: now + IDLE };
+        note('');
         save(SESSION, session);
         save(CACHED, { at: Date.now(), account: r.account });
         if (typeof window.track === 'function') window.track(r.isNew ? 'account-created' : 'account-login');
         changed();
     }
-    function logout() { session = null; save(SESSION, null); save(CACHED, null); changed(); }
+    function logout(why) { session = null; save(SESSION, null); save(CACHED, null); note(why || ''); changed(); }
+
+    /* ---------- Sliding 3-hour session ---------- */
+    let renewing = false;
+    function newToken(r) {   // the sheet sends a fresh token with account data and refreshes
+        if (!session || !r || !r.token) return;
+        session.t = r.token; session.iat = Date.now(); save(SESSION, session);
+    }
+    async function renew() {
+        if (!session || renewing || Date.now() - (session.iat || 0) < RENEW || !navigator.onLine) return;
+        renewing = true;
+        const r = await get({ action: 'account-refresh', t: session.t });
+        renewing = false;
+        if (r && r.ok) newToken(r);
+        else if (r && r.error === 'login') signedOut('expired');
+    }
+    let lastTouch = 0;
+    function touch() {   // any real activity keeps the session alive
+        if (!session) return;
+        const now = Date.now();
+        if (now - lastTouch < 30000) return;
+        if (idleFor(session) > IDLE) { signedOut('idle'); return; }
+        lastTouch = now;
+        session.last = now; session.exp = now + IDLE; save(SESSION, session);
+        renew();
+    }
+    function signedOut(why) {
+        if (!session) return;
+        logout(why);
+        toast(why === 'idle' ? 'You were signed out after 3 hours without activity. Log in again to continue.' : 'Your session ended. Please log in again.');
+        if (app) renderLogin('', 1);
+    }
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => window.addEventListener(ev, touch, { passive: true, capture: true }));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (session && idleFor(session) > IDLE) signedOut('idle'); else touch(); } });
+    setInterval(() => { if (session && idleFor(session) > IDLE) signedOut('idle'); }, 60000);
+    // Another tab logged in, out, or kept the session alive
+    window.addEventListener('storage', (e) => {
+        if (e.key !== SESSION) return;
+        const was = !!session;
+        session = load(SESSION);
+        if (was !== !!session) { changed(); if (app) start(); }
+    });
     // The account's details from the sheet (kept for 5 minutes unless force)
     async function data(force) {
         if (!session) return null;
@@ -52,11 +106,12 @@
         if (!force && c && c.account && Date.now() - c.at < 5 * 60000) return c.account;
         const r = await get({ action: 'account', t: session.t });
         if (r && r.ok) {
+            newToken(r);
             save(CACHED, { at: Date.now(), account: r.account });
             if (r.account.name !== session.name) { session.name = r.account.name; save(SESSION, session); paintButton(); }
             return r.account;
         }
-        if (r && r.error === 'login') { logout(); return null; }
+        if (r && r.error === 'login') { signedOut('expired'); return null; }
         return c ? c.account : null;   // offline: what we had
     }
     function saveResult(x) {
@@ -138,8 +193,10 @@
     const nextPage = () => { const n = new URLSearchParams(location.search).get('next') || ''; return /^(?:[\w-]+\/)?(?:[\w.-]+\.html)?(?:\?[\w=&%.+-]*)?$/.test(n) && n && !/^account\//.test(n) ? ROOT + n : ''; };
 
     function renderLogin(email, step) {
-        app.innerHTML = installCard() + `<div class="acct-card acct-login">
-            <h2>${step === 2 ? tr('Check your email') : tr('Log in or create an account')}</h2>
+        const creating = location.hash === '#create', why = step === 1 ? lastNote() : '';
+        app.innerHTML = installCard() + `<div class="acct-card acct-login" id="create">
+            ${why ? `<p class="acct-notice" role="status">${why === 'idle' ? tr('You were signed out after 3 hours without activity. Log in again to continue.') : tr('Your session ended. Please log in again.')}</p>` : ''}
+            <h2>${step === 2 ? tr('Check your email') : creating ? tr('Create your free account') : tr('Log in or create an account')}</h2>
             ${step === 2 ? `<p>${tr('We sent a 6-digit code to')} <strong data-no-i18n>${esc(email)}</strong>. ${tr('It works for 10 minutes.')}</p>` :
                 `<p>${tr('No password needed: type your email and we\'ll send you a 6-digit code. New here? The same step creates your account.')}</p>`}
             <form id="acct-form" novalidate>
@@ -151,9 +208,10 @@
             </form>
             ${step === 2 ? `<p class="acct-alt"><button type="button" class="link-btn" data-acct="resend">${tr('Send a new code')}</button> · <button type="button" class="link-btn" data-acct="other">${tr('Use a different email')}</button></p>` : ''}
             <ul class="acct-why">
+                <li>${tr('One account for every service: projects, payments, training, exams and tools')}</li>
+                <li>${tr('Sent a project brief? Your account is already made: use the same email')}</li>
                 <li>${tr('Your exam pass and Quote Pro on every phone and computer')}</li>
-                <li>${tr('Your practice exam results, saved')}</li>
-                <li>${tr('Your training, projects and invoices in one place')}</li>
+                <li>${tr('For your security you are signed out after 3 hours without activity')}</li>
             </ul>
         </div>`;
         paintInstall();
@@ -168,7 +226,7 @@
                 if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { fail({ error: 'invalid' }); return; }
                 btn.disabled = true;
                 const r = await get({ action: 'login-start', email: v });
-                if (r && r.ok) renderLogin(v, 2); else fail(r);
+                if (r && r.ok) { note(''); renderLogin(v, 2); } else fail(r);
             } else {
                 const code = form.code.value.replace(/\D/g, '');
                 if (code.length !== 6) { fail({ error: 'wrong' }); return; }
@@ -323,8 +381,23 @@
             const s = pf.querySelector('.acct-saved'); s.hidden = false; setTimeout(() => { s.hidden = true; }, 2500);
         });
     }
+    // From the homepage "Create an account" form: account/index.html?email=… sends the code straight away
+    async function fromLink() {
+        const q = new URLSearchParams(location.search), v = (q.get('email') || '').trim().toLowerCase();
+        if (!v) return false;
+        history.replaceState(null, '', location.pathname + location.hash);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { renderLogin(v, 1); return true; }
+        app.innerHTML = `<div class="acct-card"><p class="acct-loading">${tr('Sending your code…')}</p></div>`;
+        const r = await get({ action: 'login-start', email: v });
+        if (r && r.ok) { note(''); renderLogin(v, 2); return true; }
+        renderLogin(v, 1);
+        const box = app.querySelector('.form-error');
+        if (box) { box.textContent = err(r); box.hidden = false; }
+        return true;
+    }
     async function start(force) {
         if (!app) return;
+        if (!session && await fromLink()) return;
         if (!session) { renderLogin('', 1); return; }
         const c = load(CACHED);
         if (c && c.account) renderAccount(c.account);   // instantly, then fresh from the sheet
@@ -390,7 +463,8 @@
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; paintInstall(); });
     window.addEventListener('appinstalled', () => { installEvent = null; paintInstall(); });
 
-    window.NexusAccount = { user: () => session, data, saveResult, logout, onChange(fn) { hooks.push(fn); } };
+    window.NexusAccount = { user: () => session, data, saveResult, logout: () => logout(''), onChange(fn) { hooks.push(fn); } };
+    window.addEventListener('hashchange', () => { if (app && !session && location.hash === '#create') renderLogin('', 1); });
     const ready = () => { paintButton(); start(); unlockPass(); paintInstall(); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
 })();

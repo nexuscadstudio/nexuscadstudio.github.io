@@ -284,6 +284,13 @@
                         $('#brief-track').href = 'track/?ref=' + encodeURIComponent(ref);
                     }
                 }
+                // The sheet makes an account for the brief's email: one tap emails the log-in code
+                const acct = $('#brief-account');
+                if (acct) {
+                    const signedIn = window.NexusAccount && window.NexusAccount.user();
+                    acct.hidden = !saved || !data.email || !!signedIn;
+                    if (!acct.hidden) $('#brief-account-link').href = 'account/index.html?email=' + encodeURIComponent(String(data.email).trim().toLowerCase());
+                }
 
                 const wa = 'Hi Edison, I just submitted a ' + type.toLowerCase() + ' project brief on your portfolio' +
                     (data['Project name'] ? ' ("' + data['Project name'] + '")' : '') + '. My name is ' + data.name + '.' +

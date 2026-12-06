@@ -123,25 +123,25 @@
     background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(297mm - 1px), #f0b9a8 calc(297mm - 1px), #f0b9a8 297mm);
 }
 .cvt-paper a { color: #1f4fd1; text-decoration: none; }
-.cvp-head { display: flex; gap: 6mm; align-items: center; padding-bottom: 4mm; border-bottom: 2px solid #0e1a3a; margin-bottom: 4mm; }
+.cvp-head { display: flex; gap: 6mm; align-items: center; padding-bottom: 4mm; border-bottom: 2px solid #0c0f2e; margin-bottom: 4mm; }
 .cvp-photo { width: 24mm; height: 24mm; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
-.cvt-paper h1 { font: 600 21pt/1.1 var(--serif); color: #0e1a3a; letter-spacing: -0.01em; }
-.cvp-title { font-weight: 700; color: #c43d22; font-size: 10.5pt; margin-top: 1mm; }
+.cvt-paper h1 { font: 600 21pt/1.1 var(--serif); color: #0c0f2e; letter-spacing: -0.01em; }
+.cvp-title { font-weight: 700; color: #2e3192; font-size: 10.5pt; margin-top: 1mm; }
 .cvp-contact { margin-top: 1.5mm; font-size: 8.6pt; color: #4c5470; }
 .cvt-paper section { margin-top: 3.6mm; }
-.cvt-paper h2 { font-size: 8pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #0e1a3a; padding-bottom: 1mm; border-bottom: 1px solid #e2d9c8; margin-bottom: 2mm; }
+.cvt-paper h2 { font-size: 8pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #0c0f2e; padding-bottom: 1mm; border-bottom: 1px solid #e2d9c8; margin-bottom: 2mm; }
 .cvt-paper p { color: #333a52; }
 .cvp-key { margin-top: 1.6mm; font-size: 9pt; }
-.cvp-key strong { color: #0e1a3a; }
+.cvp-key strong { color: #0c0f2e; }
 .cvp-item { margin-top: 2.4mm; break-inside: avoid; page-break-inside: avoid; }
 .cvp-item:first-of-type { margin-top: 0; }
 .cvp-item header { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
-.cvt-paper h3 { font-size: 10pt; font-weight: 700; color: #0e1a3a; }
+.cvt-paper h3 { font-size: 10pt; font-weight: 700; color: #0c0f2e; }
 .cvp-item header span { font-size: 8.6pt; font-weight: 600; color: #646a82; white-space: nowrap; }
 .cvp-org { font-size: 9pt; font-weight: 600; color: #1f4fd1 !important; }
 .cvt-paper ul { margin-top: 1mm; display: grid; gap: 0.7mm; }
 .cvt-paper li { position: relative; padding-left: 3.6mm; color: #333a52; }
-.cvt-paper li::before { content: '\2022'; position: absolute; left: 0.3mm; top: 0; color: #c43d22; font-weight: 700; }   /* a real bullet character: shows in every PDF viewer and in ATS text */
+.cvt-paper li::before { content: '\2022'; position: absolute; left: 0.3mm; top: 0; color: #2e3192; font-weight: 700; }   /* a real bullet character: shows in every PDF viewer and in ATS text */
 /* 1-page mode: a little tighter, still easy to read */
 .cvt-paper.is-compact { font-size: 9pt; line-height: 1.36; }
 .cvt-paper.is-compact section { margin-top: 3mm; }
@@ -153,7 +153,7 @@
 .cvt-paper.is-compact .cvp-head { padding-bottom: 3mm; margin-bottom: 3mm; }
 .cvp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 7mm; align-items: start; }
 .cvp-cols section:first-child { grid-row: span 3; }
-.cvp-certs li strong { font-weight: 600; color: #0e1a3a; }
+.cvp-certs li strong { font-weight: 600; color: #0c0f2e; }
 .cvp-tags { margin-top: 0.8mm; font-size: 8.2pt; color: #646a82 !important; }
 
 /* Anything hidden stays hidden, even where a layout sets display (grid, flex) */
@@ -210,7 +210,7 @@
 .cvt-ed-btn[disabled] { opacity: 0.3; cursor: default; }
 .cvt-ed-btn.is-del { color: var(--coral-text); }
 .cvt-placeholder { padding: 30mm 10mm; text-align: center; color: #646a82; }
-.cvt-placeholder h2 { font: 600 16pt var(--serif) !important; color: #0e1a3a !important; border: 0 !important; text-transform: none !important; letter-spacing: 0 !important; margin-bottom: 4mm !important; }
+.cvt-placeholder h2 { font: 600 16pt var(--serif) !important; color: #0c0f2e !important; border: 0 !important; text-transform: none !important; letter-spacing: 0 !important; margin-bottom: 4mm !important; }
 @media (max-width: 560px) { .cvt-ed-grid { grid-template-columns: 1fr; } }
 
 /* Output tabs: Tailored CV · Cover Letter · Application Email */
@@ -225,8 +225,8 @@
 /* Cover letter sheet */
 .cvt-letter { font-size: 10.6pt; line-height: 1.52; }
 .cvt-letter p { margin-top: 3.4mm; color: #222a40; }
-.cvl-head { padding-bottom: 3mm; border-bottom: 2px solid #0e1a3a; }
-.cvl-head h1 { font: 600 19pt/1.1 var(--serif); color: #0e1a3a; }
+.cvl-head { padding-bottom: 3mm; border-bottom: 2px solid #0c0f2e; }
+.cvl-head h1 { font: 600 19pt/1.1 var(--serif); color: #0c0f2e; }
 .cvl-head p { margin-top: 1.4mm !important; font-size: 8.8pt; color: #4c5470 !important; }
 .cvl-date { margin-top: 6mm !important; }
 .cvl-re { margin-top: 5mm !important; }

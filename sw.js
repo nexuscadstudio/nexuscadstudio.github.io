@@ -10,7 +10,7 @@
    deleted when the new worker takes over. Don't edit between the markers.
    ========================================================================= */
 /* PRECACHE:START */
-const VERSION = '82c3eb873d';
+const VERSION = 'fc97412fc9';
 const PRECACHE = [
     "./",
     "index.html",
@@ -18,7 +18,7 @@ const PRECACHE = [
     "favicon.svg",
     "apple-touch-icon.png",
     "site.webmanifest",
-    "css/style.css?v=46",
+    "css/style.css?v=48",
     "js/config.js",
     "js/live-data.js?v=2",
     "js/currency.js?v=1",
@@ -36,16 +36,16 @@ const PRECACHE = [
     "js/i18n-sheet-sw.js",
     "js/main.js?v=11",
     "js/discount.js?v=1",
-    "js/forms.js?v=13",
+    "js/forms.js?v=14",
     "js/instagram-snapshot.js?v=1",
     "js/shop.js?v=5",
     "js/extras.js?v=10",
-    "js/account.js?v=4",
+    "js/account.js?v=5",
     "js/analytics.js?v=3",
     "js/promo.js?v=1",
     "js/search.js?v=1",
     "js/colours.js?v=1",
-    "js/pdf-viewer.js?v=3",
+    "js/pdf-viewer.js?v=4",
     "offline.html",
     "start/index.html",
     "js/pages.js?v=20",
@@ -67,9 +67,9 @@ const PRECACHE = [
     "js/cv-import.js?v=1",
     "js/cv-tailor.js?v=3",
     "js/cv-mycv.js?v=1",
-    "fonts/plus-jakarta-sans-latin.woff2",
-    "fonts/fraunces-latin.woff2",
-    "fonts/fraunces-italic-latin.woff2",
+    "fonts/figtree-latin.woff2",
+    "fonts/jetbrains-mono-latin.woff2",
+    "images/logo-mark.png",
     "icon-192.png",
     "icon-512.png"
 ];
