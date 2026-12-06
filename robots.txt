@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /share/
+
+Sitemap: https://nexuscadstudio.github.io/sitemap.xml
