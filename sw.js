@@ -10,7 +10,7 @@
    deleted when the new worker takes over. Don't edit between the markers.
    ========================================================================= */
 /* PRECACHE:START */
-const VERSION = '65fb4547f1';
+const VERSION = '69612c682c';
 const PRECACHE = [
     "./",
     "index.html",
