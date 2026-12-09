@@ -58,11 +58,12 @@ function makeGoogle() {
             } },
             ScriptApp: { getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/TEST/exec' }) },
             console: { log() {}, error() {}, warn() {} },   // the script's own notices (e.g. new-account alerts) aren't part of this test
-            SpreadsheetApp: { getActiveSpreadsheet: () => ss, getActive: () => ss, newDataValidation: () => loose({}) },
+            SpreadsheetApp: { getActiveSpreadsheet: () => ss, getActive: () => ss, newDataValidation: () => loose({}), flush() {} },
             CacheService: { getScriptCache: () => ({ get: (k) => (cache.has(k) ? cache.get(k) : null), put: (k, v) => cache.set(k, String(v)), remove: (k) => cache.delete(k) }) },
             LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
             PropertiesService: { getScriptProperties: () => ({ getProperty: (k) => (props.has(k) ? props.get(k) : null), setProperty: (k, v) => props.set(k, v) }) },
             MailApp: { sendEmail: (o) => mails.push(o) },
+            Session: { getEffectiveUser: () => ({ getEmail: () => '' }) },
             ContentService: { createTextOutput: (t) => ({ text: t, setMimeType() { return this; } }), MimeType: { JSON: 'json' } },
             Utilities: {
                 getUuid: () => crypto.randomUUID(),
@@ -292,6 +293,89 @@ test('turning alerts off on the website deletes the row and tells Telegram', () 
     assert.ok(post({ action: 'alerts-delete', t: amina }).ok);
     assert.ok(!alertRow('amina@example.com'));
     assert.match(lastTo(556), /turned off/);
+});
+
+console.log('\nAI CV tailor credits (asked by the Cloudflare Worker)');
+const secret = ctx.cvAiSecret_();
+const DEV = 'dev-carol-0000-0000-0001', NET = 'aaaa0000bbbb1111';
+const spend = (t, job, sec, dev, net) => post({ action: 'cv-ai-spend', secret: sec === undefined ? secret : sec, t, job, dev: dev === undefined ? DEV : dev, net: net === undefined ? NET : net });
+const balance = (t, d) => get({ action: 'cv-ai-balance', t, d: d === undefined ? DEV : d });
+const carol = login('carol@example.com');
+test('a new account has 1 free AI tailor', () => {
+    const b = balance(carol);
+    assert.ok(b.ok && b.free === true && b.left === 1, JSON.stringify(b));
+    assert.ok(b.packs.some((p) => p.id === 'cv10' && p.price === 500 && p.credits === 10));
+});
+test('without the Worker secret nothing is spent', () => {
+    assert.strictEqual(spend(carol, 'job-aaaa-0001', 'wrong').error, 'secret');
+    assert.strictEqual(spend(carol, 'job-aaaa-0001', '').error, 'secret');
+    assert.strictEqual(balance(carol).left, 1);
+});
+test('the free tailor is used once, then credits run out', () => {
+    const r = spend(carol, 'job-aaaa-0002');
+    assert.ok(r.ok && r.left === 0, JSON.stringify(r));
+    const b = balance(carol);
+    assert.ok(!b.free && b.left === 0);
+    const again = spend(carol, 'job-aaaa-0003');
+    assert.strictEqual(again.error, 'credits');
+});
+test('one free tailor per device: a second email on the same browser gets none', () => {
+    const dan = login('dan@example.com');
+    const b = balance(dan);
+    assert.ok(b.ok && !b.free && b.freeUsed && b.left === 0, JSON.stringify(b));
+    const r = spend(dan, 'job-dan0-0001');
+    assert.ok(!r.ok && r.error === 'free-used' && r.why === 'device', JSON.stringify(r));
+    assert.ok(!G.sheets.get('CV AI credits').rows.some((x) => x[1] === 'dan@example.com'), 'a refused free try left a row');
+    const other = spend(dan, 'job-dan0-0002', undefined, 'dev-dan0-0000-0000-0002', 'cccc0000dddd2222');
+    assert.ok(other.ok, 'another device and connection should get the free tailor');
+});
+test('no device id: no free tailor', () => {
+    const r = spend(login('erin@example.com'), 'job-erin-0001', undefined, '', 'eeee0000ffff3333');
+    assert.strictEqual(r.error, 'free-used');
+});
+test('at most 3 free tailors a day from one connection, even on new devices', () => {
+    const net = '1234567890abcdef';
+    for (let i = 1; i <= 3; i++) assert.ok(spend(login('net' + i + '@example.com'), 'job-net0-000' + i, undefined, 'dev-net0-0000-0000-000' + i, net).ok, 'free try ' + i);
+    const r = spend(login('net4@example.com'), 'job-net0-0004', undefined, 'dev-net0-0000-0000-0004', net);
+    assert.ok(r.error === 'free-used' && r.why === 'network', JSON.stringify(r));
+});
+test('paid credits work on any device or connection', () => {
+    const row = G.sheets.get('CV AI credits').rows;
+    row.push([new Date(), 'net4@example.com', 2, 'Gift', '']);
+    assert.ok(spend(login('net4@example.com'), 'job-net0-0005', undefined, 'dev-net0-0000-0000-0004', '1234567890abcdef').ok);
+    row.push([new Date(), 'dan@example.com', 1, 'Gift', '']);
+    assert.ok(spend(login('dan@example.com'), 'job-dan0-0003').ok, 'the shared device blocked a paid credit');
+});
+test('a failed AI run gives the credit back, only once, and only for a real job', () => {
+    assert.ok(post({ action: 'cv-ai-refund', secret, t: carol, job: 'job-aaaa-0002', why: 'refused' }).ok);
+    assert.strictEqual(balance(carol).left, 1);
+    assert.strictEqual(post({ action: 'cv-ai-refund', secret, t: carol, job: 'job-aaaa-0002' }).error, 'unknown');
+    assert.strictEqual(post({ action: 'cv-ai-refund', secret, t: carol, job: 'job-never-spent' }).error, 'unknown');
+    assert.strictEqual(post({ action: 'cv-ai-refund', secret, t: brian, job: 'job-aaaa-0002' }).error, 'unknown', 'another account got a refund');
+    assert.strictEqual(balance(carol).left, 1);
+});
+test('a wrong token or bad job id is refused', () => {
+    assert.strictEqual(spend('nope', 'job-aaaa-0004').error, 'login');
+    assert.strictEqual(spend(carol, 'x').error, 'invalid');
+    assert.strictEqual(get({ action: 'cv-ai-balance', t: 'nope' }).error, 'login');
+});
+test('a paid M-Pesa prompt for a pack adds the credits and emails a receipt', () => {
+    ctx.mpesaTab_().appendRow([new Date(), 'cv', 'cv10', 'Carol', 'carol@example.com', "'254712345678", 500, 'Waiting', '', '', 'ws_CO_1', 'tok', '{}']);
+    const before = G.mails.length;
+    assert.ok(ctx.mpesaApply_('ws_CO_1', 0, 'The service request is processed successfully.', 'RCP123ABC', 500));
+    assert.strictEqual(balance(carol).left, 11);
+    assert.ok(G.mails.slice(before).some((m) => m.to === 'carol@example.com' && /10 AI tailors/.test(m.subject)));
+    assert.ok(ctx.mpesaApply_('ws_CO_1', 0, 'again', 'RCP123ABC', 500));
+    assert.strictEqual(balance(carol).left, 11, 'a repeated M-Pesa callback added credits twice');
+    assert.ok(!G.sheets.get('Payments') || !G.sheets.get('Payments').rows.some((r) => String(r[3]) === 'RCP123ABC'), 'a credit pack was booked as a project payment');
+});
+test('credits are spent one at a time', () => {
+    for (let i = 0; i < 3; i++) assert.ok(spend(carol, 'job-bulk-000' + i).ok);
+    assert.strictEqual(balance(carol).left, 8);
+});
+test('visitor text in the credits tab can never run as a formula', () => {
+    const rows = G.sheets.get('CV AI credits').rows;
+    assert.ok(rows.every((r, i) => i === 0 || !/^=/.test(String(r[4]))));
 });
 
 console.log('\n' + passed + ' passed, ' + failures.length + ' failed.');
