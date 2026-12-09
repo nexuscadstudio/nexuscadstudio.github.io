@@ -11,7 +11,7 @@ preview_urls = false
 # The Google Sheet web app (the same URL as reviewsApi in js/config.js)
 SHEET_API = "https://script.google.com/macros/s/AKfycbzhZ6fb-p7uUTFm7GCl3dvCEaiIM1p___NvuTYyAhejrTvfyUEGOq5fXxVbpROj9ok0/exec"
 # Pages allowed to call this Worker (comma separated). Add http://localhost:8000 to test locally.
-ALLOWED_ORIGINS = "https://edisonengineer.github.io"
+ALLOWED_ORIGINS = "https://nexuscadstudio.github.io,https://edisonengineer.github.io"
 # Claude model
 MODEL = "claude-opus-5-5"
 

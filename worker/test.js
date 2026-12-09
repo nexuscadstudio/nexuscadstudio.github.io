@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import worker from './src/index.js';
 import { readRequest, clean, SCHEMA } from './src/tailor.js';
 
-const ORIGIN = 'https://edisonengineer.github.io';
+const ORIGIN = 'https://nexuscadstudio.github.io';
 const env = { ANTHROPIC_API_KEY: 'test-key', SHEET_SECRET: 's3cret', SHEET_API: 'https://sheet.example/exec', ALLOWED_ORIGINS: ORIGIN, MODEL: 'claude-opus-5-5' };
 
 const data = {
