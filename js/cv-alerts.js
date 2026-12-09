@@ -24,7 +24,12 @@
     if (!el.card) return;
     const accountScript = document.querySelector('script[src*="account.js"]');
     const API = (accountScript && accountScript.dataset.api) || '';
-    const FIELDS = { mechanical: 'Mechanical, CAD & manufacturing', civil: 'Civil & structural', electrical: 'Electrical & electronics', graphic: 'Graphic design' };
+    // Fields come from the page's drop-down (tools/build-pages.js, ALERT_FIELD_GROUPS); data-eng = the EBK question applies
+    const FIELDS = {}, ENG = new Set();
+    Array.from(el.field.options).forEach((o) => { FIELDS[o.value] = o.textContent; if (o.hasAttribute('data-eng')) ENG.add(o.value); });
+    const ebkRow = el.ebk.closest('label');
+    const showEbk = () => { const eng = ENG.has(el.field.value); ebkRow.hidden = !eng; if (!eng) el.ebk.checked = false; };
+    el.field.addEventListener('change', showEbk);
     let user = null, current = null, busy = false;
 
     async function apiGet(params) {
@@ -59,6 +64,7 @@
             el.field.value = FIELDS[a.field] ? a.field : 'mechanical';
             el.keywords.value = a.keywords || '';
             el.ebk.checked = !!a.ebk;
+            showEbk();
             el.consent.checked = true;
         }
         el.save.textContent = !a ? 'Get job alerts on Telegram' : a.status === 'Waiting' ? 'Get a new Telegram link' : 'Save changes';
