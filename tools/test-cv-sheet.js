@@ -279,6 +279,13 @@ test('group chats are ignored', () => {
     tgPost({ update_id: 9001, message: { chat: { id: -100, type: 'group' }, text: '/start ' } });
     assert.strictEqual(G.telegram.length, n);
 });
+test('health fields are kept and passed to the monitor; an unknown field falls back to mechanical', () => {
+    let r = post({ action: 'alerts-save', t: amina, field: 'nursing', consent: '1' });
+    assert.strictEqual(r.alerts.field, 'nursing');
+    assert.strictEqual(list(KEY).clients.find((c) => c.chat_id === '555').field, 'nursing');
+    r = post({ action: 'alerts-save', t: amina, field: 'astronaut', consent: '1' });
+    assert.strictEqual(r.alerts.field, 'mechanical');
+});
 test('changing the field keeps the connection; /stop deletes the settings', () => {
     const r = post({ action: 'alerts-save', t: amina, field: 'electrical', consent: '1' });
     assert.ok(r.ok && r.alerts.status === 'Active' && r.alerts.link === '' && r.alerts.field === 'electrical');

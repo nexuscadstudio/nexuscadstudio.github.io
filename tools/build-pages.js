@@ -1489,6 +1489,21 @@ ${cv.education.map((x) => `                            <article class="cv-item">
 /* ---------- CV tailor (for Edison): a CV for one job, from the master CV ----------
    The facts come from js/cv-master.js, written below from content/cv.js, the projects and
    the certificates (tools/cv-master.js). The page only picks and orders those lines. */
+// Job alerts: the fields a client can pick. Keep the ids in step with ALERT_FIELDS in
+// tools/google-sheet-script.gs and FIELD_PRESETS in kenya-job-monitor/job_monitor.py
+// (edisonengineer/MY-PAST-PROJECTS). eng: the EBK-registration question applies.
+const ALERT_FIELD_GROUPS = [
+    ['Engineering', [['mechanical', 'Mechanical, CAD & manufacturing'], ['civil', 'Civil & structural'], ['electrical', 'Electrical, electronics & mechatronics'],
+        ['chemical', 'Chemical, process & food technology'], ['biomedical', 'Biomedical & medical equipment'], ['agricultural', 'Agricultural & irrigation'],
+        ['environmental', 'Environmental, water & HSE']], true],
+    ['Health', [['nursing', 'Nursing & midwifery'], ['clinical', 'Clinical officer, doctor & dental'], ['pharmacy', 'Pharmacy'], ['lab', 'Medical laboratory'],
+        ['public_health', 'Public & community health'], ['nutrition', 'Nutrition & dietetics'], ['imaging', 'Radiography & imaging'],
+        ['rehab', 'Physiotherapy & rehabilitation'], ['health_records', 'Health records & information']], false],
+    ['Design', [['graphic', 'Graphic design']], false]
+];
+const alertFieldOptions = () => ALERT_FIELD_GROUPS.map(([g, list, eng]) => '<optgroup label="' + esc(g) + '">' +
+    list.map(([v, l]) => '<option value="' + v + '"' + (eng ? ' data-eng' : '') + '>' + esc(l) + '</option>').join('') + '</optgroup>').join('');
+
 function cvTailorPage() {
     const url = SITE + 'cv-tailor/';
     const step = (n, title, body, id) => `<section class="cvt-card"${id ? ` id="${id}"` : ''}><h2 class="cvt-h"><span class="cvt-n">${n}</span> ${title}</h2>${body}</section>`;
@@ -1568,8 +1583,8 @@ function cvTailorPage() {
                         <p>New jobs from Kenyan job sites that match your field, twice a day on Telegram. Each one comes with a CV, cover letter and email drafted from <strong>the CV saved above</strong>, ready for you to check and send yourself.</p>
                         <div class="cvt-al-form" id="cvt-al-form">
                             <div class="field-grid">
-                                <div class="field"><label for="cvt-al-field">My field</label><select id="cvt-al-field"><option value="mechanical">Mechanical, CAD &amp; manufacturing</option><option value="civil">Civil &amp; structural</option><option value="electrical">Electrical &amp; electronics</option><option value="graphic">Graphic design</option></select></div>
-                                <div class="field"><label for="cvt-al-keywords">Extra job titles or tools <small>(optional, separated by commas)</small></label><input id="cvt-al-keywords" type="text" maxlength="300" autocomplete="off" placeholder="e.g. site engineer, Revit"></div>
+                                <div class="field"><label for="cvt-al-field">My field</label><select id="cvt-al-field">${alertFieldOptions()}</select></div>
+                                <div class="field"><label for="cvt-al-keywords">Extra job titles or tools <small>(optional, separated by commas)</small></label><input id="cvt-al-keywords" type="text" maxlength="300" autocomplete="off" placeholder="e.g. site engineer, ICU nurse, Revit"></div>
                             </div>
                             <label class="cvt-agree"><input type="checkbox" id="cvt-al-ebk"> <span>I'm registered with the Engineers Board of Kenya (EBK): also show jobs that require it.</span></label>
                             <label class="cvt-agree"><input type="checkbox" id="cvt-al-consent"> <span>I agree that my saved CV and these settings are used to find jobs for me and to draft applications sent to my Telegram, as described in the <a href="privacy.html#job-alerts" target="_blank" rel="noopener">Privacy notice</a>.</span></label>
@@ -1697,7 +1712,7 @@ function cvTailorPage() {
             </div>
         </section>
     </main>
-` + footer('    <script defer src="../js/config.js?v=15"></script>\n    <script defer src="../js/cv-tailor-core.js?v=4"></script>\n    <script defer src="../js/cv-import.js?v=1"></script>\n    <script defer src="../js/cv-tailor.js?v=5"></script>\n    <script defer src="../js/cv-ai.js?v=2"></script>\n    <script defer src="../js/cv-mycv.js?v=2"></script>\n    <script defer src="../js/cv-alerts.js?v=1"></script>\n');
+` + footer('    <script defer src="../js/config.js?v=15"></script>\n    <script defer src="../js/cv-tailor-core.js?v=5"></script>\n    <script defer src="../js/cv-import.js?v=1"></script>\n    <script defer src="../js/cv-tailor.js?v=5"></script>\n    <script defer src="../js/cv-ai.js?v=2"></script>\n    <script defer src="../js/cv-mycv.js?v=2"></script>\n    <script defer src="../js/cv-alerts.js?v=2"></script>\n');
 }
 
 /* ---------- CV tailor: Terms and conditions, Privacy notice ----------

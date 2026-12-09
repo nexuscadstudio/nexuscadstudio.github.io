@@ -3682,7 +3682,16 @@ function cvPost_(p) {
 const ALERTS = 'Job alerts';
 const ALHEAD = ['Email', 'Field', 'Extra keywords', 'EBK registered', 'Status (Waiting / Active / Paused / Off)', 'Telegram chat (automatic)',
   'Telegram name (automatic)', 'Link code (automatic)', 'Consent given', 'Updated', 'Client code (automatic)', 'Notes'];
-const ALERT_FIELDS = { mechanical: 'Mechanical, CAD & manufacturing', civil: 'Civil & structural', electrical: 'Electrical & electronics', graphic: 'Graphic design' };
+// Fields a client can pick (same ids as ALERT_FIELD_GROUPS in tools/build-pages.js and FIELD_PRESETS in the job monitor)
+const ALERT_FIELDS = {
+  mechanical: 'Mechanical, CAD & manufacturing', civil: 'Civil & structural', electrical: 'Electrical, electronics & mechatronics',
+  chemical: 'Chemical, process & food technology', biomedical: 'Biomedical & medical equipment', agricultural: 'Agricultural & irrigation',
+  environmental: 'Environmental, water & HSE',
+  nursing: 'Nursing & midwifery', clinical: 'Clinical officer, doctor & dental', pharmacy: 'Pharmacy', lab: 'Medical laboratory',
+  public_health: 'Public & community health', nutrition: 'Nutrition & dietetics', imaging: 'Radiography & imaging',
+  rehab: 'Physiotherapy & rehabilitation', health_records: 'Health records & information',
+  graphic: 'Graphic design'
+};
 const CV_TAILOR_PAGE = SITE_URL + 'cv-tailor/';
 function jobAlerts_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
