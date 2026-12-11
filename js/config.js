@@ -50,6 +50,9 @@ window.SITE_CONFIG = {
         mpesaName: 'EDISON OCHIENG', // name the client should see on M-Pesa
         mpesaQr: 'images/payments/mpesa-till-qr.png', // QR from your Lipa na M-Pesa sticker (scan to pay)
         paystackUrl: '',          // optional Paystack payment page link for card / online payment
+        // Card payments on the pay page (Paystack checkout). Shown by itself once PAYSTACK_SECRET_KEY is in the
+        // Google Sheet script (see "Card payments" in tools/google-sheet-script.gs). false hides it.
+        card: true,
         // M-Pesa prompt (STK Push): clients type their number and get the PIN prompt on their phone,
         // with no code to type. Turn on ONLY after adding your Safaricom keys to the Google Sheet script
         // (see "M-Pesa prompt" in tools/google-sheet-script.gs) and deploying a new version.

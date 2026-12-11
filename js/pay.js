@@ -4,10 +4,12 @@
    1. The reference (from ?ref=, typed, or picked from the account's projects).
    2. What it owes, from the Google Sheet (action=pay-info): total, paid,
       balance, and quick amounts (50% deposit, full balance) or any amount.
-   3. Pay by M-Pesa prompt (js/pages.js, NexusMpesa), or pay the till and
-      enter the M-Pesa code (action=payment). Either way the exact amount is
-      recorded against the reference in the Payments tab; a prompt payment is
-      confirmed and its receipt emailed automatically.
+   3. Pay by M-Pesa prompt (js/pages.js, NexusMpesa), by card (Paystack's
+      checkout page: action=card-pay, then action=card-status when the client
+      comes back), or pay the till and enter the M-Pesa code (action=payment).
+      Either way the exact amount is recorded against the reference in the
+      Payments tab; prompt and card payments are confirmed and their receipt
+      emailed automatically. Card numbers never touch this site.
    ========================================================================= */
 (function () {
     'use strict';
@@ -74,6 +76,8 @@
     /* ---------- Step 2: amount and payment ---------- */
     function renderPay() {
         const i = info, stk = MP() && MP().enabled();
+        const card = !!i.card && PAY.card !== false, cardFee = Number(i.cardFee) || 0;
+        const acct = window.NexusAccount && window.NexusAccount.user && window.NexusAccount.user();
         if (stk) MP().style();
         const want = Math.round(Number(params.get('amount')) || 0);
         const opts = (i.options || []).map((o) => ({ amount: o.amount, label: o.kind === 'deposit' ? '50% deposit' : 'Full balance' }));
@@ -100,7 +104,14 @@
                 <button type="button" class="btn btn-mpesa btn-block" data-pay="stk"></button>
                 <p class="pay-note">You get an M-Pesa prompt on your phone. Enter your PIN and the payment is confirmed and your receipt emailed straight away.</p>
             </div><div class="pay-panel" hidden></div>` : ''}
-            <details class="pay-till"${stk ? '' : ' open'}>
+            ${card ? `<div class="pay-card-opt">
+                <p class="pay-or"><span>${stk ? 'or pay by card' : 'Pay by card'}</span></p>
+                <div class="field"><label for="pay-email">Email for your receipt</label><input id="pay-email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" value="${esc((acct && acct.email) || '')}"></div>
+                <p class="form-error" role="alert" hidden></p>
+                <button type="button" class="btn btn-navy btn-block" data-pay="card"></button>
+                <p class="pay-note"><span class="pay-cards" aria-hidden="true"><b>VISA</b><b>Mastercard</b></span> You pay on Paystack's secure page and come straight back here.${cardFee ? ` <span>A card fee of</span> <span data-no-i18n>${esc(cardFee)}%</span> <span>is added.</span>` : ''}</p>
+            </div>` : ''}
+            <details class="pay-till"${stk || card ? '' : ' open'}>
                 <summary>${stk ? 'Paid the till directly? Enter the M-Pesa code' : 'Pay by M-Pesa till'}</summary>
                 <div class="pay-till-body">
                     ${qr ? `<img src="${esc(qr)}" alt="M-Pesa till QR code" width="110" height="110" loading="lazy">` : ''}
@@ -128,6 +139,8 @@
             app.querySelectorAll('.pay-amt-text').forEach((el) => { el.textContent = a > 0 ? kes(a) : '…'; });
             const b = app.querySelector('[data-pay=stk]');
             if (b) b.innerHTML = MP().button(a > 0 ? a : 0);
+            const cb = app.querySelector('[data-pay=card]');
+            if (cb) cb.innerHTML = '<span>Pay</span> <span data-no-i18n>' + esc(a > 0 ? kes(a + (cardFee ? Math.ceil(a * cardFee / 100) : 0)) : 'KES …') + '</span> <span>by card</span>';
             app.querySelectorAll('.amt-chip').forEach((c) => c.classList.toggle('is-on', c.dataset.amt ? Number(c.dataset.amt) === a : !opts.some((o) => o.amount === a)));
         };
         paint();
@@ -160,6 +173,28 @@
                 onStop: (msg) => { panel.hidden = true; box.hidden = false; till.hidden = false; if (msg) { err.textContent = msg; err.hidden = false; } }
             });
         });
+        // Card (Paystack checkout page)
+        const cardBtn = app.querySelector('[data-pay=card]');
+        if (cardBtn) cardBtn.addEventListener('click', async () => {
+            const box = app.querySelector('.pay-card-opt'), err = box.querySelector('.form-error'), emailEl = app.querySelector('#pay-email');
+            err.hidden = true;
+            if (badAmount(err)) return;
+            const a = amount();
+            if (a < 10) { err.textContent = t('Card payments start at KES 10.'); err.hidden = false; amountEl.focus(); return; }
+            const email = emailEl.value.trim();
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = t('Please enter a valid email address.'); err.hidden = false; emailEl.focus(); return; }
+            cardBtn.disabled = true; cardBtn.textContent = t('Opening the secure card page…');
+            let r;
+            try { r = await get({ action: 'card-pay', ref: info.ref, amount: a, email, back: location.origin + location.pathname }); } catch (e) { r = { error: 'network' }; }
+            if (r && r.ok && r.url) { location.href = r.url; return; }
+            cardBtn.disabled = false; paint();
+            err.textContent = (r && r.message) || t(r && r.error === 'email' ? 'Please enter your email so we can send the receipt.' :
+                r && r.error === 'busy' ? 'Too many attempts. Please wait a few minutes and try again.' :
+                r && r.error === 'network' ? 'Could not reach the server. Check your connection and try again.' :
+                'Card payment could not start. Please try again, or pay by M-Pesa.');
+            err.hidden = false;
+            if (r && r.error === 'email') emailEl.focus();
+        });
         // Till + M-Pesa code
         const codeForm = app.querySelector('#pay-code-form'), codeEl = app.querySelector('#pay-code');
         codeEl.addEventListener('input', () => { codeEl.value = codeEl.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); });
@@ -176,6 +211,34 @@
                 .finally(() => done(a, 'code'));
         });
     }
+    // Back from Paystack's page (?ref=…&card=NXC…): ask the sheet, which checks with Paystack, until it is settled
+    async function cardReturn(reference, ref) {
+        app.innerHTML = `<div class="pay-card pay-checking" aria-live="polite"><span class="pay-spin" aria-hidden="true"></span>
+            <h2>Confirming your card payment…</h2><p>This takes a few seconds. Please keep this page open.</p></div>`;
+        history.replaceState(null, '', location.pathname + '?ref=' + encodeURIComponent(ref || ''));
+        let r = null;
+        for (let n = 0; n < 15; n++) {
+            try { r = await get({ action: 'card-status', reference }); } catch (e) { r = null; }
+            if (r && r.ok && r.status !== 'waiting') break;
+            if (r && r.error === 'unknown') break;
+            await new Promise((res) => setTimeout(res, n < 5 ? 2000 : 4000));
+        }
+        info = { ref: (r && r.ref) || ref || '' };
+        if (r && r.ok && r.status === 'paid') { done(r.amount, 'paid', r.card); return; }
+        if (r && r.ok && r.status === 'check') { done(r.amount, 'check'); return; }
+        const failed = r && r.ok && r.status === 'failed';
+        app.innerHTML = `<div class="pay-card">
+            <h2>${failed ? 'The card payment did not go through' : r && r.ok ? 'Your card payment is still being confirmed' : 'We could not find this card payment'}</h2>
+            <p>${failed ? esc(r.message) + '. <span>No money was taken. You can try again or pay by M-Pesa.</span>' :
+                r && r.ok ? 'If you completed the payment, it is confirmed automatically within 15 minutes and the receipt is emailed to you. You did not finish it? Try again below.' :
+                'If money left your account, message me on WhatsApp with your reference and I will sort it out.'}</p>
+            <div class="pay-done-actions">
+                <button type="button" class="btn btn-sun" data-pay="again">Try again</button>
+                <a class="btn btn-green" href="https://wa.me/${esc(CFG.whatsapp || '254708639473')}" target="_blank" rel="noopener">WhatsApp me</a>
+            </div></div>`;
+        app.querySelector('[data-pay=again]').addEventListener('click', () => (info.ref ? lookup(info.ref) : renderStart('')));
+    }
+
     function done(amount, how, receipt) {
         const wa = 'https://wa.me/' + (CFG.whatsapp || '254708639473') + '?text=' + encodeURIComponent('Hi Edison, I have paid ' + kes(amount) + ' for ' + info.ref + '.');
         app.innerHTML = `<div class="pay-card pay-done" tabindex="-1">
@@ -194,7 +257,11 @@
     }
 
     // Start once js/account.js has loaded (it runs after this file), so "Your projects" can show
-    const go = () => { const ref = (params.get('ref') || '').trim(); if (ref) lookup(ref); else renderStart(''); };
+    const go = () => {
+        const ref = (params.get('ref') || '').trim(), card = (params.get('card') || params.get('reference') || '').trim().toUpperCase();
+        if (/^NXC[A-Z0-9]{10}$/.test(card) && API) cardReturn(card, ref);
+        else if (ref) lookup(ref); else renderStart('');
+    };
     // (deferred scripts run before DOMContentLoaded, while readyState is already "interactive")
     if (document.readyState === 'complete') go(); else document.addEventListener('DOMContentLoaded', go);
 })();

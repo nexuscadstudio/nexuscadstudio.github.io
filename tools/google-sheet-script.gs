@@ -168,6 +168,7 @@ function doPost(e) {
   const p = (e && e.parameter) || {};
   if (p.tg) { telegramUpdate_(e); return; }                         // Telegram: your job-alerts bot (returns nothing on purpose)
   if (p.cb || p.mpesa) return out_(mpesaCallback_(e));               // Safaricom: result of an M-Pesa prompt
+  if (p.ps) return out_(cardWebhook_(e));                            // Paystack: a card payment happened
   if (p.botcheck) return out_({ ok: true });                       // bots fill the hidden box
   if (p.action === 'brief') return out_(brief_(p));
   if (p.action === 'subscribe') return out_(subscribe_(p));
@@ -1374,7 +1375,8 @@ function clientOf_(ref) {
 
 const mpesaCode_ = (v) => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 // How a payment reference reads on a receipt (prompt payments without a receipt number yet carry Safaricom's request ID)
-const payNote_ = (code) => (/^ws_CO_/i.test(String(code || '')) ? 'Paid by M-Pesa prompt (request ' + String(code).slice(-6) + ')' : 'M-Pesa confirmation code ' + code);
+const payNote_ = (code) => (/^ws_CO_/i.test(String(code || '')) ? 'Paid by M-Pesa prompt (request ' + String(code).slice(-6) + ')' :
+  /^NXC[A-Z0-9]{10}$/.test(String(code || '')) ? 'Paid by card (Paystack reference ' + code + ')' : 'M-Pesa confirmation code ' + code);
 
 function payment_(p) {
   const want = normRef_(p.ref), code = mpesaCode_(p.code), amount = Math.round(num_(p.amount));
@@ -2549,7 +2551,7 @@ function setup() {
     a.getRange(2, 9, 999, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(YESNO, true).build());
   }
   ScriptApp.getProjectTriggers()
-    .filter((t) => ['notifyClient', 'weeklySummary', 'newsletterJob', 'reminderJob', 'dailyJob', 'backupJob', 'translateJob'].indexOf(t.getHandlerFunction()) > -1)
+    .filter((t) => ['notifyClient', 'weeklySummary', 'newsletterJob', 'reminderJob', 'dailyJob', 'backupJob', 'translateJob', 'cardSweep'].indexOf(t.getHandlerFunction()) > -1)
     .forEach((t) => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('notifyClient').forSpreadsheet(SpreadsheetApp.getActive()).onEdit().create();
   ScriptApp.newTrigger('weeklySummary').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(7).inTimezone('Africa/Nairobi').create();
@@ -2560,6 +2562,7 @@ function setup() {
   translations_();
   campaigns_();
   ScriptApp.newTrigger('translateJob').timeBased().everyHours(1).create();
+  ScriptApp.newTrigger('cardSweep').timeBased().everyMinutes(15).create();   // card payments whose page was closed early
 }
 
 // "Website" menu at the top of the sheet
@@ -2574,6 +2577,7 @@ function onOpen() {
     .addItem('Announce new classes now', 'announceClassesNow')
     .addItem('Test the M-Pesa connection', 'mpesaTest')
     .addItem('Send a test M-Pesa prompt to my phone', 'mpesaTestPrompt')
+    .addItem('Test the card connection (Paystack)', 'cardTest')
     .addItem('Connect the job-alerts Telegram bot', 'connectAlertsBot')
     .addItem('AI CV tailor: show the Worker secret', 'cvAiShowSecret')
     .addSeparator()
@@ -3283,6 +3287,233 @@ function mpesaTest() {
   }
 }
 
+/* ---------- Card payments (Paystack): Visa / Mastercard on the pay page ----------
+   The client chooses "Pay by card", is sent to Paystack's secure checkout page, pays, and comes back
+   to the pay page. Card numbers never touch this site or this sheet. Before anything is recorded,
+   this script asks Paystack itself whether the payment really succeeded and for how much; then the
+   payment goes into the Payments tab as Confirmed and the receipt is emailed (like an M-Pesa prompt).
+   Every card payment is logged in the "Card payments" tab.
+
+   SET-UP (once, after Paystack approves your account at paystack.com/ke):
+   1. Apps Script editor → Project Settings (gear icon) → Script properties → Add:
+        PAYSTACK_SECRET_KEY   from Paystack: Settings → API Keys & Webhooks → Secret key
+                              (sk_test_… to try it with Paystack's test cards, sk_live_… for real money)
+        CARD_FEE_PERCENT      optional: e.g. 3 to add 3% to card payments to cover Paystack's fee.
+                              Leave it out (or 0) to pay the fee yourself.
+   2. Menu Website → "Set up / repair" (adds the 15-minute card check), then
+      Website → "Test the card connection (Paystack)". It checks the key and shows the
+      webhook URL: paste that into Paystack → Settings → API Keys & Webhooks → Webhook URL.
+   3. Deploy → Manage deployments → edit → New version → Deploy.
+   The pay page shows "Pay by card" by itself once the key is set (set payments.card: false in
+   js/config.js to hide it). Paystack pays the money out to your bank or M-Pesa (Paystack dashboard →
+   Settings → Payouts). The secret key stays here: never put it in the website. */
+const CARD = 'Card payments';
+const CARDHEAD = ['Started', 'Reference', 'Name', 'Email', 'Amount (KES)', 'Card fee (KES)', 'Charged (KES)', 'Status', 'Paystack reference', 'Result', 'Card', 'Paid at'];
+
+function cardCfg_() {
+  const p = PropertiesService.getScriptProperties();
+  const key = String(p.getProperty('PAYSTACK_SECRET_KEY') || '').trim();
+  if (!/^sk_(test|live)_\w+$/.test(key)) return null;
+  const fee = num_(p.getProperty('CARD_FEE_PERCENT'));
+  return { key, live: key.indexOf('sk_live_') === 0, feePct: fee > 0 && fee <= 10 ? fee : 0 };
+}
+
+function cardTab_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(CARD);
+  if (sh) return sh;
+  sh = ss.insertSheet(CARD);
+  sh.appendRow(CARDHEAD);
+  sh.setFrozenRows(1);
+  sh.getRange(1, 1, 1, CARDHEAD.length).setFontWeight('bold').setWrap(true);
+  sh.getRange('A2:A5000').setNumberFormat('d mmm yyyy, HH:mm');
+  sh.getRange('L2:L5000').setNumberFormat('d mmm yyyy, HH:mm');
+  [140, 140, 160, 180, 100, 90, 100, 90, 140, 240, 140, 140].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  return sh;
+}
+
+function paystack_(c, method, path, payload) {
+  const opts = { method: method, headers: { Authorization: 'Bearer ' + c.key }, muteHttpExceptions: true };
+  if (payload) { opts.contentType = 'application/json'; opts.payload = JSON.stringify(payload); }
+  const res = UrlFetchApp.fetch('https://api.paystack.co' + path, opts);
+  let body = {};
+  try { body = JSON.parse(res.getContentText() || '{}'); } catch (err) { body = {}; }
+  return { code: res.getResponseCode(), body: body };
+}
+
+const cardFee_ = (c, amount) => (c.feePct ? Math.ceil(amount * c.feePct / 100) : 0);
+// Where Paystack sends the client back: the pay page (the live site, or a local copy while testing)
+function cardBack_(q) {
+  const b = String(q.back || '');
+  return /^https:\/\/nexuscadstudio\.github\.io\/[\w\/.-]*$/.test(b) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\/[\w\/.-]*$/.test(b) ? b : SITE_URL + 'pay/index.html';
+}
+
+// From the pay page: start a card payment. The amount is checked here, never trusted from the page alone.
+function cardPay_(q) {
+  const c = cardCfg_();
+  if (!c) return { ok: false, error: 'not-set-up' };
+  const want = normRef_(q.ref), amount = Math.round(num_(q.amount));
+  if (want.length < 6 || !(amount >= 10 && amount <= 1000000)) return { ok: false, error: 'invalid' };
+  const cache = CacheService.getScriptCache();
+  const all = Number(cache.get('card-count') || 0), mine = Number(cache.get('card-' + want) || 0);
+  if (all >= 60 || mine >= 6) return { ok: false, error: 'busy' };
+  cache.put('card-count', String(all + 1), 3600);
+  cache.put('card-' + want, String(mine + 1), 900);
+  const who = clientOf_(want);
+  if (!who) return { ok: false, error: 'ref' };
+  const typed = String(q.email || '').trim().toLowerCase();
+  const email = validEmail_(typed) ? typed : who.email;
+  if (!validEmail_(email)) return { ok: false, error: 'email' };
+  const fee = cardFee_(c, amount), charged = amount + fee;
+  const ref = String(q.ref).trim().toUpperCase();
+  const reference = 'NXC' + Utilities.getUuid().replace(/-/g, '').slice(0, 10).toUpperCase();
+  const back = cardBack_(q) + '?ref=' + encodeURIComponent(ref) + '&card=' + reference;
+  let r;
+  try {
+    r = paystack_(c, 'post', '/transaction/initialize', {
+      email: email, amount: charged * 100, currency: 'KES', reference: reference, callback_url: back, channels: ['card'],
+      metadata: { project: ref, amount: amount, card_fee: fee, custom_fields: [{ display_name: 'Project', variable_name: 'project', value: ref }] } });
+  } catch (err) {
+    console.error('Paystack start: ' + err);
+    return { ok: false, error: 'card', message: 'Card payments are not reachable right now. Please try again, or pay by M-Pesa.' };
+  }
+  const url = r.body && r.body.data && r.body.data.authorization_url;
+  if (!r.body.status || !/^https:\/\/[\w.-]*paystack\.(com|co)\//.test(String(url || ''))) {
+    console.error('Paystack refused: ' + JSON.stringify(r.body));
+    return { ok: false, error: 'card', message: 'Card payment could not start. Please try again, or pay by M-Pesa.' };
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    cardTab_().appendRow([new Date(), ref, clean_(who.name, 100), email, amount, fee, charged, 'Waiting', reference, '', '', '']);
+  } finally { SpreadsheetApp.flush(); lock.releaseLock(); }
+  return { ok: true, url: url, reference: reference, charged: charged, fee: fee };
+}
+
+function cardRow_(reference) {
+  const sh = cardTab_(), rows = sh.getDataRange().getValues();
+  for (let i = rows.length - 1; i > 0; i--) if (String(rows[i][8]) === String(reference)) return { sh: sh, row: i + 1, r: rows[i] };
+  return null;
+}
+
+// Ask Paystack about a payment and record the answer. Safe to call more than once (return page, webhook, menu).
+function cardCheck_(reference) {
+  const c = cardCfg_();
+  if (!c || !/^NXC[A-Z0-9]{10}$/.test(String(reference || ''))) return false;
+  let v;
+  try { v = paystack_(c, 'get', '/transaction/verify/' + encodeURIComponent(reference)); } catch (err) { console.error('Paystack verify: ' + err); return false; }
+  if (!v.body || !v.body.status || !v.body.data) return false;
+  return cardApply_(reference, v.body.data);
+}
+
+function cardApply_(reference, d) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const f = cardRow_(reference);
+    if (!f) return false;
+    const { sh, row, r } = f;
+    const status = String(r[7]);
+    if (status === 'Paid' || status === 'Check') return true;
+    const st = String(d.status || '');
+    if (st !== 'success') {
+      // "abandoned" only means the checkout page was opened and not finished yet: the client can still pay
+      if ((st === 'failed' || st === 'reversed') && status === 'Waiting') {
+        sh.getRange(row, 8).setValue('Failed');
+        sh.getRange(row, 10).setValue(clean_(d.gateway_response || 'Card payment failed', 200));
+      }
+      return true;
+    }
+    const card = d.authorization ? clean_([d.authorization.brand, d.authorization.last4 ? '•••• ' + d.authorization.last4 : ''].filter(Boolean).join(' '), 60) : '';
+    const paidAt = d.paid_at ? new Date(d.paid_at) : new Date();
+    if (String(d.currency || '').toUpperCase() !== 'KES' || Number(d.amount) < Number(r[6]) * 100 || String(d.reference) !== String(reference)) {
+      sh.getRange(row, 8).setValue('Check');
+      sh.getRange(row, 10).setValue('Paystack says ' + d.currency + ' ' + (Number(d.amount) / 100) + ', expected KES ' + r[6] + '. Check and confirm by hand.');
+      return true;
+    }
+    // Second guard against recording a payment twice: the script cache is shared by all runs instantly
+    const cache = CacheService.getScriptCache(), doneKey = 'card-done-' + reference;
+    if (cache.get(doneKey)) return true;
+    cache.put(doneKey, '1', 21600);
+    sh.getRange(row, 8).setValue('Paid');
+    sh.getRange(row, 10).setValue(clean_(d.gateway_response || 'Approved', 200));
+    sh.getRange(row, 11).setValue(card);
+    sh.getRange(row, 12).setValue(paidAt);
+    const amount = Number(r[4]), fee = Number(r[5]);
+    const py = payments_();
+    py.appendRow([new Date(), r[1], r[2], reference, amount, card || 'Card', 'Confirmed', '', 'Paid by card (Paystack)' + (fee ? ' · card fee ' + kes_(fee) + ' not counted' : '')]);
+    paymentChanged_(py, py.getLastRow());   // receipt emailed; a training seat is confirmed
+    const me = Session.getEffectiveUser().getEmail();
+    if (me) MailApp.sendEmail({ to: me, name: 'Nexus CAD Studio website', subject: '✅ Paid by card: ' + kes_(amount) + ' · ' + (r[2] || r[1]),
+      htmlBody: '<div style="font-family:Arial,sans-serif;max-width:560px;color:#0e1a3a"><p><b>' + html_(String(r[2] || '')) + '</b> paid <b>' + kes_(amount) + '</b> by card (' + html_(card || 'card') + ') for <b>' + html_(String(r[1])) + '</b>.' +
+        (fee ? ' Card fee charged on top: ' + kes_(fee) + '.' : '') + '</p><p>Nothing to do: it is confirmed and the receipt was emailed automatically. Paystack pays the money out to you (see your Paystack dashboard).</p></div>' });
+    return true;
+  } finally { SpreadsheetApp.flush(); lock.releaseLock(); }
+}
+
+// From the pay page after Paystack sends the client back (it checks every few seconds until settled)
+function cardStatus_(q) {
+  const reference = String(q.reference || '').trim().toUpperCase();
+  if (!/^NXC[A-Z0-9]{10}$/.test(reference)) return { ok: false, error: 'unknown' };
+  let f = cardRow_(reference);
+  if (!f) return { ok: false, error: 'unknown' };
+  if (String(f.r[7]) === 'Waiting') {
+    const cache = CacheService.getScriptCache(), ck = 'card-q-' + reference;
+    if (!cache.get(ck)) { cache.put(ck, '1', 4); cardCheck_(reference); f = cardRow_(reference); }
+  }
+  const s = String(f.r[7]), out = { ok: true, ref: String(f.r[1]), amount: Number(f.r[4]), fee: Number(f.r[5]) };
+  if (s === 'Paid') return Object.assign(out, { status: 'paid', card: String(f.r[10] || '') });
+  if (s === 'Failed') return Object.assign(out, { status: 'failed', message: String(f.r[9] || 'Card payment failed') });
+  if (s === 'Check') return Object.assign(out, { status: 'check' });
+  return Object.assign(out, { status: 'waiting' });
+}
+
+// Paystack's webhook: the web app URL + ?ps=<secret>. Apps Script can't read Paystack's signature
+// header, so the message itself is never trusted: the payment is looked up with Paystack first.
+function cardSecret_() {
+  const p = PropertiesService.getScriptProperties();
+  let s = p.getProperty('PAYSTACK_WEBHOOK_SECRET');
+  if (!s) { s = Utilities.getUuid().replace(/-/g, ''); p.setProperty('PAYSTACK_WEBHOOK_SECRET', s); }
+  return s;
+}
+function cardWebhookUrl_() { return ScriptApp.getService().getUrl() + '?ps=' + cardSecret_(); }
+function cardWebhook_(e) {
+  if (String((e.parameter || {}).ps || '') !== cardSecret_()) return { ok: false };
+  let body = {};
+  try { body = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (err) { body = {}; }
+  const reference = body && body.data && String(body.data.reference || '');
+  if (/^charge\./.test(String(body.event || '')) && /^NXC[A-Z0-9]{10}$/.test(reference)) cardCheck_(reference);
+  return { ok: true };
+}
+
+// Every 15 minutes (installed by setup): payments where the client closed the page before coming back
+function cardSweep() {
+  if (!cardCfg_()) return;
+  const sh = cardTab_(), rows = sh.getDataRange().getValues(), now = Date.now();
+  for (let i = rows.length - 1, n = 0; i > 0 && n < 20; i--) {
+    if (String(rows[i][7]) !== 'Waiting') continue;
+    const age = now - new Date(rows[i][0]).getTime();
+    if (age > 2 * 86400000) { sh.getRange(i + 1, 8).setValue('Not paid'); continue; }
+    if (age > 60000) { cardCheck_(String(rows[i][8])); n++; }
+  }
+}
+
+// Menu: check the key works and show the webhook URL for Paystack's dashboard
+function cardTest() {
+  const ui = SpreadsheetApp.getUi(), c = cardCfg_();
+  if (!c) { ui.alert('Card payments are not set up', 'Add PAYSTACK_SECRET_KEY (sk_test_… or sk_live_…) in Project Settings → Script properties. Instructions are at the top of the "Card payments" section of the script.', ui.ButtonSet.OK); return; }
+  try {
+    const r = paystack_(c, 'get', '/transaction?perPage=1');
+    if (!r.body.status) throw new Error(r.body.message || 'HTTP ' + r.code);
+    cardTab_();
+    ui.alert('Paystack works ✅', 'Your ' + (c.live ? 'LIVE' : 'TEST') + ' key was accepted.' + (c.feePct ? ' Card payers add ' + c.feePct + '%.' : ' You pay the card fee.') +
+      '\n\nPaste this into Paystack → Settings → API Keys & Webhooks → Webhook URL:\n' + cardWebhookUrl_() +
+      '\n\nThen Deploy → Manage deployments → New version. The pay page then shows "Pay by card".' + (c.live ? '' : '\n\nTest card (test key only): 4084 0840 8408 4081, any future date, CVV 408.'), ui.ButtonSet.OK);
+  } catch (err) {
+    ui.alert('Paystack problem', String(err.message || err), ui.ButtonSet.OK);
+  }
+}
+
 /* ---------- Money per project reference: quoted total, paid, balance (pay page and accounts) ----------
    Total: the latest sent quote, else the latest sent invoice, else balance + paid.
    Paid: the receipts sent for that reference (each confirmed payment makes one).
@@ -3319,6 +3550,8 @@ function payInfo_(ref) {
     total: m.total, paid: m.paid, balance: m.balance, pending: m.pending, options: [] };
   if (m.total && !m.paid) out.options.push({ kind: 'deposit', amount: Math.round(m.total / 2) });
   if (m.balance > 0) out.options.push({ kind: 'balance', amount: Math.round(m.balance) });
+  const card = cardCfg_();
+  if (card) { out.card = true; out.cardFee = card.feePct; }
   return out;
 }
 // Final files: shown at 100% (or "Delivered") when a link is in the Projects tab; optionally only once fully paid
@@ -4064,6 +4297,8 @@ function doGet(e) {
   if (q.action === 'pro') return out_(proCheck_(q));
   if (q.action === 'mpesa-pay') return out_(mpesaPay_(q));
   if (q.action === 'mpesa-status') return out_(mpesaStatus_(q));
+  if (q.action === 'card-pay') return out_(cardPay_(q));
+  if (q.action === 'card-status') return out_(cardStatus_(q));
   if (q.action === 'login-start') return out_(loginStart_(q));
   if (q.action === 'login') return out_(loginVerify_(q));
   if (q.action === 'account') return out_(accountGet_(q));

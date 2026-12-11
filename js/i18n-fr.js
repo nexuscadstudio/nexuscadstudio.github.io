@@ -1490,7 +1490,7 @@ window.I18N_FR = {
     // Payments and project portal
     "Make a payment.": "Effectuer un paiement.",
     "Pay a deposit, an instalment or your full balance, whenever suits you. Choose a suggested amount or type your own.": "Payez un acompte, un versement ou la totalité du solde, quand cela vous convient. Choisissez un montant suggéré ou saisissez le vôtre.",
-    "Every payment is recorded against your reference, and your receipt is emailed to you. Card or bank transfer?": "Chaque paiement est enregistré avec votre référence et votre reçu vous est envoyé par e-mail. Carte ou virement bancaire ?",
+    "Every payment is recorded against your reference, and your receipt is emailed to you. Bank transfer or another way to pay?": "Chaque paiement est enregistré avec votre référence et votre reçu vous est envoyé par e-mail. Virement bancaire ou autre moyen de paiement ?",
     "Pay a deposit, an instalment or your balance by M-Pesa, against your project or training reference. Your receipt is emailed to you.": "Payez un acompte, un versement ou votre solde par M-Pesa, avec la référence de votre projet ou formation. Votre reçu vous est envoyé par e-mail.",
     "Make a payment | Nexus CAD Studio": "Effectuer un paiement | Nexus CAD Studio",
     "Which project are you paying for?": "Pour quel projet payez-vous ?",

@@ -1490,7 +1490,7 @@ window.I18N_SW = {
     // Payments and project portal
     "Make a payment.": "Fanya malipo.",
     "Pay a deposit, an instalment or your full balance, whenever suits you. Choose a suggested amount or type your own.": "Lipa amana, awamu au salio lote, wakati wowote unaokufaa. Chagua kiasi kinachopendekezwa au andika chako.",
-    "Every payment is recorded against your reference, and your receipt is emailed to you. Card or bank transfer?": "Kila malipo yanarekodiwa kwa namba yako ya kumbukumbu, na risiti yako inatumwa kwa barua pepe. Kadi au benki?",
+    "Every payment is recorded against your reference, and your receipt is emailed to you. Bank transfer or another way to pay?": "Kila malipo yanarekodiwa kwa namba yako ya kumbukumbu, na risiti yako inatumwa kwa barua pepe. Benki au njia nyingine ya kulipa?",
     "Pay a deposit, an instalment or your balance by M-Pesa, against your project or training reference. Your receipt is emailed to you.": "Lipa amana, awamu au salio kwa M-Pesa, kwa namba ya kumbukumbu ya mradi au mafunzo yako. Risiti yako inatumwa kwa barua pepe.",
     "Make a payment | Nexus CAD Studio": "Fanya malipo | Nexus CAD Studio",
     "Which project are you paying for?": "Unalipia mradi gani?",

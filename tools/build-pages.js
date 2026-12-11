@@ -24,7 +24,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://nexuscadstudio.github.io/';
 const WHATSAPP = '254708639473';
-const CSS_V = 'css/style.css?v=51';
+const CSS_V = 'css/style.css?v=52';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const written = {};   // every page built in this run, for the translation list at the end
@@ -433,7 +433,7 @@ function footer(extraScripts = '') {
 
     <a class="fab-wa" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('whatsapp')}</a>
 
-${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=40" data-sw="../js/i18n-sw.js?v=37" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
+${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=41" data-sw="../js/i18n-sw.js?v=38" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
     <script defer src="../js/pages.js?v=20"></script>
     <script defer src="../js/account.js?v=5" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
     <script defer src="../js/search.js?v=2"></script>
@@ -2160,11 +2160,11 @@ function payPage() {
         <section class="section pay-wrap">
             <div class="container narrow">
                 <div id="pay-app" aria-live="polite"><noscript><p>Please turn on JavaScript to pay online, or pay M-Pesa Buy Goods Till <strong>${esc((CFG.payments || {}).mpesaTill || '')}</strong> and send me the code on WhatsApp.</p></noscript></div>
-                <p class="acct-privacy">${icon('check')} <span>Every payment is recorded against your reference, and your receipt is emailed to you. Card or bank transfer? <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp me</a>.</span></p>
+                <p class="acct-privacy">${icon('check')} <span>Every payment is recorded against your reference, and your receipt is emailed to you. Bank transfer or another way to pay? <a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">WhatsApp me</a>.</span></p>
             </div>
         </section>
     </main>
-` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/pay.js?v=3"></script>\n');
+` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/pay.js?v=4"></script>\n');
 }
 
 /* ---------- My account (log in with an email code: js/account.js) ---------- */
