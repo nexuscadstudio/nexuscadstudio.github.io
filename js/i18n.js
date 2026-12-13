@@ -120,8 +120,15 @@
     }
 
     let titleEn = null, descEn = null;
+    let translated = false;   // has the page ever been shown in French or Kiswahili?
     function apply() {
         if (observer) observer.disconnect();
+        // Speed: a page that has only ever been in English needs no walk and no watching (nothing to restore)
+        if (lang === 'en' && !translated) {
+            document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+            return;
+        }
+        translated = true;
         walk(document.body);
         // Page title + description
         const desc = document.querySelector('meta[name="description"]');
@@ -129,7 +136,8 @@
         if (desc && descEn === null) descEn = desc.content;
         document.title = (lang !== 'en' && translate(titleEn, lang)) || titleEn;
         if (desc) desc.content = (lang !== 'en' && translate(descEn, lang)) || descEn;
-        document.documentElement.lang = lang;
+        // Only when it changes: setting lang (even to the same value) makes the browser restyle every element
+        if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
         document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
         observe();
     }

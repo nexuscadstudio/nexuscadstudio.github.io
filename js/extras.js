@@ -175,10 +175,13 @@
     /* ======================================================================
        INSTALLABLE APP (PWA)
        ====================================================================== */
+    // Started a few seconds after the page has loaded, when the phone is idle, so saving the offline copy
+    // never competes with the page itself (or the pictures the reader scrolls to) on a slow connection
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js').catch(() => { /* offline support unavailable */ });
-        });
+        window.addEventListener('load', () => setTimeout(() => {
+            const go = () => navigator.serviceWorker.register('sw.js').catch(() => { /* offline support unavailable */ });
+            if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 4000 }); else go();
+        }, 3000));
     }
     // The "Install the app" button (and the iPhone hint) is handled site-wide by js/account.js
 })();

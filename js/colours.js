@@ -275,6 +275,7 @@
         if (graphic && !graphic.checked) graphic.click();
         if (brief) setTimeout(() => {
             const target = $('#brief-palette') && $('#brief-palette').offsetParent ? $('#brief-palette').closest('.q') : brief;
+            document.documentElement.classList.add('cv-off');   // whole page laid out first, so the scroll lands right (css/style.css, .lazy-sections)
             target.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }, graphic && !graphic.checked ? 0 : 350);
         if (typeof window.track === 'function') window.track('colour-palette-used');

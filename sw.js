@@ -10,15 +10,14 @@
    deleted when the new worker takes over. Don't edit between the markers.
    ========================================================================= */
 /* PRECACHE:START */
-const VERSION = 'bea79b3462';
+const VERSION = '1b8cc68d55';
 const PRECACHE = [
-    "./",
     "index.html",
     "favicon.ico",
     "favicon.svg",
     "apple-touch-icon.png",
     "site.webmanifest",
-    "css/style.css?v=52",
+    "css/style.css?v=53",
     "js/config.js",
     "js/live-data.js?v=2",
     "js/currency.js?v=1",
@@ -29,26 +28,26 @@ const PRECACHE = [
     "js/certificates.js",
     "js/sheet-data.js",
     "js/rates.js?v=2",
-    "js/i18n.js?v=6",
+    "js/i18n.js?v=7",
     "js/i18n-fr.js?v=41",
     "js/i18n-sw.js?v=38",
     "js/i18n-sheet-fr.js",
     "js/i18n-sheet-sw.js",
-    "js/main.js?v=11",
+    "js/main.js?v=12",
     "js/discount.js?v=1",
-    "js/forms.js?v=14",
+    "js/forms.js?v=15",
     "js/instagram-snapshot.js?v=1",
     "js/shop.js?v=5",
-    "js/extras.js?v=11",
+    "js/extras.js?v=12",
     "js/account.js?v=5",
     "js/analytics.js?v=3",
     "js/promo.js?v=1",
     "js/search.js?v=2",
-    "js/colours.js?v=1",
+    "js/colours.js?v=2",
     "js/pdf-viewer.js?v=5",
     "offline.html",
     "start/index.html",
-    "js/pages.js?v=20",
+    "js/pages.js?v=21",
     "account/index.html",
     "pay/index.html",
     "js/pay.js?v=4",
@@ -57,7 +56,6 @@ const PRECACHE = [
     "js/pro.js?v=6",
     "js/exam-gen.js?v=1",
     "js/exams.js?v=3",
-    "js/search.js?v=1",
     "training/index.html",
     "js/training.js?v=2",
     "calculators/index.html",
@@ -82,8 +80,11 @@ const PRECACHE = [
 const CACHE = 'eo-portfolio-' + VERSION;
 
 self.addEventListener('install', (event) => {
+    // A few files at a time, at low priority, so the download never crowds out the page being read.
     // One missing file must not stop the install: save what we can
-    event.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
+    const queue = PRECACHE.slice();
+    const worker = (c) => queue.length ? c.add(new Request(queue.shift(), { priority: 'low' })).catch(() => null).then(() => worker(c)) : null;
+    event.waitUntil(caches.open(CACHE).then((c) => Promise.all([1, 2, 3, 4].map(() => worker(c)))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -124,7 +125,7 @@ self.addEventListener('fetch', (event) => {
     // Site data (projects, reviews, sheet translations, search list...): always try for the latest, use the saved copy only offline
     if (sameSite && /\/js\/(tracker-data|projects|sheet-works|sheet-data|reviews|certificates|packages|config|i18n-sheet-fr|i18n-sheet-sw|search-index|cv-master)\.js$/.test(url.pathname)) {
         event.respondWith(
-            fetch(req, { cache: 'no-store' })
+            fetch(req, { cache: 'no-cache' })   // asks the server every time, but an unchanged file costs only a "not modified" reply
                 .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(bare(url), copy)); } return res; })
                 .catch(() => caches.open(CACHE).then((c) => c.match(bare(url))))
         );

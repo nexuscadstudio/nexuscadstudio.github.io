@@ -24,7 +24,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://nexuscadstudio.github.io/';
 const WHATSAPP = '254708639473';
-const CSS_V = 'css/style.css?v=52';
+const CSS_V = 'css/style.css?v=53';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const written = {};   // every page built in this run, for the translation list at the end
@@ -433,8 +433,8 @@ function footer(extraScripts = '') {
 
     <a class="fab-wa" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('whatsapp')}</a>
 
-${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=41" data-sw="../js/i18n-sw.js?v=38" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
-    <script defer src="../js/pages.js?v=20"></script>
+${extraScripts}    <script defer src="../js/i18n.js?v=7" data-fr="../js/i18n-fr.js?v=41" data-sw="../js/i18n-sw.js?v=38" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
+    <script defer src="../js/pages.js?v=21"></script>
     <script defer src="../js/account.js?v=5" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
     <script defer src="../js/search.js?v=2"></script>
 </body>
@@ -516,17 +516,17 @@ function projectPage(p, i, all) {
         <section class="section case">
             <div class="container case-grid">
                 <div class="case-media" data-gallery data-title="${esc(p.title)}">
-                    <div class="case-cover theme-${esc(p.theme || 'blue')}" data-cover>
+                    <div class="case-cover theme-${esc(p.theme || 'blue')}" data-cover${imgs.length ? ' hidden' : ''}>
                         <span class="pc-cover-icon">${icon(p.icon || 'cube')}</span>
                         <span class="pm-cover-title">${esc(p.title)}</span>
                         <span class="pm-cover-note">Project images coming soon</span>
                     </div>
-                    <div class="case-gallery" hidden>
+                    <div class="case-gallery${imgs.length === 1 ? ' is-single' : ''}"${imgs.length ? '' : ' hidden'}>
 ${imgs.map((src, k) => {
         // Smaller copy (name-800.jpg) in the grid when it exists; the full photo opens on tap
         const thumb = src.replace(/(\.\w+)$/, '-800$1');
         const shown = k > 0 && fs.existsSync(path.join(ROOT, thumb)) ? thumb : src;
-        return `                        <button type="button" class="case-shot" data-i="${k}" data-full="../${esc(src)}" aria-label="View image ${k + 1} full screen"><img src="../${esc(shown)}" alt="${esc(p.title)}, image ${k + 1}" loading="${k ? 'lazy' : 'eager'}" decoding="async"></button>`;
+        return `                        <button type="button" class="case-shot" data-i="${k}" data-full="../${esc(src)}" aria-label="View image ${k + 1} full screen"><img src="../${esc(shown)}" alt="${esc(p.title)}, image ${k + 1}" ${k ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"'} decoding="async"></button>`;
     }).join('\n')}
                     </div>
                 </div>
@@ -605,10 +605,11 @@ ${p.story.link ? `                <p class="story-link"><a class="btn btn-outlin
 }
 
 /* ---------- Blog ---------- */
-function postCard(post, prefix, h = 'h3') {
+function postCard(post, prefix, h = 'h3', first = false) {
+    // first: the card at the top of a list, whose photo is the biggest thing on the first screen (fetched first, not lazily)
     return `<article class="post-card">
                     <a href="${prefix}${esc(post.slug)}.html" class="post-link">
-                        ${post.image ? `<div class="post-cover has-photo" aria-hidden="true"><img src="${prefix === 'blog/' ? '' : '../'}${esc(post.image)}" alt="" loading="lazy" decoding="async"></div>` : cover(post, 'post-cover')}
+                        ${post.image ? `<div class="post-cover has-photo" aria-hidden="true"><img src="${prefix === 'blog/' ? '' : '../'}${esc(post.image)}" alt="" ${first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>` : cover(post, 'post-cover')}
                         <div class="post-body" data-no-i18n>
                             <p class="post-meta"><time datetime="${esc(post.date)}">${esc(fmtDate(post.date))}</time> · ${post.minutes} min read</p>
                             <${h}>${esc(post.title)}</${h}>
@@ -712,7 +713,7 @@ function blogIndex(posts) {
         <section class="section">
             <div class="container">
                 <div class="post-grid">
-                ${posts.map((x) => postCard(x, '', 'h2')).join('\n                ')}
+                ${posts.map((x, k) => postCard(x, '', 'h2', k === 0)).join('\n                ')}
                 </div>
             </div>
         </section>
@@ -2490,7 +2491,7 @@ function wantedTranslations() {
 {
     const OFFLINE_PAGES = ['index.html', 'offline.html', 'start/index.html', 'account/index.html', 'pay/index.html', 'exams/index.html', 'training/index.html', 'calculators/index.html', 'cv-tailor/index.html'];
     const DATA = /\/(tracker-data|projects|sheet-works|sheet-data|reviews|certificates|packages|config|i18n-sheet-fr|i18n-sheet-sw|search-index|cv-master)\.js$/;
-    const list = ['./'], files = [];
+    const list = [], files = [];   // the home page is saved as index.html (sw.js also looks there for "/")
     const addFile = (rel) => { const clean = rel.split('#')[0]; if (!list.includes(clean) && fs.existsSync(path.join(ROOT, clean.split('?')[0]))) { list.push(clean); files.push(clean.split('?')[0]); } };
     OFFLINE_PAGES.forEach((pg) => {
         const html = pg === 'index.html' ? updated : (written[pg] || (fs.existsSync(path.join(ROOT, pg)) ? read(pg) : ''));

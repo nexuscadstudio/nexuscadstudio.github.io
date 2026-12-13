@@ -252,17 +252,44 @@
 
     const revealEls = $$('[data-reveal]');
     if ('IntersectionObserver' in window && !reduceMotion) {
+        // Nothing was hidden while the page loaded: the slide-in starts (class "reveal-on", css/style.css) once
+        // the observer has said where everything is, and whatever is already on or above the screen stays shown
+        let started = false;
         const io = new IntersectionObserver((entries) => {
             entries.forEach((en) => {
-                if (!en.isIntersecting) return;
+                const r = en.boundingClientRect;
+                if (!en.isIntersecting && (started || !(r.width || r.height) || r.top >= window.innerHeight)) return;
                 en.target.classList.add('is-visible');
                 $$('[data-count]', en.target).forEach(countUp);
                 io.unobserve(en.target);
             });
+            if (!started) { started = true; document.documentElement.classList.add('reveal-on'); }
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
         revealEls.forEach((el) => io.observe(el));
     } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    /* ---------- Speed: lay out the rest of the page, a section at a time, once it has loaded ----------
+       While the page loads, css/style.css lets the browser skip the sections far below the screen
+       (.lazy-sections). Once it has loaded and the phone is idle, they are laid out one by one in small
+       steps, so the finished page is exactly as it would be without the skipping. */
+    const parked = $$('.lazy-sections > section + section');
+    if (parked.length) {
+        // (Safari has no requestIdleCallback: a short pause, then a 12 ms budget)
+        const idle = window.requestIdleCallback || ((cb) => setTimeout(() => { const end = performance.now() + 12; cb({ timeRemaining: () => Math.max(0, end - performance.now()) }); }, 50));
+        let next = 0;
+        const step = (deadline) => {
+            if (document.documentElement.classList.contains('cv-off')) return;   // a jump already laid out the whole page
+            do {
+                parked[next].classList.add('cv-done');
+                void parked[next++].offsetHeight;   // lay it out now, inside this idle moment
+            } while (next < parked.length && deadline.timeRemaining() > 10);
+            if (next < parked.length) idle(step, { timeout: 1500 });
+        };
+        const start = () => setTimeout(() => idle(step, { timeout: 1500 }), 400);
+        if (document.readyState === 'complete') start();
+        else window.addEventListener('load', start, { once: true });
     }
 
     /* ---------- File availability (buttons only show once the file exists) ---------- */

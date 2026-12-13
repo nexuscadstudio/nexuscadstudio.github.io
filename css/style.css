@@ -15,7 +15,7 @@
 @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/poppins-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Poppins'; font-style: normal; font-weight: 800; font-display: swap; src: url(../fonts/poppins-800.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Poppins'; font-style: italic; font-weight: 400; font-display: swap; src: url(../fonts/poppins-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 100 800; font-display: swap; src: url(../fonts/jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(../fonts/jetbrains-mono-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 
 :root {
@@ -286,8 +286,11 @@ svg { width: 1em; height: 1em; flex-shrink: 0; }
     font-size: 0.85rem; font-weight: 600;
     margin-bottom: 28px;
 }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); animation: pulse 2s infinite; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); } 70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+/* The pulse is a growing, fading disc (transform + opacity), which the phone's graphics chip animates on its own;
+   animating box-shadow instead repaints the page on every frame for as long as it is open */
+.dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--wa); }
+.dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: rgb(37, 211, 102); opacity: 0; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.6; } 70%, 100% { transform: scale(3.5); opacity: 0; } }
 
 .hero-title {
     font-family: var(--serif);
@@ -976,7 +979,7 @@ svg.flip { transform: scaleX(-1); }
     content: '\201C'; position: absolute; right: 18px; top: -18px;
     font-family: var(--serif); font-size: 8rem; line-height: 1; color: rgba(0, 163, 224, 0.22);
 }
-.js .review-card[data-reveal].is-visible:hover, .review-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.reveal-on .review-card[data-reveal].is-visible:hover, .review-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
 .review-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .review-stars { display: inline-flex; gap: 3px; }
 .review-stars svg { width: 18px; height: 18px; color: #e2dccf; }
@@ -1200,7 +1203,7 @@ svg.flip { transform: scaleX(-1); }
 }
 .package::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--cover); }
 .package.is-hidden { display: none; }
-.package:hover, .js .package[data-reveal].is-visible:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.package:hover, .reveal-on .package[data-reveal].is-visible:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
 .package-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .package-icon { width: 50px; height: 50px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: var(--cover); }
 .package-icon svg { width: 24px; height: 24px; }
@@ -1770,6 +1773,7 @@ html:not([lang="en"]) .article-lang-note { display: block; }
 /* ---------- Availability badge ---------- */
 .pill.is-limited .dot { background: var(--sun); animation: none; box-shadow: 0 0 0 4px rgba(0, 163, 224, 0.25); }
 .pill.is-booked .dot { background: var(--coral); animation: none; box-shadow: 0 0 0 4px rgba(46, 49, 146, 0.25); }
+.pill.is-limited .dot::after, .pill.is-booked .dot::after { animation: none; }
 
 /* ---------- Newsletter ---------- */
 .newsletter { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px 40px; align-items: center; padding: clamp(22px, 3vw, 34px); border-radius: var(--radius); background: var(--navy); color: #fff; }
@@ -1904,7 +1908,7 @@ html:not([lang="en"]) .article-lang-note { display: block; }
     .cv-card { background: #f6f7fb !important; padding: 4mm; break-inside: avoid; }
     .cv-item { break-inside: avoid; }
     .cv-block + .cv-block { margin-top: 6mm; }
-    .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+    .reveal-on [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
 
 /* ---------- Review-request link maker ---------- */
@@ -2142,16 +2146,29 @@ html:not([lang="en"]) .article-lang-note { display: block; }
     .pm-media model-viewer { min-height: 300px; }
 }
 
-/* ---------- Reveal animations (only when JS runs) ---------- */
-.js [data-reveal] {
+/* ---------- Reveal animations ----------
+   Switched on (class "reveal-on" on <html>) by js/main.js only once it knows what is already on screen,
+   so nothing is hidden while the page loads, or for good if a script fails to load on a bad connection. */
+.reveal-on [data-reveal] {
     opacity: 0;
     transform: translate3d(0, 30px, 0);
     transition: opacity 0.9s var(--ease-out) var(--d, 0ms), transform 0.9s var(--ease-out) var(--d, 0ms);
 }
-.js [data-reveal].is-visible { opacity: 1; transform: none; }
-.js .project-card[data-reveal].is-visible:hover { transform: translateY(-6px); }
-.js .t-item[data-reveal].is-visible:hover { transform: translateX(6px); }
-.js .pillar[data-reveal].is-visible:hover { transform: translateY(-6px); }
+.reveal-on [data-reveal].is-visible { opacity: 1; transform: none; }
+.reveal-on .project-card[data-reveal].is-visible:hover { transform: translateY(-6px); }
+.reveal-on .t-item[data-reveal].is-visible:hover { transform: translateX(6px); }
+.reveal-on .pillar[data-reveal].is-visible:hover { transform: translateY(-6px); }
+
+/* ---------- Speed: the long home page ----------
+   While the page loads, each section of <main class="lazy-sections"> after the first skips its layout and
+   painting until the reader nears it. js/main.js lays them out one by one once the page has loaded
+   (class "cv-done"), and the whole page at once (class "cv-off" on <html>) before any jump to a #part of it,
+   so links, Back and Reload always land in the right place. */
+@supports (content-visibility: auto) {
+    .lazy-sections > section + section { content-visibility: auto; contain-intrinsic-size: auto 1500px; }
+    .lazy-sections > section.cv-done, .cv-off .lazy-sections > section { content-visibility: visible; }
+}
+@media print { .lazy-sections > section { content-visibility: visible !important; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
@@ -2244,7 +2261,7 @@ html:not([lang="en"]) .article-lang-note { display: block; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
-    .js [data-reveal] { opacity: 1; transform: none; }
+    .reveal-on [data-reveal] { opacity: 1; transform: none; }
 }
 
 /* ---------- Project case study (brief → approach → result) ---------- */

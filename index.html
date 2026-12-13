@@ -43,7 +43,7 @@
     <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="css/style.css?v=52">
+    <link rel="stylesheet" href="css/style.css?v=53">
     <script>
         document.documentElement.classList.add('js');
         (function () {
@@ -51,6 +51,13 @@
             try { t = localStorage.getItem('theme'); } catch (e) {}
             if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             document.documentElement.setAttribute('data-theme', t);
+        })();
+        // Speed (see .lazy-sections in css/style.css): the whole page is laid out at once when it opens at a #part,
+        // is reloaded or reached with Back/Forward (so the browser puts the reader back in the right place), and before any jump
+        (function () {
+            var root = document.documentElement, all = function () { root.classList.add('cv-off'); };
+            try { var nav = performance.getEntriesByType('navigation')[0]; if (location.hash.length > 1 || (nav && nav.type !== 'navigate')) all(); } catch (e) { all(); }
+            document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href*="#"]')) all(); }, true);
         })();
     </script>
 
@@ -300,7 +307,7 @@
         </div>
     </header>
 
-    <main id="main">
+    <main id="main" class="lazy-sections">
 
         <!-- ===================== HERO ===================== -->
         <section class="nx-hero" id="home" aria-labelledby="hero-title">
@@ -1966,18 +1973,18 @@
     <script defer src="js/certificates.js?v=5"></script>
     <script defer src="js/sheet-data.js"></script>
     <script defer src="js/rates.js?v=2"></script>
-    <script defer src="js/i18n.js?v=6" data-fr="js/i18n-fr.js?v=41" data-sw="js/i18n-sw.js?v=38" data-fr-sheet="js/i18n-sheet-fr.js" data-sw-sheet="js/i18n-sheet-sw.js"></script>
-    <script defer src="js/main.js?v=11"></script>
+    <script defer src="js/i18n.js?v=7" data-fr="js/i18n-fr.js?v=41" data-sw="js/i18n-sw.js?v=38" data-fr-sheet="js/i18n-sheet-fr.js" data-sw-sheet="js/i18n-sheet-sw.js"></script>
+    <script defer src="js/main.js?v=12"></script>
     <script defer src="js/discount.js?v=1"></script>
-    <script defer src="js/forms.js?v=14"></script>
+    <script defer src="js/forms.js?v=15"></script>
     <script defer src="js/instagram-snapshot.js?v=1"></script>
     <script defer src="js/shop.js?v=5"></script>
-    <script defer src="js/extras.js?v=11"></script>
+    <script defer src="js/extras.js?v=12"></script>
     <script defer src="js/account.js?v=5" data-api="https://script.google.com/macros/s/AKfycbzhZ6fb-p7uUTFm7GCl3dvCEaiIM1p___NvuTYyAhejrTvfyUEGOq5fXxVbpROj9ok0/exec"></script>
     <script defer src="js/analytics.js?v=3"></script>
     <script defer src="js/promo.js?v=1"></script>
     <script defer src="js/search.js?v=2"></script>
-    <script defer src="js/colours.js?v=1"></script>
+    <script defer src="js/colours.js?v=2"></script>
     <script defer src="js/pdf-viewer.js?v=5"></script>
 </body>
 </html>

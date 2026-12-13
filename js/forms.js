@@ -118,6 +118,7 @@
         }
 
         function scrollToForm() {
+            document.documentElement.classList.add('cv-off');   // whole page laid out first, so the scroll lands right (css/style.css, .lazy-sections)
             const header = $('#site-header');
             const top = form.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 16;
             if (Math.abs(window.scrollY - top) > 40) window.scrollTo({ top, behavior: 'smooth' });
@@ -461,6 +462,7 @@
             if (opt) rForm['Service received'].value = opt.value;
             window.addEventListener('load', () => {
                 const sec = document.getElementById('reviews');
+                document.documentElement.classList.add('cv-off');   // whole page laid out first (css/style.css, .lazy-sections)
                 if (sec) sec.scrollIntoView({ block: 'start' });
                 openReview();
                 track('review-link-opened');

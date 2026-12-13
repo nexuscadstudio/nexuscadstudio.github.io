@@ -171,10 +171,12 @@
         const grid = $('.case-gallery', gallery);
         const shots = $$('.case-shot', grid);
         let pending = shots.length;
+        // The page shows the photos from the start (they existed when it was built); any that fail to load are
+        // taken out here, and if none is left the "images coming soon" cover comes back
         const done = () => {
             if (--pending > 0) return;
             const ok = $$('.case-shot', grid);
-            if (!ok.length) return;
+            if (!ok.length) { grid.hidden = true; $('[data-cover]', gallery).hidden = false; return; }
             ok.forEach((b, i) => { b.dataset.i = i; });
             grid.hidden = false;
             grid.classList.toggle('is-single', ok.length === 1);
@@ -650,7 +652,11 @@
     });
 
     /* ---------- Offline app ---------- */
+    // A few seconds after the page has loaded, when the phone is idle, so it never slows the page itself
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-        window.addEventListener('load', () => navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {}));
+        window.addEventListener('load', () => setTimeout(() => {
+            const go = () => navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
+            if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 4000 }); else go();
+        }, 3000));
     }
 })();
