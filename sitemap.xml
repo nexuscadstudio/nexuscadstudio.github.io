@@ -288,28 +288,4 @@
         <changefreq>yearly</changefreq>
         <priority>0.7</priority>
     </url>
-    <url>
-        <loc>https://nexuscadstudio.github.io/projects/camp-meeting.html</loc>
-        <lastmod>2026-12-16</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nexuscadstudio.github.io/projects/mazingira-day.html</loc>
-        <lastmod>2026-12-16</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nexuscadstudio.github.io/projects/evening-sermon.html</loc>
-        <lastmod>2026-12-16</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
-        <loc>https://nexuscadstudio.github.io/projects/a-journal-of-becoming-mackrine-natasha-awuor-birthday-journal.html</loc>
-        <lastmod>2026-12-16</lastmod>
-        <changefreq>yearly</changefreq>
-        <priority>0.7</priority>
-    </url>
 </urlset>

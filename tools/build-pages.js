@@ -41,7 +41,9 @@ function loadProjects() {
     if (fs.existsSync(path.join(ROOT, 'js/sheet-works.js'))) vm.runInNewContext(read('js/sheet-works.js'), ctx);
     // Before / after images the sheet adds to projects written here (Works tab rows with the same title)
     const extras = ctx.window.PROJECT_EXTRAS || {};
-    return ctx.window.PROJECTS.map((p) => (extras[p.id] ? Object.assign({}, p, extras[p.id]) : p));
+    const hidden = CFG.hiddenProjectCategories || [];           // js/config.js
+    return ctx.window.PROJECTS.filter((p) => !hidden.includes(p.category))
+        .map((p) => (extras[p.id] ? Object.assign({}, p, extras[p.id]) : p));
 }
 
 function loadReviews() {

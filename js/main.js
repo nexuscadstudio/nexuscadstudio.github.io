@@ -111,6 +111,9 @@
     }
 
     /* ---------- Project cards (data from js/projects.js) ---------- */
+    // Categories hidden in js/config.js (hiddenProjectCategories) are dropped here, for this and every later script
+    const hiddenCats = (window.SITE_CONFIG && window.SITE_CONFIG.hiddenProjectCategories) || [];
+    if (Array.isArray(window.PROJECTS)) window.PROJECTS = window.PROJECTS.filter((p) => !hiddenCats.includes(p.category));
     const PROJECTS = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
     const grid = $('#project-grid');
     const label = { engineering: 'Engineering', graphic: 'Graphic Design' };
@@ -181,6 +184,11 @@
     }
 
     /* ---------- Filters ---------- */
+    // A category filter with no projects (e.g. hidden in js/config.js) is hidden too
+    $$('.filter[data-filter]').forEach((b) => {
+        const c = b.dataset.filter;
+        if (c !== 'all' && c !== '3d' && !PROJECTS.some((p) => p.category === c)) b.style.display = 'none';
+    });
     const filters = $$('.filter[data-filter]');
     filters.forEach((btn) => btn.addEventListener('click', () => {
         const cat = btn.dataset.filter;

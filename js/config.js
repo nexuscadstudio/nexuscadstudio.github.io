@@ -103,5 +103,10 @@ window.SITE_CONFIG = {
         packs: [{ id: 'cv1', price: 100, credits: 1 }, { id: 'cv10', price: 500, credits: 10 }]
     },
 
+    // Project categories hidden from the website: the work cards, project pages, sitemap, search
+    // and the PDF portfolio. [] shows everything; ['graphic'] hides graphic design projects.
+    // Services and pricing are not affected.
+    hiddenProjectCategories: ['graphic'],
+
     modelViewerSrc: 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'
 };

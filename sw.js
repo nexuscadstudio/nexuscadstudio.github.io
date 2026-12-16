@@ -10,7 +10,7 @@
    deleted when the new worker takes over. Don't edit between the markers.
    ========================================================================= */
 /* PRECACHE:START */
-const VERSION = 'bea79b3462';
+const VERSION = '7c4c7a0a86';
 const PRECACHE = [
     "./",
     "index.html",
@@ -34,7 +34,7 @@ const PRECACHE = [
     "js/i18n-sw.js?v=38",
     "js/i18n-sheet-fr.js",
     "js/i18n-sheet-sw.js",
-    "js/main.js?v=11",
+    "js/main.js?v=12",
     "js/discount.js?v=1",
     "js/forms.js?v=14",
     "js/instagram-snapshot.js?v=1",

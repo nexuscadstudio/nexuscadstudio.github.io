@@ -155,34 +155,6 @@ window.SEARCH_INDEX = [
   "x": "Designed and simulated a complete electric-vehicle battery cooling pack for a private client, covering 3D modelling, assembly and thermal performance analysis. SolidWorks Inventor Thermal simulation Full 3D model and assembly of the battery cooling pack Thermal simulation to keep the battery cells within their required operating temperature range Iterated the cooling geometry and layout based on the results Delivered a complete design package: 3D models, assemblies and simulation results Private client SolidWorks & Inventor Thermal management engineering"
  },
  {
-  "k": "project",
-  "t": "Camp Meeting Appreciation",
-  "d": "Certificate series · SDA Church Ngong Road",
-  "u": "projects/camp-meeting.html",
-  "x": "A series of appreciation certificates recognising ministries for their contributions to the church’s Camp Meeting fundraising goal. Illustrator Certificates Print Consistent layout across the whole series, personalised per recipient Bold typography with a warm, celebratory colour palette SDA Church, Ngong Road Adobe Illustrator graphic"
- },
- {
-  "k": "project",
-  "t": "Mazingira Day Posters",
-  "d": "Environmental awareness campaign",
-  "u": "projects/mazingira-day.html",
-  "x": "Campaign posters for Mazingira Day, encouraging care for the environment with clear messaging and vibrant visuals. Poster design Campaign Illustrator Poster series designed for print and social media Poster campaign graphic"
- },
- {
-  "k": "project",
-  "t": "Evening Sermon",
-  "d": "Event graphic",
-  "u": "projects/evening-sermon.html",
-  "x": "A bold, widescreen event graphic announcing a daily evening sermon series. Illustrator Social media Event Gradient headline typography paired with photography Adobe Illustrator graphic"
- },
- {
-  "k": "project",
-  "t": "A Journal of Becoming (Mackrine Natasha Awuor Birthday Journal)",
-  "d": "Birthday Journal",
-  "u": "projects/a-journal-of-becoming-mackrine-natasha-awuor-birthday-journal.html",
-  "x": "A 120-page personalised birthday journal, designed in InDesign for a long-standing client’s 22nd October 2026 birthday. It guides her through reflection, dreams and future planning in a refined white-and-gold style. Indesign Illustrator 120-page print-ready journal in Adobe InDesign Three sections: About Me, Dreams & Visions, and The Woman Called Mackrine Custom layouts for vision boards, travel plans and a dream-career page Cohesive Great Vibes, Cormorant Garamond and Montserrat typography Graphic design 2026 graphic"
- },
- {
   "k": "page",
   "t": "CAD training courses",
   "d": "AutoCAD, SolidWorks, Inventor and Fusion 360 training. Reserve a seat.",
