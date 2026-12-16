@@ -4,7 +4,8 @@
    - Header: "Log in" button, or the person's initials once logged in.
    - Pages with an exam pass or Quote Pro (pro.js): a pass the account owns
      is turned on automatically, on any phone or computer.
-   - account/index.html: the log-in form and "My account" (#account-app).
+   - account/index.html: the log-in form and "My account" (#account-app), with any
+     members-only online course the account can open (e.g. the SolidWorks course).
    - window.NexusAccount: user(), data(force), saveResult(r), logout(), onChange(fn)
    - One account for every service: log in here, or send a project brief (the sheet
      makes the account from the brief's email). Same email = same account.
@@ -359,9 +360,10 @@
                 <p class="acct-note">${tr('Log in on any phone or computer and your pass turns on by itself (up to 3 devices).')}</p>`, 'acct-wide')}
             ${section('Practice exam results', results.length ? `<table class="acct-table"><thead><tr><th>${tr('Date')}</th><th>${tr('Test')}</th><th>${tr('Score')}</th></tr></thead><tbody>${results.map((r) => `<tr><td data-no-i18n>${esc(fmtDate(r.date))}</td><td data-no-i18n>${esc(r.test)}</td><td><strong data-no-i18n>${esc(r.score)}%</strong> ${r.score >= 70 ? `<span class="acct-pill is-on">${tr('Pass')}</span>` : ''}</td></tr>`).join('')}</tbody></table>` :
                 `<p>${tr('No results yet.')} <a href="${ROOT}exams/index.html">${tr('Try a free practice test')}</a></p>`)}
-            ${section('Your training', (a.training || []).length ? `<ul class="acct-list">${a.training.map((t) => `<li><strong data-no-i18n>${esc(t.course)}</strong>${t.cls ? ' <span data-no-i18n>· ' + esc(t.cls) + '</span>' : ''}${t.format ? ' <span data-no-i18n>· ' + esc(t.format) + '</span>' : ''}
+            ${section('Your training', ((a.courses || []).length ? `<ul class="acct-list acct-courses">${a.courses.map((c) => `<li><strong data-no-i18n>${esc(c.name)}</strong> <span class="acct-pill is-on">${tr('Online course')}</span>
+                <a class="btn btn-sun btn-sm" href="${ROOT}${encodeURIComponent(c.id)}/index.html">${tr('Open the course')}</a></li>`).join('')}</ul>` : '') + ((a.training || []).length ? `<ul class="acct-list">${a.training.map((t) => `<li><strong data-no-i18n>${esc(t.course)}</strong>${t.cls ? ' <span data-no-i18n>· ' + esc(t.cls) + '</span>' : ''}${t.format ? ' <span data-no-i18n>· ' + esc(t.format) + '</span>' : ''}
                 <span class="acct-pill" data-no-i18n>${esc(t.status || '')}</span>${t.certificate ? ` <a href="${ROOT}verify/index.html?code=${encodeURIComponent(t.certificate)}">${tr('View certificate')}</a>` : ''}</li>`).join('')}</ul>` :
-                `<p>${tr('No courses yet.')} <a href="${ROOT}training/index.html">${tr('See the courses')}</a></p>`)}
+                ((a.courses || []).length ? '' : `<p>${tr('No courses yet.')} <a href="${ROOT}training/index.html">${tr('See the courses')}</a></p>`)))}
             ${section('Your details', `<form id="acct-profile" class="acct-profile" novalidate>
                 <div class="field"><label for="ap-name">${tr('Name')}</label><input id="ap-name" name="name" type="text" maxlength="80" autocomplete="name" value="${esc(a.name)}"></div>
                 <div class="field"><label for="ap-phone">${tr('Phone / WhatsApp')}</label><input id="ap-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" value="${esc(a.phone)}"></div>

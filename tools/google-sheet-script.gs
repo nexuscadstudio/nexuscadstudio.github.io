@@ -38,6 +38,9 @@
    switch one off. Their account page shows their exam pass / Quote Pro keys,
    training, projects and invoices from your other tabs, matched by email.
    EXAM RESULTS tab: practice exams finished by people who are logged in.
+   COURSE ACCESS tab: who can open the members-only SolidWorks course (/solidworks/).
+   Give access from the course page ("Manage access", when you are logged in as the
+   owner) or type a row here; Status Removed switches someone off. See "Members-only courses".
    CVS tab: the CV each account saved in the website's CV tailor (cv-tailor/),
    and when they accepted its terms. Only that person can read it from the
    website. To delete someone's CV (if they ask), delete their row.
@@ -2489,6 +2492,7 @@ function setup() {
   sheet_();
   accounts_();
   examResults_();
+  courseAccessTab_();
   cvs_();
   jobAlerts_();
   const p = projects_();
@@ -2580,6 +2584,7 @@ function onOpen() {
     .addItem('Test the card connection (Paystack)', 'cardTest')
     .addItem('Connect the job-alerts Telegram bot', 'connectAlertsBot')
     .addItem('AI CV tailor: show the Worker secret', 'cvAiShowSecret')
+    .addItem('Courses: set an unlock key', 'setCourseKey')
     .addSeparator()
     .addItem('Set up / repair (run after updating the script)', 'setup')
     .addToUi();
@@ -3754,7 +3759,8 @@ function accountData_(email) {
   const pending = rowsOf(PAYMENTS).filter((x) => /^to confirm$/i.test(String(x[6]).trim()) && projects.some((p) => normRef_(p.ref) === normRef_(x[1])))
     .map((x) => ({ ref: String(x[1]), amount: num_(x[4]), date: ymdOr_(x[0]) }));
   return { email: email, name: String(acc[1] || ''), phone: String(acc[2] || ''), created: ymdOr_(acc[3]),
-    passes: passes, results: results, training: training, projects: projects, documents: documents, pending: pending };
+    passes: passes, results: results, training: training, projects: projects, documents: documents, pending: pending,
+    courses: coursesFor_(email) };
 }
 function accountGet_(q) {
   const a = acctFromToken_(q.t);
@@ -4283,8 +4289,133 @@ function cvAiPaid_(email, pack, amount, code, name) {
     body: kes_(amount) + ' received (' + code + '). ' + p.credits + ' AI tailor credit(s) added; you now have ' + left + '. ' + SITE_URL + 'cv-tailor/' });
 }
 
+/* ---------- Members-only courses (the SolidWorks course at /solidworks/) ----------
+   The lessons sit on the website encrypted. This script hands out the unlock key only to
+   COURSE_OWNER and to the emails in the "Course access" tab, after they log in with the
+   emailed 6-digit code. The owner gives and removes access on the course page itself
+   ("Manage access"), or straight in the tab: type the email, the course (solidworks) and
+   Status Active; Removed switches it off (they lose access at their next login).
+   SET-UP (once): update the script, run setup, deploy a new version, then menu Website →
+   "Courses: set an unlock key" and paste the key from the course repository (course.key). */
+const COURSE_OWNER = 'edisonochieng24@gmail.com';
+const MEMBER_COURSES = { solidworks: { name: 'SolidWorks course', path: 'solidworks/' } };
+const MCACCESS = 'Course access';
+const MCHEAD = ['Email', 'Course', 'Status (Active / Removed)', 'Given', 'Given by', 'Last opened (automatic)', 'Notes'];
+function courseAccessTab_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sh = ss.getSheetByName(MCACCESS);
+  if (sh) return sh;
+  sh = ss.insertSheet(MCACCESS);
+  sh.appendRow(MCHEAD);
+  sh.setFrozenRows(1);
+  sh.getRange(1, 1, 1, MCHEAD.length).setFontWeight('bold').setWrap(true);
+  sh.getRange('D2:D3000').setNumberFormat('d mmm yyyy, HH:mm');
+  sh.getRange('F2:F3000').setNumberFormat('d mmm yyyy, HH:mm');
+  sh.getRange('B2:B3000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(Object.keys(MEMBER_COURSES), true).build());
+  sh.getRange('C2:C3000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Active', 'Removed'], true).build());
+  [220, 110, 130, 140, 200, 150, 260].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+  return sh;
+}
+const courseIsOwner_ = (email) => String(email || '').trim().toLowerCase() === COURSE_OWNER;
+// Row index (0-based, in getValues()) of an email's access to a course, or -1
+function courseRow_(rows, email, id) {
+  return rows.findIndex((r, k) => k > 0 && String(r[0]).trim().toLowerCase() === email && String(r[1]).trim().toLowerCase() === id);
+}
+function courseAllowed_(email, id, rows) {
+  if (courseIsOwner_(email)) return true;
+  rows = rows || courseAccessTab_().getDataRange().getValues();
+  const i = courseRow_(rows, email, id);
+  return i > 0 && !/^removed$/i.test(String(rows[i][2]).trim());
+}
+function coursesFor_(email) {
+  const rows = courseAccessTab_().getDataRange().getValues();
+  return Object.keys(MEMBER_COURSES).filter((id) => courseAllowed_(email, id, rows)).map((id) => ({ id: id, name: MEMBER_COURSES[id].name, url: SITE_URL + MEMBER_COURSES[id].path }));
+}
+const courseKey_ = (id) => PropertiesService.getScriptProperties().getProperty('COURSE_KEY_' + id.toUpperCase()) || '';
+// The website asks for the unlock key: only for the owner and people with access
+function courseGet_(q) {
+  const a = acctFromToken_(q.t);
+  if (!a) return { ok: false, error: 'login' };
+  const id = String(q.course || '').toLowerCase();
+  if (!MEMBER_COURSES[id]) return { ok: false, error: 'invalid' };
+  const cache = CacheService.getScriptCache(), n = Number(cache.get('course:' + a.email) || 0);
+  if (n >= 60) return { ok: false, error: 'busy' };
+  cache.put('course:' + a.email, String(n + 1), 3600);
+  const admin = courseIsOwner_(a.email);
+  const sh = courseAccessTab_(), rows = sh.getDataRange().getValues();
+  if (!courseAllowed_(a.email, id, rows)) return { ok: false, error: 'access', email: a.email };
+  const key = courseKey_(id);
+  if (!key) return { ok: false, error: 'setup', admin: admin };
+  const i = courseRow_(rows, a.email, id);
+  if (i > 0 && !(rows[i][5] instanceof Date && Date.now() - rows[i][5].getTime() < 3600e3)) sh.getRange(i + 1, 6).setValue(new Date());
+  return { ok: true, key: key, admin: admin, email: a.email };
+}
+// The owner's "Manage access" panel: op = list, grant or revoke
+function courseAdmin_(q) {
+  const a = acctFromToken_(q.t);
+  if (!a) return { ok: false, error: 'login' };
+  if (!courseIsOwner_(a.email)) return { ok: false, error: 'access' };
+  const id = String(q.course || '').toLowerCase();
+  if (!MEMBER_COURSES[id]) return { ok: false, error: 'invalid' };
+  const op = String(q.op || 'list');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sh = courseAccessTab_();
+    let rows = sh.getDataRange().getValues();
+    if (op === 'grant' || op === 'revoke') {
+      const email = clean_(q.email, 120).toLowerCase();
+      if (!validEmail_(email)) return { ok: false, error: 'invalid' };
+      const i = courseRow_(rows, email, id);
+      if (op === 'grant') {
+        if (i > 0) sh.getRange(i + 1, 3, 1, 3).setValues([['Active', new Date(), a.email]]);
+        else sh.appendRow([email, id, 'Active', new Date(), a.email, '', clean_(q.note, 200)]);
+        if (q.notify !== '0') courseWelcome_(email, id);
+      } else if (i > 0) sh.getRange(i + 1, 3).setValue('Removed');
+      rows = sh.getDataRange().getValues();
+    }
+    const list = rows.slice(1).filter((r) => String(r[1]).trim().toLowerCase() === id && String(r[0]).trim())
+      .map((r) => ({ email: String(r[0]).trim().toLowerCase(), active: !/^removed$/i.test(String(r[2]).trim()), given: ymdOr_(r[3]),
+        opened: r[5] instanceof Date ? ymd_(r[5]) : '', note: String(r[6] || '').slice(0, 200) }))
+      .sort((x, y) => (x.active === y.active ? (y.given > x.given ? 1 : -1) : x.active ? -1 : 1));
+    return { ok: true, list: list, keySet: !!courseKey_(id) };
+  } finally {
+    lock.releaseLock();
+  }
+}
+function courseWelcome_(email, id) {
+  const c = MEMBER_COURSES[id], link = SITE_URL + c.path;
+  try {
+    MailApp.sendEmail({ to: email, name: SENDER, subject: 'You now have access to the ' + c.name,
+      htmlBody: '<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0c0f2e">' +
+        '<p style="font-size:13px;letter-spacing:.08em;color:#2e3192;font-weight:bold;margin:0 0 6px">NEXUS CAD STUDIO · ' + html_(c.name.toUpperCase()) + '</p>' +
+        '<p>Hello,</p><p>You now have access to the <strong>' + html_(c.name) + '</strong>: every lesson step by step, with practice drawings and answers to check your models.</p>' +
+        '<p><a href="' + link + '" style="display:inline-block;background:#2e3192;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Open the course</a></p>' +
+        '<p>Log in with this email address (<strong>' + html_(email) + '</strong>). You will get a 6-digit code by email: there is no password.</p>' +
+        '<p>Edison Ochieng<br><span style="color:#555;font-size:13px">Nexus CAD Studio · WhatsApp +' + WHATSAPP + '</span></p></div>',
+      body: 'You now have access to the ' + c.name + '. Open ' + link + ' and log in with ' + email + ' (you will get a 6-digit code by email).' });
+  } catch (err) { console.error('course welcome: ' + err); }
+}
+// Menu: store a course's unlock key (from course.key in the course repository)
+function setCourseKey() {
+  const ui = SpreadsheetApp.getUi(), ids = Object.keys(MEMBER_COURSES);
+  const id = ids.length === 1 ? ids[0] : String(ui.prompt('Which course?', ids.join(', '), ui.ButtonSet.OK_CANCEL).getResponseText()).trim().toLowerCase();
+  if (!MEMBER_COURSES[id]) return;
+  const r = ui.prompt(MEMBER_COURSES[id].name + ': unlock key', 'Paste the key (44 characters, from course.key in the course repository).', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const key = r.getResponseText().trim();
+  let ok = false;
+  try { ok = Utilities.base64Decode(key).length === 32; } catch (err) { ok = false; }
+  if (!ok) { ui.alert('That is not a valid key', 'The key is 44 characters long and ends with "=". Copy it again and retry.', ui.ButtonSet.OK); return; }
+  PropertiesService.getScriptProperties().setProperty('COURSE_KEY_' + id.toUpperCase(), key);
+  courseAccessTab_();
+  ui.alert('Key saved', 'The ' + MEMBER_COURSES[id].name + ' is unlocked for you and the people in the "' + MCACCESS + '" tab. Open ' + SITE_URL + MEMBER_COURSES[id].path + ' and log in to check.', ui.ButtonSet.OK);
+}
+
 function doGet(e) {
   const q = (e && e.parameter) || {};
+  if (q.action === 'course') return out_(courseGet_(q));
+  if (q.action === 'course-admin') return out_(courseAdmin_(q));
   if (q.action === 'track') return out_(track_(q.ref));
   if (q.action === 'site') return out_({ reviews: reviews_(), settings: readSettings_(), campaign: campaignSafe_() });   // homepage: one request
   if (q.action === 'settings') return out_(readSettings_());

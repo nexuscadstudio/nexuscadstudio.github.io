@@ -10,7 +10,7 @@
    deleted when the new worker takes over. Don't edit between the markers.
    ========================================================================= */
 /* PRECACHE:START */
-const VERSION = '7c4c7a0a86';
+const VERSION = 'ba49a47a1f';
 const PRECACHE = [
     "./",
     "index.html",
@@ -40,7 +40,7 @@ const PRECACHE = [
     "js/instagram-snapshot.js?v=1",
     "js/shop.js?v=5",
     "js/extras.js?v=11",
-    "js/account.js?v=5",
+    "js/account.js?v=6",
     "js/analytics.js?v=3",
     "js/promo.js?v=1",
     "js/search.js?v=2",
@@ -122,7 +122,8 @@ self.addEventListener('fetch', (event) => {
     if (sameSite && /\.pdf$/i.test(url.pathname)) return; // let PDFs stream normally
 
     // Site data (projects, reviews, sheet translations, search list...): always try for the latest, use the saved copy only offline
-    if (sameSite && /\/js\/(tracker-data|projects|sheet-works|sheet-data|reviews|certificates|packages|config|i18n-sheet-fr|i18n-sheet-sw|search-index|cv-master)\.js$/.test(url.pathname)) {
+    // (also the members course outline, solidworks/data/course.bin; its lesson files are named by their content, so caching them is safe)
+    if (sameSite && (/\/js\/(tracker-data|projects|sheet-works|sheet-data|reviews|certificates|packages|config|i18n-sheet-fr|i18n-sheet-sw|search-index|cv-master)\.js$/.test(url.pathname) || /\/solidworks\/data\/course\.bin$/.test(url.pathname))) {
         event.respondWith(
             fetch(req, { cache: 'no-store' })
                 .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(bare(url), copy)); } return res; })

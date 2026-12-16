@@ -438,7 +438,7 @@ function footer(extraScripts = '') {
 
 ${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=41" data-sw="../js/i18n-sw.js?v=38" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
     <script defer src="../js/pages.js?v=20"></script>
-    <script defer src="../js/account.js?v=5" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
+    <script defer src="../js/account.js?v=6" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
     <script defer src="../js/search.js?v=2"></script>
 </body>
 </html>
@@ -2306,7 +2306,7 @@ function libraryPage() {
    it in the workbook without showing it on the page (tools/build-excel-workbook.py reads
    the same blocks). */
 const XL = 'content/excel';
-const XL_CSS = '<link rel="stylesheet" href="../css/course.css?v=1">';
+const XL_CSS = '<link rel="stylesheet" href="../css/course.css?v=2">';
 const XL_JS = '    <script defer src="../js/course.js?v=1"></script>\n';
 const xlCol = (n) => { let s = ''; for (n += 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };
 const xlRef = (ref) => { const m = /^([A-Z]{1,3})(\d+)$/.exec(String(ref || 'A1').toUpperCase()); if (!m) throw new Error('xl-grid: bad start="' + ref + '"'); return { col: [...m[1]].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1, row: Number(m[2]) }; };
@@ -2587,6 +2587,37 @@ ${excelTeacherBand()}${newsletter()}    </main>
 ` + footer(XL_JS);
 }
 
+/* ---------- Members-only SolidWorks course: solidworks/index.html ----------
+   One page, not linked from the site, not in the sitemap or search, and noindex. The lessons are
+   encrypted files in solidworks/data/ (built from the private course repository); js/course-gate.js
+   asks the Google Sheet for the unlock key after the person logs in, then shows the course.
+   The owner gives access by email on the page itself (#/access). */
+function membersCoursePage() {
+    const url = SITE + 'solidworks/';
+    return head({ title: 'SolidWorks course (members) | Nexus CAD Studio', description: 'The members-only online SolidWorks course for Nexus CAD Studio trainees.', url, image: SITE + 'og-image.jpg?v=2', type: 'website', jsonld: { '@context': 'https://schema.org', '@type': 'WebPage', name: 'SolidWorks course (members)', url } })
+        .replace('<meta name="robots" content="index, follow">', '<meta name="robots" content="noindex, nofollow">')
+        .replace('</head>', '    ' + XL_CSS + '\n</head>') + '\n' + header('training') + `
+    <main id="main" class="sw-course">
+        <section class="page-hero theme-blue" data-sw-hero>
+            <div class="container page-hero-inner xl-hero">
+                <nav class="crumbs" aria-label="Breadcrumb" data-sw-crumbs>
+                    <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../training/index.html">Training</a><span aria-hidden="true">/</span><span aria-current="page">SolidWorks course</span>
+                </nav>
+                <p class="page-kicker" data-sw-kicker data-no-i18n>Members only · SolidWorks</p>
+                <h1 class="page-title" data-sw-title data-no-i18n>SolidWorks, from first sketch to <em>advanced</em>.</h1>
+                <p class="page-lede" data-sw-lede data-no-i18n>The online companion to the Nexus CAD Studio SolidWorks class. Log in with the email you enrolled with to open it.</p>
+                <p class="page-byline" data-sw-byline data-no-i18n hidden></p>
+                <div class="xl-hero-actions" data-sw-actions data-no-i18n hidden></div>
+            </div>
+        </section>
+        <!--XL-NOI18N--><div id="sw-app" data-course="solidworks" data-data="data/" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}" data-whatsapp="${esc(WHATSAPP)}" data-no-i18n>
+            <section class="section sw-gate"><div class="container narrow"><p class="sw-loading" role="status"><span class="sw-spinner" aria-hidden="true"></span>Opening the course…</p>
+                <noscript><p>This course needs JavaScript. Please turn it on and reload the page.</p></noscript></div></section>
+        </div><!--/XL-NOI18N-->
+    </main>
+` + footer('    <script defer src="../js/course-gate.js?v=1"></script>\n');
+}
+
 /* ---------- Homepage cards ---------- */
 function homeCards(posts) {
     return posts.slice(0, 3).map((x) => postCard(x, 'blog/')).join('\n                    ');
@@ -2725,6 +2756,9 @@ write('offer/index.html', offerPage(CAMPAIGN));
 write('share/index.html', sharePage(TRAINING, CAMPAIGN));
 write('verify/index.html', verifyPage());
 write('library/index.html', libraryPage());
+// The members-only SolidWorks course: one page; its encrypted lessons come from the course repository
+write('solidworks/index.html', membersCoursePage());
+
 // The free Excel course; pages for lessons no longer in content/excel/ are removed
 if (EXCEL) {
     write('excel/index.html', excelIndexPage(EXCEL));
