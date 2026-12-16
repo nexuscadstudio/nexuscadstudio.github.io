@@ -1,0 +1,126 @@
+<!--{
+  "title": "Totals with conditions: COUNTIF, SUMIF and AVERAGEIF",
+  "summary": "Answer questions like \"how much did Baraka Builders spend?\" and \"how many steel gates?\" with COUNTIF(S), SUMIF(S) and AVERAGEIF(S), criteria, wildcards and dates.",
+  "module": 2
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>COUNTIF and COUNTIFS: count rows that match conditions</li>
+        <li>SUMIF and SUMIFS: add up only the matching rows</li>
+        <li>AVERAGEIF(S), MAXIFS and MINIFS</li>
+        <li>Writing criteria: text, numbers, &gt;=, dates, wildcards</li>
+        <li>Building a summary table from a list of criteria</li>
+    </ul>
+</div>
+
+<h2>The data: a workshop job log</h2>
+<p>A fabrication workshop records every job. We'll ask this list questions. (It is also on the <em>L11</em> sheet of the practice workbook, and we'll use it again in later lessons.)</p>
+
+<xl-grid caption="Eight jobs in December. The data runs from A1 to F9.">
+Date | Customer | Job type | Material | Hours | Amount (KES)
+2-Dec-2026 | Baraka Builders | Gate | Steel | 12 | 45,000
+3-Dec-2026 | Otieno | Grill | Steel | 6 | 18,000
+4-Dec-2026 | Baraka Builders | Railing | Stainless | 9 | 52,000
+5-Dec-2026 | Wanjiru | Gate | Steel | 14 | 60,000
+7-Dec-2026 | Otieno | Gate | Aluminium | 8 | 38,000
+8-Dec-2026 | Baraka Builders | Grill | Steel | 5 | 15,000
+9-Dec-2026 | Achieng | Railing | Steel | 7 | 24,000
+10-Dec-2026 | Wanjiru | Grill | Stainless | 6 | 31,000
+</xl-grid>
+
+<h2>COUNTIF: how many?</h2>
+<pre><code>=COUNTIF(range, criteria)</code></pre>
+<p>"Count the cells in <em>range</em> that match <em>criteria</em>." How many gates did we make?</p>
+<pre><code>=COUNTIF(C2:C9, "Gate")        → 3</code></pre>
+<p>COUNTIF is not case-sensitive, so "gate" works too.</p>
+
+<h2>SUMIF: how much?</h2>
+<pre><code>=SUMIF(range, criteria, sum_range)</code></pre>
+<p>"Look in <em>range</em> for rows matching <em>criteria</em>, and add up the matching values from <em>sum_range</em>." How much did Baraka Builders spend?</p>
+<pre><code>=SUMIF(B2:B9, "Baraka Builders", F2:F9)   → 112,000</code></pre>
+<p>Excel finds the three Baraka Builders rows in column B and adds their amounts from column F: 45,000 + 52,000 + 15,000.</p>
+
+<h2>Several conditions: COUNTIFS and SUMIFS</h2>
+<p>With an S on the end, the functions accept as many range/criteria pairs as you like. A row is counted only if it matches <strong>all</strong> of them.</p>
+<pre><code>=COUNTIFS(C2:C9, "Gate", D2:D9, "Steel")                → 2
+=SUMIFS(F2:F9, C2:C9, "Grill", D2:D9, "Steel")           → 33,000</code></pre>
+
+<div class="warn">
+    <p class="box-title">Watch out: the argument order</p>
+    <p>In <strong>SUMIF</strong> the sum range comes <em>last</em>. In <strong>SUMIFS</strong> it comes <em>first</em>. Many people simply use SUMIFS for everything, even with one condition, so they only have to remember one order: <code>=SUMIFS(F2:F9, B2:B9, "Baraka Builders")</code>.</p>
+</div>
+
+<h2>Writing criteria</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Criteria</th><th>Matches</th></tr></thead>
+    <tbody>
+        <tr><td><code>"Gate"</code></td><td>Exactly "Gate" (any capitals)</td></tr>
+        <tr><td><code>"&lt;&gt;Gate"</code></td><td>Everything except Gate</td></tr>
+        <tr><td><code>"&gt;=40000"</code></td><td>Numbers of 40,000 or more. The operator and number go inside the quotes together.</td></tr>
+        <tr><td><code>"&gt;="&amp;H2</code></td><td>At least the value in cell H2. Join the operator to a cell with &amp;.</td></tr>
+        <tr><td><code>"&gt;="&amp;DATE(2026,12,7)</code></td><td>Dates on or after 7 December 2026</td></tr>
+        <tr><td><code>"*Builders*"</code></td><td>Contains "Builders" anywhere. <code>*</code> means "any characters".</td></tr>
+        <tr><td><code>"BRK-??-*"</code></td><td><code>?</code> means exactly one character: BRK-ST-0042, BRK-AL-7 …</td></tr>
+        <tr><td><code>""</code></td><td>Empty cells</td></tr>
+        <tr><td><code>"&lt;&gt;"</code></td><td>Cells that are not empty</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>A summary panel</h2>
+<p>Here are several questions answered on the same sheet, next to the data:</p>
+<xl-grid start="H1" caption="Every answer comes straight from the job log in A1:F9. Add a job and they all update.">
+Question | Answer
+Gate jobs | =COUNTIF(C2:C9,"Gate") → 3
+Steel gates | =COUNTIFS(C2:C9,"Gate",D2:D9,"Steel") → 2
+Jobs of KES 40,000+ | =COUNTIF(F2:F9,">=40000") → 3
+Baraka Builders total | !=SUMIF(B2:B9,"Baraka Builders",F2:F9) → 112,000
+Steel grills total | =SUMIFS(F2:F9,C2:C9,"Grill",D2:D9,"Steel") → 33,000
+Avg hours per railing | =AVERAGEIF(C2:C9,"Railing",E2:E9) → 8
+Total from 7 Dec | =SUMIF(A2:A9,">="&DATE(2026,12,7),F2:F9) → 108,000
+"Builders" customers | =COUNTIF(B2:B9,"*Builders*") → 3
+Biggest steel job | =MAXIFS(F2:F9,D2:D9,"Steel") → 60,000
+</xl-grid>
+
+<h2>Criteria from a cell: a table per customer</h2>
+<p>Instead of typing "Baraka Builders" into the formula, point the criteria at a cell. Then one formula, filled down, makes a whole summary table. Note the absolute references to the data, so they don't move when you fill down:</p>
+<xl-grid start="H13" caption="I14 holds =SUMIF($B$2:$B$9,H14,$F$2:$F$9). Fill it down and each row totals its own customer.">
+Customer | Total (KES) | Jobs
+Baraka Builders | !=SUMIF($B$2:$B$9,H14,$F$2:$F$9) → 112,000 | =COUNTIF($B$2:$B$9,H14) → 3
+Otieno | =SUMIF($B$2:$B$9,H15,$F$2:$F$9) → 56,000 | =COUNTIF($B$2:$B$9,H15) → 2
+Wanjiru | =SUMIF($B$2:$B$9,H16,$F$2:$F$9) → 91,000 | =COUNTIF($B$2:$B$9,H16) → 2
+Achieng | =SUMIF($B$2:$B$9,H17,$F$2:$F$9) → 24,000 | =COUNTIF($B$2:$B$9,H17) → 1
+**Total** | =SUM(I14:I17) → **283,000** | =SUM(J14:J17) → **8**
+</xl-grid>
+<p>The total of the summary equals the total of the whole log (283,000). That kind of check catches mistakes like a misspelt customer name, which SUMIF would silently skip.</p>
+
+<div class="tip">
+    <p class="box-title">Tip</p>
+    <p>MAXIFS and MINIFS (Excel 2019 and newer) find the largest or smallest value that matches conditions. AVERAGEIFS works like SUMIFS, with the average range first.</p>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>On the <em>L11</em> sheet, write the summary panel formulas in I2:I10.</li>
+        <li>How many hours were spent on gates in total?</li>
+        <li>What is the total value of jobs that are <em>not</em> steel?</li>
+        <li>How many jobs took more than 7 hours?</li>
+        <li>Build the per-customer table with formulas that use H14:H17.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: <code>=SUMIF(C2:C9,"Gate",E2:E9)</code> → <strong>34</strong> hours (12 + 14 + 8).</p>
+        <p>Step 3: <code>=SUMIF(D2:D9,"&lt;&gt;Steel",F2:F9)</code> → <strong>121,000</strong> (52,000 + 38,000 + 31,000).</p>
+        <p>Step 4: <code>=COUNTIF(E2:E9,"&gt;7")</code> → <strong>4</strong> (12, 9, 14 and 8 hours).</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Write a formula to count jobs worth less than 20,000 in F2:F9.</summary><p><code>=COUNTIF(F2:F9,"&lt;20000")</code> → 2.</p></details>
+    <details><summary>Where does the sum range go in SUMIFS?</summary><p>First: <code>=SUMIFS(sum_range, criteria_range1, criteria1, …)</code>.</p></details>
+    <details><summary>What does the criteria "*gate*" match?</summary><p>Any text containing "gate", such as "Gate", "Sliding gate" or "Gate repair".</p></details>
+</div>

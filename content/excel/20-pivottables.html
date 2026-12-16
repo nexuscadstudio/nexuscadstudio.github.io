@@ -1,0 +1,125 @@
+<!--{
+  "title": "PivotTables: summaries in seconds",
+  "summary": "Summarise any list by customer, month, job type or material with drag and drop: totals, counts, averages, percentages, grouping by month, slicers and refreshing.",
+  "module": 4
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>What a PivotTable is and when to use one</li>
+        <li>Creating one and the four areas: Rows, Columns, Values, Filters</li>
+        <li>Sum, count, average and "% of total"</li>
+        <li>Grouping dates into months, sorting and formatting</li>
+        <li>Slicers, refreshing, and PivotCharts</li>
+    </ul>
+</div>
+
+<h2>What is a PivotTable?</h2>
+<p>A PivotTable summarises a long list without a single formula. You drag field names into boxes and Excel builds a summary table. Questions like "sales per customer", "jobs per month by type" or "average hours per job type" take seconds. A list of 8 rows (our job log) or 80,000 rows: it makes no difference to a PivotTable.</p>
+<p>The data must be a tidy list (lesson 14): one heading row, one record per row. Ideally it is a Table, so new rows are included automatically.</p>
+
+<xl-grid hidden>
+Date | Customer | Job type | Material | Hours | Amount (KES)
+2-Dec-2026 | Baraka Builders | Gate | Steel | 12 | 45,000
+3-Dec-2026 | Otieno | Grill | Steel | 6 | 18,000
+4-Dec-2026 | Baraka Builders | Railing | Stainless | 9 | 52,000
+5-Dec-2026 | Wanjiru | Gate | Steel | 14 | 60,000
+7-Dec-2026 | Otieno | Gate | Aluminium | 8 | 38,000
+8-Dec-2026 | Baraka Builders | Grill | Steel | 5 | 15,000
+9-Dec-2026 | Achieng | Railing | Steel | 7 | 24,000
+10-Dec-2026 | Wanjiru | Grill | Stainless | 6 | 31,000
+</xl-grid>
+
+<h2>Create your first PivotTable</h2>
+<ol class="steps">
+    <li>Click any cell in the job log (sheet <em>L20</em> of the practice workbook).</li>
+    <li><span class="ui">Insert › PivotTable</span> (in some versions <span class="ui">From Table/Range</span>). Check the range and choose <span class="ui">New Worksheet</span>. Click OK.</li>
+    <li>A new sheet opens with an empty PivotTable on the left and the <strong>PivotTable Fields</strong> pane on the right. The top of the pane lists your column headings (the "fields"); the bottom has four boxes: <strong>Filters</strong>, <strong>Columns</strong>, <strong>Rows</strong> and <strong>Values</strong>.</li>
+    <li>Drag <strong>Customer</strong> into <strong>Rows</strong>. A list of each customer appears, once each.</li>
+    <li>Drag <strong>Amount (KES)</strong> into <strong>Values</strong>. Excel adds up the amounts per customer.</li>
+</ol>
+<xl-grid practice="no" caption="Customer in Rows, Amount in Values. Excel sorted the customers A to Z and added a Grand Total.">
+Row Labels | Sum of Amount (KES)
+Achieng | 24,000
+Baraka Builders | 112,000
+Otieno | 56,000
+Wanjiru | 91,000
+**Grand Total** | **283,000**
+</xl-grid>
+<p>That's the same answer the SUMIF table in lesson 11 gave, with no formulas at all.</p>
+
+<h2>Add a second dimension</h2>
+<p>Drag <strong>Job type</strong> into <strong>Columns</strong>. Now each customer's total is split by type:</p>
+<xl-grid practice="no" caption="Customer in Rows, Job type in Columns, Amount in Values.">
+Sum of Amount (KES) | Gate | Grill | Railing | Grand Total
+Achieng |  |  | 24,000 | 24,000
+Baraka Builders | 45,000 | 15,000 | 52,000 | 112,000
+Otieno | 38,000 | 18,000 |  | 56,000
+Wanjiru | 60,000 | 31,000 |  | 91,000
+**Grand Total** | **143,000** | **64,000** | **76,000** | **283,000**
+</xl-grid>
+<ul>
+    <li>Swap the fields between Rows and Columns to turn the table around. That swapping is the "pivot".</li>
+    <li>Drag <strong>Material</strong> into <strong>Filters</strong>: a drop-down appears above the table to show only Steel, for example.</li>
+    <li>To remove a field, drag it out of its box, or untick it in the field list.</li>
+</ul>
+
+<h2>Count, average and percentages</h2>
+<p>Values are summed by default. To change that, click the field in the Values box › <span class="ui">Value Field Settings</span>:</p>
+<ul>
+    <li><strong>Summarize Values By</strong>: Sum, Count, Average, Max, Min. Drag <em>Hours</em> into Values and choose Average to see the average hours per job type: Gate 11.33, Grill 5.67, Railing 8.</li>
+    <li><strong>Show Values As</strong>: <em>% of Grand Total</em> shows each customer's share: Achieng 8.48%, Baraka Builders 39.58%, Otieno 19.79%, Wanjiru 32.16%. Other options include % of Column Total, Running Total and Rank.</li>
+    <li><strong>Number Format</strong> (button at the bottom of the dialog): set a format once for the whole field, for example <code>#,##0</code>.</li>
+</ul>
+<p>You can put the same field in Values twice, once as Sum and once as % of Grand Total, side by side.</p>
+
+<h2>Grouping dates</h2>
+<p>Drag <strong>Date</strong> into Rows. Newer Excel groups dates automatically into Years, Quarters and Months. If it shows single days instead, right-click a date in the PivotTable › <span class="ui">Group</span> and pick Months (and Years, so that January 2026 and January 2027 stay apart). Numbers can be grouped too, for example job values in bands of 10,000.</p>
+
+<h2>Sorting and layout</h2>
+<ul>
+    <li>Right-click a value › <span class="ui">Sort › Largest to Smallest</span> to put the best customer first.</li>
+    <li><span class="ui">PivotTable Design › Report Layout › Show in Tabular Form</span> gives proper column headings instead of "Row Labels". <span class="ui">Grand Totals</span> and <span class="ui">Subtotals</span> can be turned off there too.</li>
+    <li>Double-click any number in a PivotTable and Excel creates a new sheet listing exactly the rows behind that number ("drill down"). Great for checking.</li>
+</ul>
+
+<h2>Refresh!</h2>
+<div class="warn">
+    <p class="box-title">Watch out: PivotTables don't update by themselves</p>
+    <p>Unlike formulas, a PivotTable is a snapshot. After changing or adding data, right-click the PivotTable › <span class="ui">Refresh</span>, or use <span class="ui">Data › Refresh All</span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd>) for all of them. New rows are only included if the source is a Table, or if you change the source range with <span class="ui">PivotTable Analyze › Change Data Source</span>.</p>
+</div>
+
+<h2>Slicers and PivotCharts</h2>
+<ul>
+    <li><strong>Slicers</strong>: <span class="ui">PivotTable Analyze › Insert Slicer</span>, tick Material. A panel of buttons appears; click Steel to filter. Hold <kbd>Ctrl</kbd> to choose several. One slicer can control several PivotTables: right-click it › <span class="ui">Report Connections</span>. A <strong>Timeline</strong> (<span class="ui">Insert Timeline</span>) is a slicer for dates.</li>
+    <li><strong>PivotCharts</strong>: <span class="ui">PivotTable Analyze › PivotChart</span> draws a chart that follows the PivotTable and its filters. You'll use slicers and PivotCharts for the dashboard in lesson 26.</li>
+</ul>
+
+<div class="tip">
+    <p class="box-title">Tip: not sure where to start?</p>
+    <p><span class="ui">Insert › Recommended PivotTables</span> shows a few ready-made summaries of your data. Pick one and adjust it.</p>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Make the PivotTable of amount per customer, then add Job type to Columns.</li>
+        <li>Make a second PivotTable: Material in Rows, Amount in Values twice (Sum and % of Grand Total). What share is steel?</li>
+        <li>In a third PivotTable, show the number of jobs and the average hours per job type.</li>
+        <li>Add a slicer for Customer to the first PivotTable and click Otieno.</li>
+        <li>Add a new job to the log: 11-Dec-2026, Achieng, Gate, Steel, 10 hours, 40,000. Refresh. Did it appear? (If not: was the source a Table?)</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: Aluminium 38,000 (13.43%), Stainless 83,000 (29.33%), Steel 162,000 (57.24%).</p>
+        <p>Step 3: Gate 3 jobs, average 11.33 h; Grill 3 jobs, 5.67 h; Railing 2 jobs, 8 h.</p>
+        <p>Step 5: after refreshing, Achieng shows 64,000 and the grand total 323,000, but only if the PivotTable's source includes the new row. If the source was a fixed range A1:F9, change it with Change Data Source, or better, convert the log to a Table first.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What are the four areas of the PivotTable Fields pane?</summary><p>Filters, Columns, Rows and Values.</p></details>
+    <details><summary>You changed an amount in the data, but the PivotTable still shows the old total. Why?</summary><p>PivotTables need refreshing: right-click › Refresh, or Data › Refresh All.</p></details>
+    <details><summary>How do you show each customer's share of total sales?</summary><p>Value Field Settings › Show Values As › % of Grand Total.</p></details>
+</div>

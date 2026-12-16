@@ -1,0 +1,96 @@
+<!--{
+  "title": "Big sheets, many sheets and printing",
+  "summary": "Freeze headings, jump around large sheets, link and total across sheets, and print neatly on A4 or save as PDF with titles, page numbers and the right scale.",
+  "module": 3
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Freeze Panes so headings stay on screen</li>
+        <li>Go To Special, grouping rows and splitting the window</li>
+        <li>Formulas across sheets, and totals across many sheets (3D references)</li>
+        <li>Page setup: orientation, margins, print area, fit to page</li>
+        <li>Repeating headings on every page, headers and footers, page numbers</li>
+        <li>Saving as PDF</li>
+    </ul>
+</div>
+
+<h2>Freeze Panes</h2>
+<p>Scroll down a long list and the headings disappear. Freeze them:</p>
+<ul>
+    <li><span class="ui">View › Freeze Panes › Freeze Top Row</span>: row 1 always stays visible.</li>
+    <li><span class="ui">Freeze First Column</span>: column A stays visible when you scroll right.</li>
+    <li>Both at once: click the cell <strong>below</strong> the rows and <strong>right of</strong> the columns to freeze (for example B2 freezes row 1 and column A), then <span class="ui">View › Freeze Panes › Freeze Panes</span>.</li>
+    <li>Undo with <span class="ui">View › Freeze Panes › Unfreeze Panes</span>.</li>
+</ul>
+<p>(If your data is a Table, the headings replace the column letters as you scroll, as you saw in lesson 14.)</p>
+
+<h2>Moving around big sheets</h2>
+<ul>
+    <li><strong>Go To Special</strong>: press <kbd>F5</kbd> (or <kbd>Ctrl</kbd>+<kbd>G</kbd>) › <span class="ui">Special</span>. Select all <em>Blanks</em>, all <em>Formulas</em>, all <em>Constants</em> or cells with errors in one go. Example: select all blanks in a column, type <code>0</code> and press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to fill them all.</li>
+    <li><strong>Group rows</strong>: select detail rows and use <span class="ui">Data › Group</span>. A minus button appears in the margin to fold them away. This is neater than hiding.</li>
+    <li><strong>Split</strong>: <span class="ui">View › Split</span> divides the window into panes that scroll separately, to compare the top and bottom of a long sheet.</li>
+    <li><strong>New Window</strong>: <span class="ui">View › New Window</span> then <span class="ui">Arrange All</span> shows two sheets of the same workbook side by side.</li>
+</ul>
+
+<h2>Working across sheets</h2>
+<p>From lesson 8 you know that <code>=Prices!D3</code> uses a cell from the Prices sheet. Two more techniques:</p>
+
+<h3>Totals across many sheets: 3D references</h3>
+<p>Say you have one sheet per month, <em>Jan</em>, <em>Feb</em> and <em>Mar</em>, all with exactly the same layout, and each has its month's sales in B5. A <strong>Summary</strong> sheet can add them all with one formula:</p>
+<pre><code>=SUM(Jan:Mar!B5)</code></pre>
+<p>This means "B5 on every sheet from Jan to Mar". Any sheet you drag between Jan and Mar is included automatically. To build it: type <code>=SUM(</code>, click the Jan tab, <kbd>Shift</kbd>+click the Mar tab, click B5 and press <kbd>Enter</kbd>.</p>
+
+<h3>Is one sheet per month a good idea?</h3>
+<p>It is common, but usually it is better to keep <strong>all</strong> records in one long Table with a Date (or Month) column, and use SUMIFS or a PivotTable to get monthly totals. One list is easier to filter, chart and analyse than twelve separate sheets.</p>
+
+<h2>Printing</h2>
+<p>Excel sheets have no pages until you print, so printing needs a little setup. Do it on the <span class="ui">Page Layout</span> tab, and check the result with <kbd>Ctrl</kbd>+<kbd>P</kbd>, which shows a preview on the right.</p>
+
+<ol class="steps">
+    <li><strong>Orientation and size</strong>: <span class="ui">Page Layout › Orientation › Landscape</span> for wide tables; <span class="ui">Size › A4</span>.</li>
+    <li><strong>Print area</strong>: select only what should print and choose <span class="ui">Print Area › Set Print Area</span>. Notes and helper columns outside it won't print.</li>
+    <li><strong>Fit to page</strong>: in the <em>Scale to Fit</em> group set <strong>Width: 1 page</strong> and <strong>Height: Automatic</strong>. All columns fit across one page, and long lists continue onto more pages. Avoid squeezing a large sheet onto one page: the text becomes too small to read.</li>
+    <li><strong>Print titles</strong>: <span class="ui">Page Layout › Print Titles</span> › <em>Rows to repeat at top</em>: click row 1 (Excel writes <code>$1:$1</code>). Now the headings print at the top of every page.</li>
+    <li><strong>Margins</strong>: <span class="ui">Margins › Narrow</span> gives more room. In <span class="ui">Custom Margins</span>, tick <em>Center on page: Horizontally</em> for a neat look.</li>
+    <li><strong>Header and footer</strong>: <span class="ui">Insert › Header &amp; Footer</span> (or Page Setup › Header/Footer). Add the file name, date and "Page 1 of 3", which Excel writes as <code>Page &amp;[Page] of &amp;[Pages]</code>.</li>
+</ol>
+
+<h3>Page Break Preview</h3>
+<p><span class="ui">View › Page Break Preview</span> shows the pages in blue lines, with grey outside the print area. Drag the blue lines to move page breaks. Go back with <span class="ui">View › Normal</span>.</p>
+
+<div class="tip">
+    <p class="box-title">Tip: printing gridlines and headings</p>
+    <p>Gridlines don't print unless you tick <span class="ui">Page Layout › Sheet Options › Gridlines › Print</span>. Ticking <em>Headings › Print</em> prints the column letters and row numbers, useful when you discuss a printout with someone.</p>
+</div>
+
+<h2>Saving as PDF</h2>
+<p>For sending quotes and reports, a PDF is better than a printout:</p>
+<ol class="steps">
+    <li>Set up the page as above and check it in the preview (<kbd>Ctrl</kbd>+<kbd>P</kbd>).</li>
+    <li><span class="ui">File › Export › Create PDF/XPS</span> (or Save As and choose PDF).</li>
+    <li>Click <span class="ui">Options</span> to choose the active sheet, the whole workbook or a selection.</li>
+    <li>Click <span class="ui">Publish</span>.</li>
+</ol>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Open the job log (sheet <em>L11</em>) and freeze row 1. Copy the 8 rows several times so the list is about 60 rows long, then scroll to check the headings stay.</li>
+        <li>Set it up to print on A4 landscape, all columns on one page wide, with the headings repeated on every page and "Page 1 of 2" in the footer.</li>
+        <li>Save it as a PDF and open the PDF to check.</li>
+        <li>Make three sheets Jan, Feb, Mar with a number in B5 on each, and a Summary sheet with <code>=SUM(Jan:Mar!B5)</code>.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: Page Layout › Orientation: Landscape; Size: A4; Width: 1 page; Height: Automatic; Print Titles › Rows to repeat at top: <code>$1:$1</code>; Insert › Header &amp; Footer, click in the footer and use the <em>Page Number</em> and <em>Number of Pages</em> buttons, typing "Page " and " of " around them.</p>
+        <p>Step 4: change B5 on Feb and the summary updates. Drag a new sheet "Apr" between Feb and Mar and its B5 is included too.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Which cell do you select to freeze both row 1 and column A?</summary><p>B2, then View › Freeze Panes › Freeze Panes.</p></details>
+    <details><summary>How do you print the heading row on every page?</summary><p>Page Layout › Print Titles › Rows to repeat at top: $1:$1.</p></details>
+    <details><summary>What does =SUM(Jan:Dec!C10) add?</summary><p>Cell C10 on every sheet from Jan to Dec, including all sheets between them.</p></details>
+</div>

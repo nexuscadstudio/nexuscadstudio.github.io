@@ -1,0 +1,120 @@
+<!--{
+  "title": "Making decisions: IF, AND, OR, IFS and IFERROR",
+  "summary": "Let Excel decide: pass or fail a part against its tolerance, flag stock to reorder, grade results and hide errors, with IF and its friends.",
+  "module": 2
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Comparison operators: <code>= &lt;&gt; &gt; &lt; &gt;= &lt;=</code></li>
+        <li>The IF function and its three arguments</li>
+        <li>AND, OR and NOT for several conditions</li>
+        <li>Nested IF and the simpler IFS</li>
+        <li>IFERROR to replace error messages with something friendlier</li>
+    </ul>
+</div>
+
+<h2>TRUE or FALSE: comparisons</h2>
+<p>Type <code>=5&gt;3</code> in a cell. Excel answers <strong>TRUE</strong>. Type <code>=5&lt;3</code> and it answers <strong>FALSE</strong>. A comparison is a question with a yes/no answer:</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr></thead>
+    <tbody>
+        <tr><td><code>=</code></td><td>equal to</td><td><code>=B2="Steel"</code></td></tr>
+        <tr><td><code>&lt;&gt;</code></td><td>not equal to</td><td><code>=B2&lt;&gt;0</code></td></tr>
+        <tr><td><code>&gt;</code> and <code>&lt;</code></td><td>greater than, less than</td><td><code>=C2&gt;100</code></td></tr>
+        <tr><td><code>&gt;=</code> and <code>&lt;=</code></td><td>at least, at most</td><td><code>=C2&lt;=D2</code></td></tr>
+    </tbody>
+</table>
+</div>
+<p>Text comparisons are not case-sensitive: "steel" = "Steel" is TRUE. Text in a formula always goes inside double quotes.</p>
+
+<h2>The IF function</h2>
+<pre><code>=IF(logical_test, value_if_true, value_if_false)</code></pre>
+<p>In plain words: <em>IF this is true, show that, otherwise show the other thing.</em></p>
+
+<h3>Example 1: stock reorder</h3>
+<xl-grid caption="If the stock is at or below the reorder level, show Reorder; otherwise OK.">
+Part | In stock | Reorder level | Action
+M10 bolts | 120 | 50 | !=IF(B2<=C2,"Reorder","OK") → OK
+M10 nuts | 40 | 50 | =IF(B3<=C3,"Reorder","OK") → Reorder
+Washers | 50 | 50 | =IF(B4<=C4,"Reorder","OK") → Reorder
+Cutting discs | 15 | 10 | =IF(B5<=C5,"Reorder","OK") → OK
+</xl-grid>
+<p>Read the formula aloud: "IF B2 is less than or equal to C2, then 'Reorder', otherwise 'OK'". The results can be text (in quotes), numbers, cell references or other formulas. For example <code>=IF(B2&lt;=C2, C2*2-B2, 0)</code> could calculate how many to order.</p>
+
+<h2>Several conditions: AND, OR, NOT</h2>
+<ul>
+    <li><code>AND(test1, test2, …)</code> is TRUE only if <strong>all</strong> tests are true.</li>
+    <li><code>OR(test1, test2, …)</code> is TRUE if <strong>at least one</strong> test is true.</li>
+    <li><code>NOT(test)</code> flips TRUE to FALSE and back.</li>
+</ul>
+
+<h3>Example 2: tolerance check</h3>
+<p>A shaft is good if its diameter is between 24.97 and 25.03 mm (25.00 ± 0.03). Both conditions must be true, so we use AND. The limits are in their own cells with absolute references, so changing the tolerance is easy:</p>
+<xl-grid caption="PASS only when the diameter is at least the lower limit AND at most the upper limit.">
+Sample | Diameter (mm) | Result |  | Lower limit | 24.97
+S1 | 25.02 | !=IF(AND(B2>=$F$1,B2<=$F$2),"PASS","FAIL") → PASS |  | Upper limit | 25.03
+S2 | 24.98 | =IF(AND(B3>=$F$1,B3<=$F$2),"PASS","FAIL") → PASS
+S3 | 25.05 | =IF(AND(B4>=$F$1,B4<=$F$2),"PASS","FAIL") → FAIL
+S4 | 24.95 | =IF(AND(B5>=$F$1,B5<=$F$2),"PASS","FAIL") → FAIL
+S5 | 25.03 | =IF(AND(B6>=$F$1,B6<=$F$2),"PASS","FAIL") → PASS
+</xl-grid>
+
+<h3>Example 3: trade discount</h3>
+<p>Trade customers get 5% off orders of KES 100,000 or more:</p>
+<xl-grid caption="Both conditions must be true for the discount.">
+Customer | Type | Order (KES) | Discount
+Baraka Builders | Trade | 120,000 | =IF(AND(B2="Trade",C2>=100000),5%,0) → 5%
+Otieno | Retail | 150,000 | =IF(AND(B3="Trade",C3>=100000),5%,0) → 0%
+Wanjiru | Trade | 80,000 | =IF(AND(B4="Trade",C4>=100000),5%,0) → 0%
+</xl-grid>
+<p>With <code>OR</code> instead of AND, every one of these three would get the discount, because each meets at least one condition.</p>
+
+<h2>More than two outcomes: nested IF and IFS</h2>
+<p>Training results: 70 or more is a Distinction, 50 or more is a Pass, below 50 is a Fail. There are three outcomes, so one IF isn't enough. The classic way is to put a second IF inside the first one ("nesting"):</p>
+<xl-grid caption="Both formulas give the same results. IFS is easier to read and needs Excel 2019 or newer.">
+Trainee | Score | Nested IF | IFS
+Amina | 82 | =IF(B2>=70,"Distinction",IF(B2>=50,"Pass","Fail")) → Distinction | =IFS(B2>=70,"Distinction",B2>=50,"Pass",TRUE,"Fail") → Distinction
+Brian | 64 | =IF(B3>=70,"Distinction",IF(B3>=50,"Pass","Fail")) → Pass | =IFS(B3>=70,"Distinction",B3>=50,"Pass",TRUE,"Fail") → Pass
+Chebet | 49 | =IF(B4>=70,"Distinction",IF(B4>=50,"Pass","Fail")) → Fail | =IFS(B4>=70,"Distinction",B4>=50,"Pass",TRUE,"Fail") → Fail
+David | 70 | =IF(B5>=70,"Distinction",IF(B5>=50,"Pass","Fail")) → Distinction | =IFS(B5>=70,"Distinction",B5>=50,"Pass",TRUE,"Fail") → Distinction
+</xl-grid>
+<ul>
+    <li>Excel checks the tests <strong>in order</strong> and stops at the first true one. So test the highest band first. If you tested <code>B2&gt;=50</code> first, every distinction would show "Pass".</li>
+    <li>In IFS, the last pair <code>TRUE,"Fail"</code> means "in all other cases". Without it, a score that matches nothing gives <code>#N/A</code>.</li>
+    <li>If you find yourself nesting more than three or four IFs, a lookup table (lesson 19) is usually better.</li>
+</ul>
+
+<h2>IFERROR: a friendlier result</h2>
+<p>Errors like <code>#DIV/0!</code> look alarming in a report. IFERROR shows something else instead:</p>
+<pre><code>=IFERROR(value, value_if_error)
+=IFERROR(C2/B2, "-")</code></pre>
+<p>If <code>C2/B2</code> works, you see the answer; if it gives any error, you see a dash.</p>
+<div class="warn">
+    <p class="box-title">Watch out</p>
+    <p>IFERROR hides <em>every</em> error, including real mistakes like a misspelt function. Add it last, after you are sure the formula itself is right.</p>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L10</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Write the reorder formula in D2 and fill it down.</li>
+        <li>Write the tolerance formula in C2 and fill it down. Then tighten the tolerance to ±0.02 by changing F1 and F2. Which samples fail now?</li>
+        <li>Write the grade formula with IFS, then with nested IF.</li>
+        <li>Add an "Order qty" column to the stock table: if the action is Reorder, order enough to reach twice the reorder level; otherwise 0.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: with limits 24.98 and 25.02, S1 (25.02) and S2 (24.98) still pass because the test uses <code>&gt;=</code> and <code>&lt;=</code>. S3, S4 and S5 fail.</p>
+        <p>Step 4: in E2, <code>=IF(D2="Reorder", C2*2-B2, 0)</code>. Results: 0, 60, 50, 0.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What does =IF(A1&gt;=50,"Yes","No") show when A1 is 50?</summary><p>Yes, because 50 &gt;= 50 is true.</p></details>
+    <details><summary>When would you use OR instead of AND?</summary><p>When it is enough for any one condition to be true, for example "urgent if overdue OR the customer is a priority customer".</p></details>
+    <details><summary>Why must the highest grade band come first in a nested IF?</summary><p>Excel stops at the first true test. A score of 82 also passes "&gt;=50", so that test must come after "&gt;=70".</p></details>
+</div>

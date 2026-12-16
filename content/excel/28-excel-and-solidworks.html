@@ -1,0 +1,163 @@
+<!--{
+  "title": "Excel and SolidWorks together",
+  "summary": "Drive part configurations from Excel with design tables, cost a SolidWorks BOM with XLOOKUP, and update a model's dimensions from an Excel sheet with a VBA macro.",
+  "module": 6,
+  "needs": "SolidWorks and desktop Excel on Windows"
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Design tables: many configurations of one part, controlled from Excel</li>
+        <li>The special column headings: dimensions, <code>$STATE</code>, <code>$PRP</code></li>
+        <li>Exporting a BOM to Excel and costing it with XLOOKUP</li>
+        <li>Driving a SolidWorks model from an Excel macro</li>
+        <li>Where to go next with automation</li>
+    </ul>
+</div>
+
+<p>Everything you've learned comes together here. Excel is the engineer's best friend for anything with lists, variants and numbers, and SolidWorks talks to it in several ways.</p>
+
+<h2>1. Design tables</h2>
+<p>A family of parts (flanges in DN50, DN80, DN100; brackets in five lengths) is one model with several <strong>configurations</strong>. A <strong>design table</strong> is an Excel sheet embedded in the part, with one row per configuration and one column per value to control.</p>
+
+<h3>Prepare the model</h3>
+<ol class="steps">
+    <li>Model one size of the part fully, with clean design intent.</li>
+    <li>Give the dimensions you'll control <strong>meaningful names</strong>: click a dimension, and in the <em>Primary Value</em> box of the Dimension PropertyManager change <code>D1@Sketch1</code> to <code>OD@Sketch1</code>. Do the same for PCD, thickness and so on. Rename the features too (Sketch1 → <em>Profile</em>). Named headings make the table readable.</li>
+</ol>
+
+<h3>Insert the design table</h3>
+<ol class="steps">
+    <li><span class="ui">Insert › Tables › Design Table</span>.</li>
+    <li>Source: <strong>Auto-create</strong> (or <em>Blank</em>, or <em>From file</em> to link an existing Excel file). Edit control: <em>Allow model edits to update the design table</em>. Click the green tick.</li>
+    <li>SolidWorks lists the dimensions; select the ones to include and click OK.</li>
+    <li>An Excel sheet opens <em>inside</em> SolidWorks, with Excel's ribbon. Fill in the rows. Click outside the sheet (in the graphics area) to close it. SolidWorks creates the configurations.</li>
+    <li>To edit later: in the FeatureManager, ConfigurationManager › Tables › right-click Design Table › <span class="ui">Edit Table</span> (or <em>Edit Table in New Window</em> for a full Excel window).</li>
+</ol>
+
+<xl-grid nohead practice="no" caption="A design table for a flange. A1 holds the title, row 2 the headings, and each row from 3 is a configuration. G3 builds the description with a normal Excel formula.">
+Design Table for: Flange |  |  |  |  |  |
+ | OD@Profile | PCD@HoleSketch | Holes@HolePattern | T@Body | $STATE@Chamfer1 | $PRP@Description
+DN50 | 165 | 125 | 4 | 18 | U | !="Flange "&A3&" PN16" → Flange DN50 PN16
+DN80 | 200 | 160 | 8 | 20 | U | ="Flange "&A4&" PN16" → Flange DN80 PN16
+DN100 | 220 | 180 | 8 | 20 | S | ="Flange "&A5&" PN16" → Flange DN100 PN16
+</xl-grid>
+
+<h3>The headings SolidWorks understands</h3>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Heading</th><th>Controls</th><th>Values</th></tr></thead>
+    <tbody>
+        <tr><td><code>OD@Profile</code></td><td>A dimension (name@sketch or name@feature)</td><td>Numbers in the part's units</td></tr>
+        <tr><td><code>$STATE@Chamfer1</code></td><td>Whether a feature is suppressed</td><td>S (suppressed) or U (unsuppressed)</td></tr>
+        <tr><td><code>$PRP@Description</code></td><td>A configuration-specific custom property, used in BOMs and drawings</td><td>Text</td></tr>
+        <tr><td><code>$PARTNUMBER</code></td><td>The part number shown in a BOM</td><td>Text, or $D for the document name</td></tr>
+        <tr><td><code>$DESCRIPTION</code></td><td>The configuration's description</td><td>Text</td></tr>
+        <tr><td><code>$CONFIGURATION@Part&lt;1&gt;</code></td><td>(In an assembly) which configuration of a component to use</td><td>Configuration name</td></tr>
+    </tbody>
+</table>
+</div>
+<p>You can use any Excel formula in the cells: a thickness that depends on the diameter, a description built with <code>&amp;</code> (as above), or an XLOOKUP into a standards table on another sheet of the same design table. That's where your Excel skills pay off: complex families become easy to manage.</p>
+
+<div class="tip">
+    <p class="box-title">Tip</p>
+    <p>Work on design tables with plenty of rows in <em>Edit Table in New Window</em>, and keep a backup of the part before big edits. If SolidWorks can't read a heading, it tells you which one when you close the table: usually a typo in a dimension or feature name.</p>
+</div>
+
+<h2>2. From BOM to cost sheet</h2>
+<ol class="steps">
+    <li>In a drawing with a BOM (<span class="ui">Insert › Tables › Bill of Materials</span>), right-click the BOM › <span class="ui">Save As</span>.</li>
+    <li>Choose an Excel or CSV file type and save it.</li>
+    <li>Open it in Excel. If it's messy, clean it with Power Query (lesson 25): then next revision, you just save the BOM again over the same file and click Refresh All.</li>
+    <li>Look up prices and calculate costs:</li>
+</ol>
+<xl-grid caption="A BOM exported from SolidWorks with costs added. Unit prices come from a price list (tblPartPrices) with XLOOKUP.">
+Item | Part number | Description | Qty | Unit price (KES) | Cost (KES)
+1 | BRK-ST-0042 | Mounting bracket | 4 | =XLOOKUP(B2,tblPartPrices[Part],tblPartPrices[Price],0) → 450 | =D2*E2 → 1,800
+2 | SHF-AL-0107 | Drive shaft | 2 | =XLOOKUP(B3,tblPartPrices[Part],tblPartPrices[Price],0) → 2,800 | =D3*E3 → 5,600
+3 | PLT-SS-1210 | Base plate | 1 | =XLOOKUP(B4,tblPartPrices[Part],tblPartPrices[Price],0) → 6,500 | =D4*E4 → 6,500
+4 | BLT-M8-25 | Hex bolt M8x25 | 16 | =XLOOKUP(B5,tblPartPrices[Part],tblPartPrices[Price],0) → 25 | =D5*E5 → 400
+**Total** |  |  |  |  | !=SUM(F2:F5) → **14,300**
+</xl-grid>
+<xl-grid hidden start="H1" table="tblPartPrices">
+Part | Price
+BRK-ST-0042 | 450
+SHF-AL-0107 | 2,800
+PLT-SS-1210 | 6,500
+BLT-M8-25 | 25
+NUT-M8 | 10
+</xl-grid>
+<p>Add conditional formatting to flag any unit price of 0 (not in the price list), and a PivotTable by material or supplier to see where the money goes. A shortcut for the total of quantity × price is <code>=SUMPRODUCT(D2:D5, E2:E5)</code>.</p>
+<p>SolidWorks also offers an <strong>Excel-based Bill of Materials</strong> (<span class="ui">Insert › Tables › Excel based Bill of Materials</span> in a drawing), which lives in the drawing as an embedded Excel sheet. It is handy for adding cost formulas directly in the drawing, though the standard BOM is more common.</p>
+
+<h2>3. Drive SolidWorks from Excel with VBA</h2>
+<p>Here Excel becomes a control panel: type sizes into cells, click a button, and the open SolidWorks part updates. It uses what you learned in lesson 27.</p>
+<xl-grid caption="Inputs for a plate. The macro reads B2:B4 and sends them to the part's dimensions.">
+Parameter | Value (mm) | SolidWorks dimension
+Length | [y]!300 | Length@Sketch1
+Width | [y]200 | Width@Sketch1
+Thickness | [y]10 | Thickness@Boss-Extrude1
+</xl-grid>
+<ol class="steps">
+    <li>In SolidWorks, open the part and rename its dimensions to <em>Length</em>, <em>Width</em> and <em>Thickness</em> as in the table (check the exact full names by hovering over each dimension).</li>
+    <li>In Excel, press <kbd>Alt</kbd>+<kbd>F11</kbd>, <span class="ui">Insert › Module</span>, and paste the macro below.</li>
+    <li>Add a button on the sheet and assign <code>UpdatePlate</code> to it. Save as .xlsm.</li>
+    <li>With the part open in SolidWorks, change a value in Excel and click the button.</li>
+</ol>
+<pre><code>Sub UpdatePlate()
+    Dim swApp As Object, swModel As Object
+    Dim r As Long, dimName As String
+
+    On Error Resume Next
+    Set swApp = GetObject(, "SldWorks.Application")   ' the running SolidWorks
+    On Error GoTo 0
+    If swApp Is Nothing Then MsgBox "Start SolidWorks first.": Exit Sub
+
+    Set swModel = swApp.ActiveDoc
+    If swModel Is Nothing Then MsgBox "Open the part in SolidWorks first.": Exit Sub
+
+    For r = 2 To 4
+        dimName = Cells(r, "C").Value
+        ' SolidWorks works in metres internally, so divide millimetres by 1000
+        swModel.Parameter(dimName).SystemValue = Cells(r, "B").Value / 1000
+    Next r
+
+    swModel.EditRebuild3
+    MsgBox "Plate updated."
+End Sub</code></pre>
+<ul>
+    <li><code>GetObject(, "SldWorks.Application")</code> connects to the SolidWorks that is already running.</li>
+    <li><code>Parameter("Length@Sketch1")</code> finds a dimension by its full name, and <code>.SystemValue</code> sets it <strong>in metres</strong>, whatever units the part uses. Forgetting the /1000 makes a 300 m plate!</li>
+    <li><code>EditRebuild3</code> rebuilds the model, like pressing <kbd>Ctrl</kbd>+<kbd>B</kbd>.</li>
+    <li>If a dimension name is wrong, VBA stops with an error on that line ("Object variable not set"). Check the name in SolidWorks.</li>
+</ul>
+<p>From here it's a small step to loop over many rows, rebuild and save a copy of the part for each one (<code>swModel.SaveAs3</code>), or read mass properties back into Excel.</p>
+
+<h2>Where to go next</h2>
+<ul>
+    <li>The <strong>SolidWorks API Help</strong> (in SolidWorks: <span class="ui">Help › API Help</span>) documents every object and method, with VBA examples.</li>
+    <li>SolidWorks has its own macro recorder: <span class="ui">Tools › Macro › Record</span>. Record an action, then read the code to learn the API calls.</li>
+    <li><strong>CodeStack</strong> (codestack.net) has hundreds of free, well-explained SolidWorks macros.</li>
+    <li><strong>DriveWorksXpress</strong>, included with SolidWorks (<span class="ui">Tools › Xpress Products</span>), automates model variants with rules, without code.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Model a simple washer (OD, ID, thickness) and create a design table for M6, M8, M10 and M12 sizes. Add a <code>$PRP@Description</code> column built with a formula.</li>
+        <li>Export a BOM from any assembly drawing to Excel and add unit costs and a total.</li>
+        <li>Build the plate control panel and drive a part from Excel. Then add a fourth parameter, such as a hole diameter.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 1: ISO 7089 washer sizes are a good source, for example M6: ID 6.4, OD 12, t 1.6; M8: 8.4 / 16 / 1.6; M10: 10.5 / 20 / 2; M12: 13 / 24 / 2.5. A description formula: <code>="Washer "&amp;A3&amp;" ISO 7089"</code>.</p>
+        <p>Step 3: add a row 5 with the new dimension's full name in column C, and change the loop to <code>For r = 2 To 5</code>. Better still, loop to the last used row: <code>For r = 2 To Cells(Rows.Count, "A").End(xlUp).Row</code>.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>In a design table, what does a column headed $STATE@Fillet1 control, and which values does it take?</summary><p>Whether Fillet1 is suppressed in each configuration: S for suppressed, U for unsuppressed.</p></details>
+    <details><summary>A macro sets SystemValue = 300 for a 300 mm length. What goes wrong?</summary><p>SystemValue is in metres, so the length becomes 300 m. Divide by 1000.</p></details>
+    <details><summary>Name two ways to get a BOM into Excel.</summary><p>Right-click the BOM › Save As an Excel or CSV file, or use an Excel-based Bill of Materials in the drawing.</p></details>
+</div>

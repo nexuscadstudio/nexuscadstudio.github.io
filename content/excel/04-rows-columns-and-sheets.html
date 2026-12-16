@@ -1,0 +1,108 @@
+<!--{
+  "title": "Rows, columns and worksheets",
+  "summary": "Resize, insert, delete, hide and move rows and columns, and add, rename, colour, copy and organise the sheets in a workbook.",
+  "module": 1
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Making columns wider and rows taller, the quick way</li>
+        <li>Inserting, deleting, hiding and moving rows and columns</li>
+        <li>The difference between <em>clearing</em> and <em>deleting</em></li>
+        <li>Adding, renaming, colouring, moving, copying and deleting worksheets</li>
+        <li>How to plan a workbook with several sheets</li>
+    </ul>
+</div>
+
+<h2>Column width and row height</h2>
+<ul>
+    <li><strong>Drag:</strong> point at the line between two column letters (the pointer becomes a double arrow) and drag.</li>
+    <li><strong>AutoFit:</strong> double-click that line. The column becomes exactly as wide as its longest entry. This fixes <code>#######</code> in one click.</li>
+    <li><strong>Many columns at once:</strong> select several column letters (drag across them), then double-click any of their borders. All of them fit their contents.</li>
+    <li><strong>Exact size:</strong> right-click the column letter › <span class="ui">Column Width</span> and type a number. Row height works the same with the row numbers.</li>
+</ul>
+<p>The ribbon way: <span class="ui">Home › Format › AutoFit Column Width</span>. With KeyTips that is <kbd>Alt</kbd>, <kbd>H</kbd>, <kbd>O</kbd>, <kbd>I</kbd>.</p>
+
+<h2>Insert and delete rows and columns</h2>
+<ol class="steps">
+    <li>Click the row number <em>below</em> where you want the new row (or the column letter to the <em>right</em> of where you want the new column).</li>
+    <li>Right-click it and choose <span class="ui">Insert</span>, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>+</kbd>.</li>
+    <li>To insert several at once, first select that many rows (for example drag over three row numbers to insert three rows).</li>
+</ol>
+<p>To delete, select the rows or columns and right-click › <span class="ui">Delete</span>, or press <kbd>Ctrl</kbd>+<kbd>-</kbd>.</p>
+
+<div class="warn">
+    <p class="box-title">Watch out: clear is not delete</p>
+    <p>Pressing <kbd>Delete</kbd> on the keyboard only <strong>clears</strong> the contents; the empty cells stay. <span class="ui">Delete</span> from the right-click menu <strong>removes</strong> the cells and shifts everything up or left. And deleting a whole row deletes it across the <em>entire</em> sheet, including any data far off to the right that you can't see.</p>
+</div>
+
+<p>Formulas adjust automatically when you insert or delete rows. If a formula pointed at a cell you deleted, it shows <code>#REF!</code> (an invalid reference). Undo with <kbd>Ctrl</kbd>+<kbd>Z</kbd> and think again.</p>
+
+<h2>Hide, unhide and move</h2>
+<ul>
+    <li><strong>Hide:</strong> select the columns, right-click › <span class="ui">Hide</span> (shortcut: <kbd>Ctrl</kbd>+<kbd>0</kbd> for columns, <kbd>Ctrl</kbd>+<kbd>9</kbd> for rows). Hidden data still counts in formulas. Hiding is good for helper columns that readers don't need.</li>
+    <li><strong>Unhide:</strong> select the columns on both sides of the hidden ones, right-click › <span class="ui">Unhide</span>. A double line between column letters tells you something is hidden there.</li>
+    <li><strong>Move a column:</strong> select it, then hold <kbd>Shift</kbd> and drag its border to the new position. A thick green line shows where it will land. Without <kbd>Shift</kbd>, Excel would overwrite the data there.</li>
+</ul>
+
+<h2>Worksheets</h2>
+<p>Use separate sheets to keep different kinds of information apart, like separate pages in a file.</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>To</th><th>Do this</th></tr></thead>
+    <tbody>
+        <tr><td>Add a sheet</td><td>Click the <strong>+</strong> next to the tabs, or press <kbd>Shift</kbd>+<kbd>F11</kbd>.</td></tr>
+        <tr><td>Rename</td><td>Double-click the tab, type the name, press <kbd>Enter</kbd>.</td></tr>
+        <tr><td>Colour a tab</td><td>Right-click the tab › <span class="ui">Tab Color</span>.</td></tr>
+        <tr><td>Move</td><td>Drag the tab left or right.</td></tr>
+        <tr><td>Copy</td><td>Hold <kbd>Ctrl</kbd> and drag the tab. Or right-click › <span class="ui">Move or Copy</span>, tick <span class="ui">Create a copy</span>. This also lets you copy a sheet into another workbook.</td></tr>
+        <tr><td>Delete</td><td>Right-click the tab › <span class="ui">Delete</span>. This cannot be undone with Ctrl+Z!</td></tr>
+        <tr><td>Switch sheets</td><td><kbd>Ctrl</kbd>+<kbd>Page Down</kbd> and <kbd>Ctrl</kbd>+<kbd>Page Up</kbd>, or right-click the small arrows left of the tabs for a list of all sheets.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="warn">
+    <p class="box-title">Watch out: grouped sheets</p>
+    <p>If you <kbd>Ctrl</kbd>+click or <kbd>Shift</kbd>+click several tabs, they become <strong>grouped</strong> and the title bar shows <em>[Group]</em>. Anything you type now goes into <em>all</em> the grouped sheets. That is handy for setting up identical monthly sheets, but dangerous if you forget. Click any single tab to ungroup.</p>
+</div>
+
+<h2>Planning a workbook</h2>
+<p>Good workbooks keep <strong>inputs</strong>, <strong>data</strong> and <strong>results</strong> apart. A workshop quotation workbook could look like this:</p>
+<ul>
+    <li><strong>Prices</strong>: the material price list, updated when suppliers change prices.</li>
+    <li><strong>BOM</strong>: the parts and quantities for this job.</li>
+    <li><strong>Quote</strong>: the finished quote the customer sees, calculated from the other two.</li>
+</ul>
+<p>You will build exactly this in the final project. For now, just remember: one topic per sheet, with clear tab names.</p>
+
+<xl-grid caption="A tidy sheet: one heading row, one record per row, no blank rows or columns. Keep data like this and every later lesson becomes easier.">
+Code | Description | Unit | Price (KES)
+SHS-25 | Square tube 25×25×1.5 | 6 m length | 1,150
+SHS-40 | Square tube 40×40×2 | 6 m length | 2,350
+ANG-40 | Angle 40×40×4 | 6 m length | 1,450
+FLT-25 | Flat bar 25×5 | 6 m length | 380
+PL-1.5 | Sheet 1.5 mm (8×4 ft) | sheet | 6,800
+</xl-grid>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Type the price list above on a new sheet and rename the sheet <strong>Prices</strong>. Give the tab a green colour.</li>
+        <li>AutoFit all four columns in one go.</li>
+        <li>Insert a new row between SHS-40 and ANG-40 and add: <code>SHS-50</code>, <code>Square tube 50×50×2</code>, <code>6 m length</code>, <code>2,900</code>.</li>
+        <li>Move the <em>Unit</em> column so it comes after <em>Price</em>.</li>
+        <li>Make a copy of the Prices sheet and rename the copy <strong>Old prices</strong>.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: select column letters A to D by dragging across them, then double-click the border between any two of them. Step 3: right-click row number 4 (ANG-40) › Insert, then type the new row. Step 4: select column C, hold <kbd>Shift</kbd> and drag its border to the right of the Price column, then release. Step 5: hold <kbd>Ctrl</kbd> and drag the Prices tab to the right; the copy is called "Prices (2)". Double-click it to rename.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>A column shows ####### . What is the quickest fix?</summary><p>Double-click the right border of that column's letter (AutoFit).</p></details>
+    <details><summary>What is the difference between pressing Delete and right-click › Delete?</summary><p>The Delete key clears the contents only. Right-click › Delete removes the cells, rows or columns and shifts the rest.</p></details>
+    <details><summary>The title bar says [Group]. What has happened?</summary><p>Several sheets are selected together, so your typing goes into all of them. Click one tab to ungroup.</p></details>
+</div>

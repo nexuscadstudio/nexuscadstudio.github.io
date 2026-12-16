@@ -1,0 +1,139 @@
+<!--{
+  "title": "Power Query: clean messy data once, refresh forever",
+  "summary": "Import a messy SolidWorks BOM export, clean it step by step (blanks, spaces, units, duplicates) without formulas, then refresh it in one click when the file changes.",
+  "module": 5,
+  "needs": "Excel 2016 or newer on Windows, or Microsoft 365 for Mac"
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>What Power Query is and when to use it</li>
+        <li>Importing a CSV file into the Power Query Editor</li>
+        <li>Cleaning steps: remove blank rows and columns, trim, replace, split, change types</li>
+        <li>Grouping rows and adding a calculated column</li>
+        <li>Loading the result and refreshing it when the source changes</li>
+        <li>Combining all the files in a folder</li>
+    </ul>
+</div>
+
+<h2>Why Power Query?</h2>
+<p>Data from other systems is rarely clean: extra spaces, blank rows, units typed into number columns, inconsistent spelling. You can clean it by hand or with formulas, but next week the new export is just as messy and you start again.</p>
+<p><strong>Power Query</strong> records every cleaning step you do. Next time, you click <span class="ui">Refresh</span> and it repeats all the steps on the new file in a second. It lives on the <span class="ui">Data</span> tab, in the <em>Get &amp; Transform Data</em> group.</p>
+
+<h2>The messy file</h2>
+<p>Download <a href="files/messy-bom.csv" download>messy-bom.csv</a>. It is a bill of materials exported from CAD, with typical problems:</p>
+<xl-grid practice="no" caption="The raw export: spaces around part numbers, a blank row, inconsistent material names, missing materials, 'kg' typed into the mass, and the drive shaft listed twice.">
+ITEM NO. | PART NUMBER | DESCRIPTION | QTY. | MATERIAL | MASS
+1 |  BRK-ST-0042  | Mounting bracket | 4 | Plain Carbon Steel | '0.35 kg
+2 | SHF-AL-0107 | Drive shaft | 1 | 6061 Alloy | '1.20 kg
+3 | PLT-SS-1210 | Base plate | 1 | AISI 304 | '8.40 kg
+-
+4 | BRK-ST-0043 | Corner bracket | 8 | plain carbon steel | '0.12 kg
+5 | BLT-M8-25 | Hex bolt M8x25 | 16 |  | '0.01 kg
+6 | NUT-M8 | Hex nut M8 | 16 |  | '0.005 kg
+7 |  SHF-AL-0107 | Drive shaft | 1 | 6061 Alloy | '1.20 kg
+</xl-grid>
+<p>Our goal: one clean row per part, with the total quantity, the unit mass as a real number, and the total mass.</p>
+
+<h2>Step by step</h2>
+<h3>1. Import</h3>
+<ol class="steps">
+    <li>In a new workbook: <span class="ui">Data › From Text/CSV</span>, choose messy-bom.csv.</li>
+    <li>A preview opens. Click <span class="ui">Transform Data</span> (not Load). The <strong>Power Query Editor</strong> opens in its own window.</li>
+</ol>
+<p>Find your way around: the data preview in the middle, the ribbon at the top (Home, Transform, Add Column), and on the right the <strong>Query Settings</strong> pane with <strong>Applied Steps</strong>. Power Query has already added steps like <em>Promoted Headers</em> and <em>Changed Type</em>. Every step you do will be added to this list. Click any step to see the data as it was at that point; click the ✕ next to a step to delete it.</p>
+
+<h3>2. Remove what you don't need</h3>
+<ol class="steps">
+    <li><span class="ui">Home › Remove Rows › Remove Blank Rows</span>. The empty row disappears.</li>
+    <li>Right-click the <strong>ITEM NO.</strong> heading › <span class="ui">Remove</span>. Item numbers will be wrong after grouping anyway.</li>
+</ol>
+
+<h3>3. Clean the text</h3>
+<ol class="steps">
+    <li>Click the <strong>PART NUMBER</strong> heading, then <span class="ui">Transform › Format › Trim</span>. The spaces around the codes are gone.</li>
+    <li>Click the <strong>MATERIAL</strong> heading, then <span class="ui">Transform › Replace Values</span>. Value to find: <code>plain carbon steel</code>, Replace with: <code>Plain Carbon Steel</code>. Under Advanced options tick <em>Match entire cell contents</em>. OK. (Replace Values is case-sensitive, which is exactly what we need here.)</li>
+    <li>Replace Values again on MATERIAL: leave <em>Value to find</em> empty and replace with <code>Purchased</code>. The bolts and nuts now say Purchased. (If the empty cells show <em>null</em>, type <code>null</code> as the value to find.)</li>
+</ol>
+
+<h3>4. Turn the mass into a number</h3>
+<ol class="steps">
+    <li>Select the <strong>MASS</strong> column. <span class="ui">Transform › Format › Trim</span> removes the leading spaces.</li>
+    <li><span class="ui">Transform › Replace Values</span>: find <code> kg</code> (with a space in front), replace with nothing.</li>
+    <li>Click the <strong>ABC</strong> icon left of the MASS heading and choose <span class="ui">Decimal Number</span>. The values now line up on the right: they are numbers.</li>
+</ol>
+<div class="tip">
+    <p class="box-title">Tip</p>
+    <p>If your computer uses a comma as the decimal separator, "0.35" may become 35. Then use <span class="ui">Change Type › Using Locale</span> and choose <em>English (United States)</em>.</p>
+</div>
+
+<h3>5. Tidy the headings</h3>
+<p>Double-click each heading to rename it: <strong>Part number</strong>, <strong>Description</strong>, <strong>Qty</strong>, <strong>Material</strong>, <strong>Unit kg</strong>.</p>
+
+<h3>6. Combine duplicate parts: Group By</h3>
+<ol class="steps">
+    <li><span class="ui">Home › Group By</span>, choose <span class="ui">Advanced</span>.</li>
+    <li>Group by <strong>Part number</strong>; click <span class="ui">Add grouping</span> and add <strong>Description</strong> and <strong>Material</strong> too.</li>
+    <li>New column: name <code>Qty</code>, operation <em>Sum</em>, column <em>Qty</em>. Click <span class="ui">Add aggregation</span>: name <code>Unit kg</code>, operation <em>Max</em>, column <em>Unit kg</em>.</li>
+    <li>OK. The two drive shaft rows become one row with Qty 2.</li>
+</ol>
+
+<h3>7. Add a calculated column</h3>
+<ol class="steps">
+    <li><span class="ui">Add Column › Custom Column</span>. Name: <code>Total kg</code>.</li>
+    <li>Formula: double-click <em>Qty</em> in the list on the right, type <code>*</code>, double-click <em>Unit kg</em>. It reads <code>= [Qty] * [Unit kg]</code>. OK.</li>
+    <li>Set the new column's type to Decimal Number with the icon in its heading.</li>
+</ol>
+
+<h3>8. Load it</h3>
+<p><span class="ui">Home › Close &amp; Load</span>. Excel puts the result on a new sheet as a green Table, and the <strong>Queries &amp; Connections</strong> pane shows your query.</p>
+<xl-grid practice="no" caption="The clean result: one row per part, real numbers, and a total mass of 13.4 kg.">
+Part number | Description | Material | Qty | Unit kg | Total kg
+BRK-ST-0042 | Mounting bracket | Plain Carbon Steel | 4 | 0.35 | 1.4
+SHF-AL-0107 | Drive shaft | 6061 Alloy | 2 | 1.2 | 2.4
+PLT-SS-1210 | Base plate | AISI 304 | 1 | 8.4 | 8.4
+BRK-ST-0043 | Corner bracket | Plain Carbon Steel | 8 | 0.12 | 0.96
+BLT-M8-25 | Hex bolt M8x25 | Purchased | 16 | 0.01 | 0.16
+NUT-M8 | Hex nut M8 | Purchased | 16 | 0.005 | 0.08
+</xl-grid>
+
+<h2>The magic part: Refresh</h2>
+<ol class="steps">
+    <li>Open messy-bom.csv in Notepad and change the bracket quantity from 4 to 6. Add a new line at the end: <code>8,WSH-M8,Washer M8,16,,0.002 kg</code>. Save and close.</li>
+    <li>In Excel: <span class="ui">Data › Refresh All</span> (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F5</kbd>).</li>
+    <li>All eight steps run again on the new data: the bracket shows 6 and the washer appears, cleaned and in the right format.</li>
+</ol>
+<p>To change the steps later, double-click the query in the Queries &amp; Connections pane (or <span class="ui">Data › Get Data › Launch Power Query Editor</span>).</p>
+
+<h2>More things Power Query does well</h2>
+<ul>
+    <li><strong>From Folder</strong>: <span class="ui">Data › Get Data › From File › From Folder</span>, then <span class="ui">Combine &amp; Transform</span>. Every CSV or Excel file in the folder is stacked into one table, and next month you just drop the new file in the folder and refresh.</li>
+    <li><strong>Split Column</strong> by delimiter: split "1000 x 500 x 6" into three numbers.</li>
+    <li><strong>Fill Down</strong>: fill the empty cells under a group heading in exported reports.</li>
+    <li><strong>Unpivot Columns</strong>: turn a wide table with one column per month into a tidy list with a Month column, ready for a PivotTable.</li>
+    <li><strong>Merge Queries</strong>: a lookup between two tables, like XLOOKUP but inside Power Query.</li>
+</ul>
+<p>Behind the scenes, each step is written in a language called <strong>M</strong>. You can see it in the formula bar of the editor (turn it on with <span class="ui">View › Formula Bar</span>) or in <span class="ui">Home › Advanced Editor</span>. You don't need to learn M to use Power Query, but reading it helps later.</p>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Follow all the steps with messy-bom.csv and load the clean table.</li>
+        <li>Below the table, add the total mass with a formula. What do you get?</li>
+        <li>Change the CSV as described in "The magic part" and refresh. What is the new total mass?</li>
+        <li>Look at the Applied Steps list. Delete the step that replaced the blank material with "Purchased" and see what changes.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: <code>=SUM(Table[Total kg])</code> (use your Table's name) → <strong>13.4 kg</strong>.</p>
+        <p>Step 3: the brackets add 2 × 0.35 = 0.7 kg and the washers 16 × 0.002 = 0.032 kg, so the new total is <strong>14.132 kg</strong>.</p>
+        <p>Step 4: the bolts and nuts show an empty material again. Deleting a step is the "undo" of Power Query.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Where does Power Query store what you did?</summary><p>In the Applied Steps list. Each step is repeated on every refresh.</p></details>
+    <details><summary>Which button imports a CSV and opens the editor?</summary><p>Data › From Text/CSV, then Transform Data.</p></details>
+    <details><summary>The source file changed. How do you update the clean table?</summary><p>Data › Refresh All (Ctrl+Alt+F5), or right-click the table › Refresh.</p></details>
+</div>

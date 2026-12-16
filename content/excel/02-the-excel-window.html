@@ -1,0 +1,109 @@
+<!--{
+  "title": "A tour of the Excel window",
+  "summary": "The ribbon, Name Box, formula bar, sheet tabs and status bar, and how to move around a sheet quickly with the mouse and keyboard.",
+  "module": 1
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>The name and job of every part of the Excel window</li>
+        <li>How the ribbon is organised into tabs and groups</li>
+        <li>Cells, ranges and how to write a range like <code>A1:C5</code></li>
+        <li>Fast ways to move around a sheet with the keyboard</li>
+    </ul>
+</div>
+
+<h2>The parts of the window</h2>
+<p>Open a blank workbook and find each of these parts on your screen as you read. From top to bottom:</p>
+<ol class="steps">
+    <li><strong>Title bar.</strong> The very top. Shows the file name (for example <em>Book1</em> until you save). On the left is the <strong>Quick Access Toolbar</strong> with Save and Undo, and in newer versions an <strong>AutoSave</strong> switch.</li>
+    <li><strong>Ribbon.</strong> The wide band of buttons. It is split into <strong>tabs</strong>: <span class="ui">File</span>, <span class="ui">Home</span>, <span class="ui">Insert</span>, <span class="ui">Page Layout</span>, <span class="ui">Formulas</span>, <span class="ui">Data</span>, <span class="ui">Review</span>, <span class="ui">View</span> and <span class="ui">Help</span>. Each tab is split into <strong>groups</strong> of related buttons, with the group name written underneath (for example the <em>Font</em> group on the Home tab).</li>
+    <li><strong>Search box</strong> (also called "Tell me"). At the top. Type what you want to do, like "freeze", and Excel finds the button for you. Very useful while you learn.</li>
+    <li><strong>Name Box.</strong> The small box on the left, just above the grid. It shows the address of the active cell, like <strong>C3</strong>.</li>
+    <li><strong>Formula bar.</strong> The long box next to the Name Box, after the <em>fx</em> symbol. It shows what is really inside the active cell. If the cell holds a formula, the cell shows the <em>result</em> and the formula bar shows the <em>formula</em>.</li>
+    <li><strong>Column letters and row numbers.</strong> Columns go A, B, C … Z, then AA, AB and so on up to XFD (16,384 columns). Rows go from 1 to 1,048,576.</li>
+    <li><strong>The grid of cells</strong>, with the <strong>active cell</strong> outlined in green. The small square at the bottom-right of the outline is the <strong>fill handle</strong>. You will use it a lot from the next lesson.</li>
+    <li><strong>Sheet tabs.</strong> Bottom left: <em>Sheet1</em> and a <strong>+</strong> button to add sheets.</li>
+    <li><strong>Status bar.</strong> The very bottom. Shows <em>Ready</em> or <em>Enter</em>/<em>Edit</em>, quick totals of selected cells, view buttons and the <strong>zoom</strong> slider.</li>
+</ol>
+
+<xl-grid caption="C3 is the active cell. The Name Box shows its address, the formula bar shows what is inside it, and the C column letter and row 3 number light up.">
+Material | Thickness (mm) | Price (KES)
+Mild steel | 1.5 | 6,800
+Stainless | 1.5 | !18,500
+Aluminium | 2 | 14,200
+</xl-grid>
+
+<h3>The dialog box launcher</h3>
+<p>Some groups on the ribbon have a tiny arrow in their bottom-right corner (for example the <em>Font</em> and <em>Number</em> groups on the Home tab). Click it to open a dialog box with <em>all</em> the options for that group, not just the popular ones on the ribbon.</p>
+
+<div class="tip">
+    <p class="box-title">Tip: more space for the grid</p>
+    <p>Press <kbd>Ctrl</kbd>+<kbd>F1</kbd> to fold the ribbon away and show it again. On a small laptop this gives you more rows to see.</p>
+</div>
+
+<h2>Cells and ranges</h2>
+<p>A <strong>range</strong> is a group of cells. You write a range as <em>first cell</em>, a colon, <em>last cell</em>:</p>
+<ul>
+    <li><code>A1:A10</code> means the ten cells from A1 down to A10.</li>
+    <li><code>A1:C1</code> means A1, B1 and C1 across a row.</li>
+    <li><code>A1:C5</code> means a rectangle: 3 columns × 5 rows = 15 cells.</li>
+    <li><code>B:B</code> means the whole of column B, and <code>3:3</code> the whole of row 3.</li>
+</ul>
+<p>Select a range by clicking the first cell and dragging to the last. Look at the Name Box while you drag: it shows the size, like <em>5R x 3C</em> (5 rows by 3 columns).</p>
+
+<h3>The status bar does quick maths</h3>
+<p>Type a few numbers in a column, then select them. Look at the status bar at the bottom: Excel shows their <strong>Average</strong>, <strong>Count</strong> and <strong>Sum</strong> without any formula. Right-click the status bar to also show Minimum and Maximum. This is perfect for a quick check.</p>
+
+<h2>Moving around quickly</h2>
+<p>You can click any cell with the mouse, but the keyboard is much faster once you know these:</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Keys</th><th>What it does</th></tr></thead>
+    <tbody>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>Move one cell</td></tr>
+        <tr><td><kbd>Enter</kbd> / <kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>Move down / up</td></tr>
+        <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Move right / left</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Home</kbd></td><td>Jump to A1</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>End</kbd></td><td>Jump to the last used cell of the sheet</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>↓</kbd> (or any arrow)</td><td>Jump to the edge of the data in that direction. The most useful one!</td></tr>
+        <tr><td><kbd>Page Down</kbd> / <kbd>Page Up</kbd></td><td>Move one screen down / up</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>Page Down</kbd> / <kbd>Page Up</kbd></td><td>Next / previous worksheet</td></tr>
+        <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd> or <kbd>F5</kbd></td><td>Go To a cell address you type</td></tr>
+    </tbody>
+</table>
+</div>
+<p>You can also click in the <strong>Name Box</strong>, type an address such as <code>H200</code> and press <kbd>Enter</kbd> to jump straight there.</p>
+
+<div class="tip">
+    <p class="box-title">Tip: KeyTips</p>
+    <p>Press and release <kbd>Alt</kbd> on Windows. Little letters appear on the ribbon. Press a letter to open that tab (H for Home), then the letters on the buttons. For example <kbd>Alt</kbd>, <kbd>H</kbd>, <kbd>B</kbd>, <kbd>A</kbd> adds all borders. You never need to memorise these: just read them off the screen.</p>
+</div>
+
+<h2>Zoom and views</h2>
+<ul>
+    <li>Drag the <strong>zoom slider</strong> at bottom right, or hold <kbd>Ctrl</kbd> and roll the mouse wheel.</li>
+    <li>The three small buttons next to the slider switch between <strong>Normal</strong> view (for working), <strong>Page Layout</strong> view (shows pages, headers and margins) and <strong>Page Break Preview</strong> (shows where pages will break when printed). You'll use the last two in lesson 18.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Type the four rows of the materials table above into a new sheet, starting in A1.</li>
+        <li>Click C3. Check that the Name Box says C3 and the formula bar says 18500.</li>
+        <li>Select B2:C4 and read the Sum and Count in the status bar.</li>
+        <li>From A1, press <kbd>Ctrl</kbd>+<kbd>↓</kbd>, then <kbd>Ctrl</kbd>+<kbd>→</kbd>. Where do you end up?</li>
+        <li>Type <code>XFD1048576</code> in the Name Box and press <kbd>Enter</kbd>. Then press <kbd>Ctrl</kbd>+<kbd>Home</kbd> to come back.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 3: Count = 6 and Sum = 39,505 (the three thicknesses 1.5 + 1.5 + 2 = 5 plus the three prices 6,800 + 18,500 + 14,200 = 39,500). Step 4: <kbd>Ctrl</kbd>+<kbd>↓</kbd> jumps to A4 (the last filled cell in column A), then <kbd>Ctrl</kbd>+<kbd>→</kbd> jumps to C4. Step 5 takes you to the very last cell of the sheet, column XFD, row 1,048,576.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>A cell shows 6800 but the formula bar shows =B2*4. What does that mean?</summary><p>The cell holds a formula. The cell shows its result (6800) and the formula bar shows the formula itself.</p></details>
+    <details><summary>How many cells are in the range B2:D6?</summary><p>3 columns (B, C, D) × 5 rows (2 to 6) = 15 cells.</p></details>
+    <details><summary>Which key combination jumps to the bottom of a column of data?</summary><p><kbd>Ctrl</kbd>+<kbd>↓</kbd>.</p></details>
+</div>

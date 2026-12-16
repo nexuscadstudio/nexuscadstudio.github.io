@@ -1,0 +1,16 @@
+{
+ "_help": "The free Excel course at excel/. Each lesson is a file in this folder named NN-slug.html (NN sets the order). After editing, run: node tools/build-pages.js, then python3 tools/build-excel-workbook.py to refresh the practice workbook. Spreadsheet examples are written as <xl-grid> blocks: see the comment at the top of the course section in tools/build-pages.js.",
+ "title": "Learn Excel from zero",
+ "description": "A free, step-by-step Microsoft Excel course for complete beginners: from your first cell to formulas, XLOOKUP, PivotTables, charts, Power Query, dashboards, macros and Excel with SolidWorks. Practical engineering and workshop examples, exercises with answers and a practice workbook.",
+ "lede": "No experience needed. Thirty short lessons take you from \"what is a cell?\" to formulas, PivotTables, dashboards and macros, with real workshop and engineering examples, exercises with answers and a free practice workbook.",
+ "updated": "2026-12-16",
+ "workbook": "excel/files/excel-course-practice.xlsx",
+ "modules": [
+  { "n": 1, "title": "Getting started", "summary": "Find your way around Excel, type and edit data, organise sheets, save your work and make it look professional.", "theme": "green", "icon": "layout" },
+  { "n": 2, "title": "Formulas and functions", "summary": "Make Excel do the maths: formulas, cell references, essential functions, IF logic, conditional totals, text and dates.", "theme": "blue", "icon": "gear" },
+  { "n": 3, "title": "Organising data", "summary": "Tables, sorting, filtering, conditional formatting, drop-down lists, large sheets and printing.", "theme": "teal", "icon": "doc" },
+  { "n": 4, "title": "Lookups and analysis", "summary": "Look up prices with XLOOKUP, summarise thousands of rows with PivotTables, draw charts and answer what-if questions.", "theme": "violet", "icon": "chart" },
+  { "n": 5, "title": "Modern Excel", "summary": "Dynamic arrays, LET and LAMBDA, Power Query and dashboards: the tools that make Excel work for you.", "theme": "sun", "icon": "hub" },
+  { "n": 6, "title": "Automation and engineering", "summary": "Record and write macros, connect Excel to SolidWorks, and put everything together in a final project.", "theme": "rose", "icon": "cube" }
+ ]
+}

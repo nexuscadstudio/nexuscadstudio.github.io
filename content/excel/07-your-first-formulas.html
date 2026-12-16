@@ -1,0 +1,131 @@
+<!--{
+  "title": "Your first formulas",
+  "summary": "Write formulas with + − × ÷ and powers, follow Excel's order of operations, point at cells instead of typing numbers, and understand error messages.",
+  "module": 2
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>How every formula starts, and the maths operators</li>
+        <li>The order Excel calculates in, and using brackets</li>
+        <li>Why you should use cell references, not typed numbers</li>
+        <li>Building a real calculation: the weight of steel plates</li>
+        <li>Copying a formula down a column</li>
+        <li>What #DIV/0!, #VALUE!, #NAME? and friends mean</li>
+    </ul>
+</div>
+
+<h2>Every formula starts with =</h2>
+<p>A <strong>formula</strong> is an instruction that calculates something. It always starts with an equals sign <code>=</code>. Without it, Excel thinks you are typing text.</p>
+<ol class="steps">
+    <li>Click an empty cell and type <code>=5+3</code>.</li>
+    <li>Press <kbd>Enter</kbd>. The cell shows <strong>8</strong>.</li>
+    <li>Click the cell again. The formula bar still shows <code>=5+3</code>. The cell shows the result; the formula bar shows the formula.</li>
+</ol>
+
+<h3>The operators</h3>
+<xl-grid caption="Type these formulas in column B. Press the Show formulas button to switch between formulas and results, just like Ctrl+` in Excel.">
+Operation | Result
+Add | =5+3 → 8
+Subtract | =10-4 → 6
+Multiply | =6*7 → 42
+Divide | =20/4 → 5
+Power (2³) | =2^3 → 8
+Percent | =200*16% → 32
+Join text | ="Hex "&"bolt" → Hex bolt
+</xl-grid>
+<p>Multiply is the star <code>*</code> (not x), divide is the slash <code>/</code>, and power is the caret <code>^</code> (<kbd>Shift</kbd>+<kbd>6</kbd>). The <code>&amp;</code> joins pieces of text together.</p>
+
+<h2>Order of operations</h2>
+<p>Excel follows the maths rule you may know as <strong>BODMAS</strong>: brackets first, then powers, then multiply and divide, then add and subtract. Compare:</p>
+<xl-grid caption="Brackets change the answer. When in doubt, add brackets: they never hurt.">
+Formula | Result | Why
+=2+3*4 | =2+3*4 → 14 | 3×4 first, then +2
+=(2+3)*4 | =(2+3)*4 → 20 | brackets first: 5×4
+=10/2*5 | =10/2*5 → 25 | left to right: 5×5
+=10/(2*5) | =10/(2*5) → 1 | brackets first: 10÷10
+</xl-grid>
+
+<div class="warn">
+    <p class="box-title">Watch out: negative numbers and powers</p>
+    <p>In Excel, <code>=-2^2</code> gives <strong>4</strong>, because the minus sign is applied before the power. Write <code>=-(2^2)</code> if you mean −4. It rarely matters, but it is a classic trap in engineering formulas.</p>
+</div>
+
+<h2>Use cell references, not numbers</h2>
+<p>Typing <code>=1450*6</code> works, but it is a "dead" calculation: if the price changes, you have to edit the formula. Instead, put the numbers in cells and point the formula at the cells:</p>
+<ol class="steps">
+    <li>Type <strong>6</strong> in B2 and <strong>1450</strong> in C2.</li>
+    <li>In D2, type <code>=</code> then <strong>click</strong> B2. Excel writes B2 into your formula for you.</li>
+    <li>Type <code>*</code> then click C2. Your formula reads <code>=B2*C2</code>.</li>
+    <li>Press <kbd>Enter</kbd>. D2 shows 8700.</li>
+    <li>Change C2 to 1500. D2 changes to 9000 by itself. That is the power of Excel.</li>
+</ol>
+<p>Pointing with the mouse (or the arrow keys) while writing a formula is called <strong>point mode</strong>. It avoids typing mistakes in cell addresses.</p>
+
+<h2>A real example: steel plate weights</h2>
+<p>Weight = length × width × thickness × density. Steel has a density of about 7850 kg/m³. Our sizes are in millimetres, so we divide each one by 1000 to get metres:</p>
+
+<xl-grid caption="Each weight is length/1000 × width/1000 × thickness/1000 × 7850. The total adds the three weights.">
+Part | Length (mm) | Width (mm) | Thickness (mm) | Weight (kg)
+Base plate | 1000 | 500 | 6 | !=B2/1000*C2/1000*D2/1000*7850 → 23.55
+Side plate | 600 | 300 | 5 | =B3/1000*C3/1000*D3/1000*7850 → 7.065
+Gusset | 150 | 150 | 8 | =B4/1000*C4/1000*D4/1000*7850 → 1.413
+**Total** |  |  |  | =E2+E3+E4 → **32.028**
+</xl-grid>
+
+<h3>Copying the formula down</h3>
+<p>You don't have to type the formula three times. Write it once in E2, then drag the <strong>fill handle</strong> down to E4 (or double-click it). Excel copies the formula and adjusts it for each row: E3 becomes <code>=B3/1000*C3/1000*D3/1000*7850</code>, E4 uses row 4, and so on. How Excel adjusts references is the subject of the next lesson.</p>
+
+<div class="tip">
+    <p class="box-title">Tip: see all formulas at once</p>
+    <p>Press <kbd>Ctrl</kbd>+<kbd>`</kbd> (the key left of 1, under Esc) to show formulas instead of results in every cell. Press it again to go back. Great for checking your work.</p>
+</div>
+
+<h3>Checking a formula</h3>
+<p>Select a formula cell and press <kbd>F2</kbd>. Each cell reference in the formula is shown in a colour, and the cell it points to gets a box in the same colour. You can see at a glance whether the formula looks at the right cells. Press <kbd>Esc</kbd> to leave without changes.</p>
+
+<h2>When things go wrong: error values</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Error</th><th>Meaning</th><th>Typical cause</th></tr></thead>
+    <tbody>
+        <tr><td><code>#DIV/0!</code></td><td>Division by zero</td><td>Dividing by an empty cell or 0.</td></tr>
+        <tr><td><code>#VALUE!</code></td><td>Wrong type of value</td><td>Doing maths with text, e.g. <code>=A2*2</code> where A2 says "six".</td></tr>
+        <tr><td><code>#NAME?</code></td><td>Excel doesn't know a name</td><td>A misspelt function like <code>=SUMM(…)</code>, or text without quotes.</td></tr>
+        <tr><td><code>#REF!</code></td><td>Invalid reference</td><td>The formula pointed at a cell that was deleted.</td></tr>
+        <tr><td><code>#N/A</code></td><td>Not available</td><td>A lookup didn't find what it looked for (lesson 19).</td></tr>
+        <tr><td><code>#NUM!</code></td><td>Impossible number</td><td>For example the square root of a negative number.</td></tr>
+        <tr><td><code>#SPILL!</code></td><td>No room for the results</td><td>A formula that returns several values is blocked (lesson 23).</td></tr>
+        <tr><td><code>#######</code></td><td>Not an error</td><td>The column is just too narrow.</td></tr>
+    </tbody>
+</table>
+</div>
+<p>Click a cell with an error and a small warning icon appears beside it. Click it for <span class="ui">Help on this Error</span> or <span class="ui">Show Calculation Steps</span>, which walks you through the formula piece by piece.</p>
+
+<div class="warn">
+    <p class="box-title">Watch out: circular references</p>
+    <p>If a formula refers to its own cell (for example <code>=E2+E3+E5</code> typed in E5), Excel warns about a <strong>circular reference</strong> and usually shows 0. Find the formula that includes itself and fix the range.</p>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L07</em> sheet of the practice workbook, or type the plate table above.</p>
+    <ol>
+        <li>Write the weight formula in E2 using point mode, then fill it down to E4.</li>
+        <li>Write the total in E5.</li>
+        <li>Add a fourth part in row 5 (move the total down first by inserting a row): <em>Lid</em>, 800 × 400 × 3 mm. What does it weigh, and what is the new total?</li>
+        <li>In F1 type <strong>Cost (KES)</strong>. Steel plate costs about 190 KES per kg. Write a formula in F2 for the cost of the base plate and fill it down.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 3: the lid weighs 0.8 × 0.4 × 0.003 × 7850 = <strong>7.536 kg</strong>. The new total is 32.028 + 7.536 = <strong>39.564 kg</strong>. Check that the total formula now includes row 5, for example <code>=E2+E3+E4+E5</code>.</p>
+        <p>Step 4: <code>=E2*190</code> gives <strong>4,474.5</strong> KES for the base plate. (Typing 190 into the formula is not ideal; the next lesson shows how to keep the price in its own cell.)</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What does =4+6/2 give, and why?</summary><p>7. Division comes before addition: 6/2 = 3, then 4 + 3.</p></details>
+    <details><summary>Why is =B2*C2 better than =6*1450?</summary><p>It updates automatically when B2 or C2 change, and anyone can see where the numbers come from.</p></details>
+    <details><summary>A cell shows #NAME?. What is the most likely cause?</summary><p>A misspelt function name or text in a formula without quotation marks.</p></details>
+</div>

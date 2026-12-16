@@ -1,0 +1,111 @@
+<!--{
+  "title": "Excel Tables: the smart way to store data",
+  "summary": "Turn a plain range into a Table with Ctrl+T: automatic formatting, formulas that fill themselves, a total row, and ranges that grow as you add data.",
+  "module": 3
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>The rules of well-organised data</li>
+        <li>Creating a Table with <kbd>Ctrl</kbd>+<kbd>T</kbd> and naming it</li>
+        <li>Calculated columns and structured references like <code>[@Qty]</code></li>
+        <li>The Total Row</li>
+        <li>Why Tables make formulas, charts and PivotTables update by themselves</li>
+    </ul>
+</div>
+
+<h2>First, tidy data</h2>
+<p>Excel's most powerful tools only work well on data laid out like a list. Check your data against these rules:</p>
+<ul>
+    <li><strong>One heading row</strong> at the top, with a unique name for each column.</li>
+    <li><strong>One record per row</strong> (one job, one part, one measurement).</li>
+    <li><strong>One kind of data per column</strong>: dates in the Date column, numbers in the Amount column, no "TBC" or "see note".</li>
+    <li><strong>No blank rows or columns</strong> in the middle, and no merged cells.</li>
+    <li><strong>No totals inside the data.</strong> Totals belong in a total row or elsewhere.</li>
+</ul>
+
+<h2>Create a Table</h2>
+<ol class="steps">
+    <li>Click any cell inside your data.</li>
+    <li>Press <kbd>Ctrl</kbd>+<kbd>T</kbd> (or <span class="ui">Insert › Table</span>).</li>
+    <li>Check that the range is right and that <span class="ui">My table has headers</span> is ticked. Click <span class="ui">OK</span>.</li>
+    <li>The data gets banded rows and filter arrows on the headings, and a new <span class="ui">Table Design</span> tab appears whenever you click inside it.</li>
+    <li>On that tab, in the <strong>Table Name</strong> box at the far left, replace "Table1" with a meaningful name such as <code>tblQuote</code> and press <kbd>Enter</kbd>. No spaces are allowed.</li>
+</ol>
+
+<div class="note">
+    <p class="box-title">A "Table" is a special thing</p>
+    <p>In everyday speech any grid of data is a table. In Excel, a <strong>Table</strong> (capital T, sometimes called a "list object") is a range you have converted with <kbd>Ctrl</kbd>+<kbd>T</kbd>. It behaves differently, as you'll see.</p>
+</div>
+
+<h2>What a Table does for you</h2>
+<ul>
+    <li><strong>It grows.</strong> Type in the row just under the Table, or in the column just to its right, and the Table expands to include it, with formatting and formulas.</li>
+    <li><strong>Headings stay visible.</strong> When you scroll down, the column letters A, B, C are replaced by your headings.</li>
+    <li><strong>Formulas fill themselves.</strong> Type a formula in one cell of a column and Excel fills the whole column. This is a <strong>calculated column</strong>.</li>
+    <li><strong>Everything that uses it updates.</strong> Formulas, charts, data validation lists and PivotTables based on a Table automatically include new rows.</li>
+    <li><strong>Styles.</strong> Pick a look from <span class="ui">Table Design › Table Styles</span>. Tick or untick Banded Rows, First Column and so on.</li>
+</ul>
+
+<h2>Structured references</h2>
+<p>Inside a Table, when you write a formula by clicking cells, Excel uses column names instead of addresses:</p>
+<xl-grid hidden>
+Item | Qty | Unit price | Total
+Square tube 40×40×2 | 4 | 2,350 | =[@Qty]*[@[Unit price]] → 9,400
+Flat bar 25×5 | 10 | 380 | =[@Qty]*[@[Unit price]] → 3,800
+Sheet 1.5 mm | 2 | 6,800 | =[@Qty]*[@[Unit price]] → 13,600
+</xl-grid>
+<xl-grid practice="no" caption="A Table named tblQuote. D2 holds =[@Qty]*[@[Unit price]], and Excel filled it down the whole column.">
+Item | Qty | Unit price | Total
+Square tube 40×40×2 | 4 | 2,350 | !=[@Qty]*[@[Unit price]] → 9,400
+Flat bar 25×5 | 10 | 380 | =[@Qty]*[@[Unit price]] → 3,800
+Sheet 1.5 mm | 2 | 6,800 | =[@Qty]*[@[Unit price]] → 13,600
+**Total** |  |  | =SUBTOTAL(109,[Total]) → **26,800**
+</xl-grid>
+<ul>
+    <li><code>[@Qty]</code> means "the Qty in <strong>this row</strong>". The <code>@</code> means "this row".</li>
+    <li>Names with spaces get extra brackets: <code>[@[Unit price]]</code>.</li>
+    <li>From outside the Table, refer to a whole column as <code>tblQuote[Total]</code>. For example <code>=SUM(tblQuote[Total])</code> or <code>=COUNTIF(tblJobs[Material],"Steel")</code>. These formulas never need updating when rows are added.</li>
+</ul>
+<p>Structured references read almost like English, which makes formulas much easier to check. If you prefer normal references, you can still type them by hand.</p>
+
+<h2>The Total Row</h2>
+<ol class="steps">
+    <li>Click in the Table and tick <span class="ui">Table Design › Total Row</span>.</li>
+    <li>A row labelled <strong>Total</strong> appears under the data.</li>
+    <li>Click a cell in the total row and use its drop-down arrow to choose Sum, Average, Count, Max, Min and more.</li>
+</ol>
+<p>Excel writes <code>=SUBTOTAL(109,[Total])</code>. The 109 means "sum, ignoring hidden rows", so the total follows your filters (next lesson).</p>
+
+<h2>Good to know</h2>
+<ul>
+    <li><strong>Slicers:</strong> <span class="ui">Table Design › Insert Slicer</span> adds big filter buttons. Great for sheets that other people use.</li>
+    <li><strong>Remove Duplicates</strong> is on the Table Design tab too.</li>
+    <li><strong>Convert to Range</strong> turns the Table back into a normal range (the formatting stays).</li>
+    <li>One Table per block of data. Leave at least one empty row and column between a Table and anything else on the sheet.</li>
+    <li>Tables can't contain merged cells and don't work in shared workbooks of the old style. In practice that rarely matters.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L14</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Click inside the quote data and press <kbd>Ctrl</kbd>+<kbd>T</kbd>. Name the Table <code>tblQuote</code>.</li>
+        <li>In D2 type <code>=</code>, click B2, type <code>*</code>, click C2 and press <kbd>Enter</kbd>. Watch the column fill.</li>
+        <li>Turn on the Total Row.</li>
+        <li>In the empty row right under the last item (before the total row appears, or by pressing <kbd>Tab</kbd> in the last cell of the last data row), add <em>Angle 40×40×4</em>, 3, 1450. What happens to the Total column and the total?</li>
+        <li>In a cell outside the Table, write a formula that counts the items in the Table.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 4: the new row joins the Table automatically, D gets the formula by itself (4,350) and the total becomes <strong>31,150</strong>. Tip: with the total row on, click the last cell of the last data row and press <kbd>Tab</kbd> to add a new row.</p>
+        <p>Step 5: <code>=ROWS(tblQuote)</code> or <code>=COUNTA(tblQuote[Item])</code> → 4.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What does [@Qty] mean?</summary><p>The value in the Qty column on the same row as the formula.</p></details>
+    <details><summary>Why is =SUM(tblJobs[Amount]) better than =SUM(F2:F9)?</summary><p>It always covers the whole column of the Table, even after you add rows. F2:F9 would miss new rows.</p></details>
+    <details><summary>Which shortcut creates a Table?</summary><p><kbd>Ctrl</kbd>+<kbd>T</kbd>.</p></details>
+</div>

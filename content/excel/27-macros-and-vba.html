@@ -1,0 +1,168 @@
+<!--{
+  "title": "Macros and VBA: let Excel do the boring work",
+  "summary": "Record your first macro, run it from a button, read and edit the VBA code, write small macros with loops and conditions, and keep macro files safe.",
+  "module": 6,
+  "needs": "Excel for Windows or Mac (not Excel for the web)"
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>What macros and VBA are, and when they are worth it</li>
+        <li>Turning on the Developer tab and recording a macro</li>
+        <li>Running a macro from a button, and saving as .xlsm</li>
+        <li>The VBA editor and the basics of the language</li>
+        <li>Three useful macros: add VAT in a loop, export a PDF, clear inputs</li>
+        <li>Macro security and debugging</li>
+    </ul>
+</div>
+
+<h2>What is a macro?</h2>
+<p>A <strong>macro</strong> is a recorded or written list of actions that Excel can repeat with one click. Macros are written in <strong>VBA</strong> (Visual Basic for Applications), a programming language built into Excel, Word and also SolidWorks. If you do the same 20 clicks every week (format a report, export a PDF, clean a sheet), a macro can do them in a second.</p>
+<p>Use formulas, Tables and Power Query first. Reach for a macro when you need to <em>do</em> something (create files, print, move data around, talk to other programs), not just calculate.</p>
+
+<h2>Turn on the Developer tab</h2>
+<ol class="steps">
+    <li><span class="ui">File › Options › Customize Ribbon</span>.</li>
+    <li>In the list on the right, tick <strong>Developer</strong>. Click OK.</li>
+    <li>A <span class="ui">Developer</span> tab appears with Visual Basic, Macros, Record Macro and Insert (for buttons).</li>
+</ol>
+
+<h2>Record your first macro</h2>
+<p>We'll record formatting a heading row, something you'd otherwise do by hand on every new sheet.</p>
+<ol class="steps">
+    <li>Type a few headings in A1:D1 of a new sheet, and click A1.</li>
+    <li><span class="ui">Developer › Record Macro</span>. Name: <code>FormatHeadings</code> (no spaces). Store macro in: <em>This Workbook</em>. OK. Everything you do is now recorded.</li>
+    <li>Select A1:D1 (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd>), make it bold, give it a fill colour, and add a bottom border.</li>
+    <li><span class="ui">Developer › Stop Recording</span>.</li>
+    <li>Test it: go to another sheet with headings, click A1, then <span class="ui">Developer › Macros</span> (<kbd>Alt</kbd>+<kbd>F8</kbd>), pick FormatHeadings, <span class="ui">Run</span>.</li>
+</ol>
+<div class="tip">
+    <p class="box-title">Tip: Use Relative References</p>
+    <p>By default a recorder remembers exact addresses ("select A1:D1"). Click <span class="ui">Developer › Use Relative References</span> before recording, and it records movements relative to the active cell instead ("select this cell and the three to its right"). Relative is usually what you want for repeatable tasks.</p>
+</div>
+
+<h2>Save as .xlsm</h2>
+<p>A normal .xlsx file can't store macros. Save with <kbd>F12</kbd> and choose <strong>Excel Macro-Enabled Workbook (*.xlsm)</strong>. If you save as .xlsx, Excel warns you that the macros will be removed.</p>
+
+<h2>Run it from a button</h2>
+<ol class="steps">
+    <li><span class="ui">Developer › Insert › Button (Form Control)</span>, the first icon.</li>
+    <li>Draw the button on the sheet. The <em>Assign Macro</em> window opens: choose FormatHeadings, OK.</li>
+    <li>Right-click the button › <span class="ui">Edit Text</span> to label it, for example "Format headings".</li>
+</ol>
+<p>You can also assign a macro to any shape or picture: right-click it › <span class="ui">Assign Macro</span>.</p>
+
+<h2>The VBA editor</h2>
+<p>Press <kbd>Alt</kbd>+<kbd>F11</kbd> (or <span class="ui">Developer › Visual Basic</span>). On the left, the <strong>Project</strong> pane shows your workbook; your recorded macro is in <em>Modules › Module1</em>. Double-click it to see the code. A recording looks something like this (the colour line will differ):</p>
+<pre><code>Sub FormatHeadings()
+    Range("A1:D1").Select
+    Selection.Font.Bold = True
+    Selection.Interior.Color = RGB(198, 239, 206)
+    Selection.Borders(xlEdgeBottom).LineStyle = xlContinuous
+End Sub</code></pre>
+<p>Recorded code is wordy but readable. Every macro starts with <code>Sub Name()</code> and ends with <code>End Sub</code>. To add your own macro, use <span class="ui">Insert › Module</span> in the editor and type it.</p>
+
+<h3>The VBA you need first</h3>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+    <tbody>
+        <tr><td><code>Range("B2").Value = 100</code></td><td>Put 100 into B2</td></tr>
+        <tr><td><code>Cells(2, 3).Value</code></td><td>The cell in row 2, column 3 (C2). Handy in loops.</td></tr>
+        <tr><td><code>Range("D2").Formula = "=B2*C2"</code></td><td>Write a formula into a cell</td></tr>
+        <tr><td><code>Dim r As Long</code></td><td>Create a variable called r that holds a whole number</td></tr>
+        <tr><td><code>For r = 2 To 10 … Next r</code></td><td>Repeat for r = 2, 3, … 10</td></tr>
+        <tr><td><code>If x &gt; 5 Then … Else … End If</code></td><td>A decision, like IF</td></tr>
+        <tr><td><code>MsgBox "Done!"</code></td><td>Show a message</td></tr>
+        <tr><td><code>Worksheets("Quote").Range("A1")</code></td><td>A cell on a named sheet</td></tr>
+        <tr><td><code>Cells(Rows.Count, "A").End(xlUp).Row</code></td><td>The last used row in column A (like <kbd>Ctrl</kbd>+<kbd>↑</kbd> from the bottom)</td></tr>
+        <tr><td><code>' a comment</code></td><td>A note for humans; VBA ignores it</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Three useful macros</h2>
+<h3>1. Add VAT to every row, however many there are</h3>
+<xl-grid caption="Before running the macro: net amounts in column B. The macro fills C (VAT) and D (gross) down to the last row.">
+Item | Net (KES) | VAT (KES) | Gross (KES)
+Angle iron 40×40 | 8,700 | [y] | [y]
+Flat bar 25×5 | 3,800 | [y] | [y]
+Welding rods | 2,100 | [y] | [y]
+Labour | 6,000 | [y] | [y]
+</xl-grid>
+<pre><code>Sub AddVAT()
+    Const VAT_RATE As Double = 0.16
+    Dim r As Long, lastRow As Long
+    lastRow = Cells(Rows.Count, "A").End(xlUp).Row   ' last row with an item
+    For r = 2 To lastRow
+        Cells(r, "C").Value = Round(Cells(r, "B").Value * VAT_RATE, 2)
+        Cells(r, "D").Value = Cells(r, "B").Value + Cells(r, "C").Value
+    Next r
+    MsgBox "VAT added to " &amp; (lastRow - 1) &amp; " rows."
+End Sub</code></pre>
+<p>Results: 1,392 / 10,092, 608 / 4,408, 336 / 2,436 and 960 / 6,960. (A formula would do this job too; the point here is the loop, which you can use for anything.)</p>
+
+<h3>2. Save the quote as a PDF named with the customer and date</h3>
+<pre><code>Sub SaveQuotePDF()
+    Dim fileName As String
+    fileName = ThisWorkbook.Path &amp; Application.PathSeparator &amp; _
+               "Quote " &amp; Range("B3").Value &amp; " " &amp; Format(Date, "yyyy-mm-dd") &amp; ".pdf"
+    ActiveSheet.ExportAsFixedFormat Type:=xlTypePDF, Filename:=fileName
+    MsgBox "Saved: " &amp; fileName
+End Sub</code></pre>
+<p>B3 holds the customer name. The <code> _</code> at the end of a line continues the statement on the next line. The workbook must be saved first, so that <code>ThisWorkbook.Path</code> is a real folder.</p>
+
+<h3>3. Clear the input cells for a new job</h3>
+<pre><code>Sub ClearInputs()
+    If MsgBox("Clear all inputs?", vbYesNo) = vbNo Then Exit Sub
+    Range("B2:B6").ClearContents
+    Range("B2").Select
+End Sub</code></pre>
+
+<div class="warn">
+    <p class="box-title">Watch out: no Undo after a macro</p>
+    <p><kbd>Ctrl</kbd>+<kbd>Z</kbd> cannot undo what a macro did. Save before running a new macro, and test it on a copy of your data.</p>
+</div>
+
+<h2>Debugging</h2>
+<ul>
+    <li>In the editor, click inside a macro and press <kbd>F8</kbd> to run it <strong>one line at a time</strong>. Arrange the windows so you can watch Excel change as you step.</li>
+    <li>Hover over a variable while stepping to see its value.</li>
+    <li>Press <kbd>F9</kbd> on a line to set a <strong>breakpoint</strong>: <kbd>F5</kbd> runs until it gets there.</li>
+    <li>When an error box appears, click <span class="ui">Debug</span>: the line that failed is highlighted in yellow.</li>
+</ul>
+
+<h2>Macro security</h2>
+<ul>
+    <li>Macros can do harmful things, so Excel disables them by default and shows a yellow bar <em>"Macros have been disabled"</em> with an <span class="ui">Enable Content</span> button. Only enable macros in files you trust.</li>
+    <li>Files downloaded from the internet or email attachments have their macros <strong>blocked</strong> completely. If you trust such a file: close it, right-click it in File Explorer › <span class="ui">Properties</span> › tick <span class="ui">Unblock</span> › OK. Or keep your own macro files in a <strong>Trusted Location</strong> (<span class="ui">File › Options › Trust Center › Trust Center Settings › Trusted Locations</span>).</li>
+    <li>Excel for the web can't run VBA. Its alternative is <em>Office Scripts</em> (<span class="ui">Automate</span> tab), available with business Microsoft 365 accounts.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L27</em> sheet of the practice workbook, then save the file as .xlsm.</p>
+    <ol>
+        <li>Turn on the Developer tab and record FormatHeadings with relative references.</li>
+        <li>Type the AddVAT macro into a new module and run it. Add a fifth row and run it again.</li>
+        <li>Add a button that runs AddVAT.</li>
+        <li>Change the macro so it also writes the totals of columns B, C and D two rows under the last item, in bold.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 4: add these lines before <code>MsgBox</code>:</p>
+<pre><code>    Cells(lastRow + 2, "A").Value = "Total"
+    Cells(lastRow + 2, "B").Formula = "=SUM(B2:B" &amp; lastRow &amp; ")"
+    Cells(lastRow + 2, "C").Formula = "=SUM(C2:C" &amp; lastRow &amp; ")"
+    Cells(lastRow + 2, "D").Formula = "=SUM(D2:D" &amp; lastRow &amp; ")"
+    Rows(lastRow + 2).Font.Bold = True</code></pre>
+        <p>With the four rows above, the totals are 20,600, 3,296 and 23,896. Note: running the macro a second time would treat the total row as data, because it is now the last row in column A. That's a good puzzle to solve: for example, clear the old total row first, or stop the loop at the first empty cell.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Which file type do you need to keep macros?</summary><p>.xlsm (Excel Macro-Enabled Workbook).</p></details>
+    <details><summary>Which shortcut opens the VBA editor?</summary><p><kbd>Alt</kbd>+<kbd>F11</kbd>.</p></details>
+    <details><summary>How do you run a macro one line at a time?</summary><p>Click inside it in the VBA editor and press <kbd>F8</kbd> repeatedly.</p></details>
+</div>

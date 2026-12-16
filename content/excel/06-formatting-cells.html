@@ -1,0 +1,135 @@
+<!--{
+  "title": "Formatting cells and numbers",
+  "summary": "Make sheets clear and professional: fonts, colours, borders, alignment, wrap text, number formats for KES, percentages, dates and units, and Format Painter.",
+  "module": 1
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Fonts, fill colours and borders</li>
+        <li>Alignment, wrap text and a safer alternative to Merge &amp; Center</li>
+        <li>Number formats: thousands separators, currency, percentages, dates</li>
+        <li>Custom formats such as <code>KES 1,200</code> and <code>25.00 mm</code></li>
+        <li>Why a cell can <em>show</em> one number but <em>hold</em> another</li>
+        <li>Format Painter and Cell Styles</li>
+    </ul>
+</div>
+
+<h2>Font, fill and borders</h2>
+<p>The <span class="ui">Home</span> tab has everything in the <strong>Font</strong> group:</p>
+<ul>
+    <li><strong>Bold</strong> <kbd>Ctrl</kbd>+<kbd>B</kbd>, <em>italic</em> <kbd>Ctrl</kbd>+<kbd>I</kbd>, underline <kbd>Ctrl</kbd>+<kbd>U</kbd>.</li>
+    <li>Font size, font colour (the A with a coloured bar) and <strong>fill colour</strong> (the paint bucket) for the cell background.</li>
+    <li><strong>Borders</strong>: click the small arrow next to the border button. <em>All Borders</em> draws a grid, <em>Thick Outside Borders</em> frames a block, <em>Bottom Double Border</em> is the accountant's line under a total.</li>
+</ul>
+<p>The light grey gridlines you see on screen do <strong>not</strong> print. If you want lines on paper, add borders.</p>
+
+<div class="tip">
+    <p class="box-title">Tip: less is more</p>
+    <p>A professional sheet uses one font, one or two colours and plenty of white space. Bold headings, a light fill on the heading row and a line above the total are usually enough.</p>
+</div>
+
+<h2>Alignment</h2>
+<ul>
+    <li><strong>Left, Center, Right</strong> and <strong>Top, Middle, Bottom</strong> buttons in the <em>Alignment</em> group. Keep numbers right-aligned so the digits line up.</li>
+    <li><strong>Wrap Text</strong>: long text flows onto several lines inside the cell instead of spilling into the next cell. The row grows taller.</li>
+    <li><strong>Increase Indent</strong>: moves text in a little, useful for sub-items in a list.</li>
+    <li><strong>Orientation</strong>: angled or vertical text, for narrow heading columns.</li>
+</ul>
+
+<h3>Merge &amp; Center, and a better option</h3>
+<p><span class="ui">Merge &amp; Center</span> joins several cells into one big cell, often used for a title over a table. It looks nice but causes problems: you can't select a single column through merged cells, sorting and copying fail, and formulas get confused.</p>
+<p>The better option is <strong>Center Across Selection</strong>. It looks exactly the same but keeps the cells separate:</p>
+<ol class="steps">
+    <li>Type the title in the first cell (for example A1) and select it together with the cells it should stretch over (A1:F1).</li>
+    <li>Press <kbd>Ctrl</kbd>+<kbd>1</kbd> to open <strong>Format Cells</strong> and click the <span class="ui">Alignment</span> tab.</li>
+    <li>Under <strong>Horizontal</strong>, choose <span class="ui">Center Across Selection</span> and click OK.</li>
+</ol>
+
+<h2>Number formats</h2>
+<p>A number format changes how a number <strong>looks</strong>, never what it <strong>is</strong>. The <span class="ui">Home › Number</span> group has a drop-down with the common formats, plus quick buttons:</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Format</th><th>12500.456 looks like</th><th>Use for</th></tr></thead>
+    <tbody>
+        <tr><td>General</td><td>12500.456</td><td>The default: Excel shows what you typed.</td></tr>
+        <tr><td>Number, 2 decimals, with separator</td><td>12,500.46</td><td>Quantities and measurements. Shortcut <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>.</td></tr>
+        <tr><td>Comma Style (the <strong>,</strong> button)</td><td>12,500.46</td><td>Money in reports.</td></tr>
+        <tr><td>Currency / Accounting</td><td>Ksh 12,500.46</td><td>Money. The symbol comes from your computer's region settings (choose KES or Ksh in Format Cells). Accounting lines up the symbols.</td></tr>
+        <tr><td>Percentage (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>5</kbd>)</td><td>1250046%</td><td>Rates like 16%. See the warning below.</td></tr>
+        <tr><td>Short Date</td><td>22/03/1934</td><td>Dates (12500 is a date number, explained in lesson 13).</td></tr>
+        <tr><td>Text</td><td>12500.456</td><td>Codes and phone numbers that must not change.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="warn">
+    <p class="box-title">Watch out: percentages</p>
+    <p>16% <strong>is</strong> 0.16. If a cell already contains 16 and you click the % button, you get 1600%. Either type <code>16%</code> directly (Excel stores 0.16 and formats it as a percentage), or type 0.16 and then click %.</p>
+</div>
+
+<h3>Display versus value</h3>
+<p>The <strong>Increase Decimal</strong> and <strong>Decrease Decimal</strong> buttons only change how many decimals you <em>see</em>. Look at this:</p>
+
+<xl-grid practice="no" caption="B2 shows 2.5 because it is formatted with one decimal, but the formula bar shows the real value 2.456. Calculations always use the real value.">
+Measured value | Shown with 1 decimal
+2.456 | !2.5
+</xl-grid>
+
+<p>So if a sheet shows 2.5 + 2.5 = 5.0 but the real values are 2.456 + 2.456, the total will show 4.9. That's not a mistake by Excel. If you need the stored value itself rounded, use the <code>ROUND</code> function (lesson 9).</p>
+
+<h2>Custom number formats</h2>
+<p>Custom formats let you add units or text while keeping the cell a real number you can calculate with. Select the cells, press <kbd>Ctrl</kbd>+<kbd>1</kbd>, choose <span class="ui">Number › Custom</span> and type a code in the <strong>Type</strong> box:</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Type this code</th><th>1250 becomes</th><th>Notes</th></tr></thead>
+    <tbody>
+        <tr><td><code>"KES "#,##0</code></td><td>KES 1,250</td><td>Text goes inside double quotes.</td></tr>
+        <tr><td><code>#,##0.00</code></td><td>1,250.00</td><td><code>0</code> always shows a digit, <code>#</code> only if needed.</td></tr>
+        <tr><td><code>0.00" mm"</code></td><td>1250.00 mm</td><td>Units for measurements.</td></tr>
+        <tr><td><code>#,##0" pcs"</code></td><td>1,250 pcs</td><td>Quantities.</td></tr>
+        <tr><td><code>0000</code></td><td>1250 (and 42 becomes 0042)</td><td>Fixed-length codes with leading zeros.</td></tr>
+        <tr><td><code>#,##0,"k"</code></td><td>1k</td><td>Thousands: each comma at the end divides by 1,000 for display.</td></tr>
+    </tbody>
+</table>
+</div>
+<p>The cell still contains the number 1250, so formulas work normally. If you typed "1250 mm" as text instead, you could not calculate with it.</p>
+
+<h2>Format Painter and Cell Styles</h2>
+<ul>
+    <li><strong>Format Painter</strong> (the paintbrush on the Home tab) copies formatting. Click a nicely formatted cell, click Format Painter, then click or drag over the target cells. <strong>Double-click</strong> the paintbrush to paint many places; press <kbd>Esc</kbd> when done.</li>
+    <li><strong>Cell Styles</strong> (<span class="ui">Home › Cell Styles</span>) are ready-made looks: <em>Heading 1</em>, <em>Total</em>, <em>Input</em>, <em>Calculation</em>, <em>Good</em>, <em>Bad</em>. Using the <em>Input</em> style for cells people should type into is a good habit.</li>
+    <li><strong>Clear formats</strong>: <span class="ui">Home › Clear › Clear Formats</span> removes all formatting but keeps the contents.</li>
+</ul>
+
+<xl-grid caption="A quote with formats: bold headings with a fill, units in custom formats, KES amounts with a thousands separator and a bold total.">
+Item | Qty | Unit price | Amount
+Square tube 40×40×2 | 4 pcs | KES 2,350 | KES 9,400
+Flat bar 25×5 | 10 pcs | KES 380 | KES 3,800
+Sheet 1.5 mm | 2 pcs | KES 6,800 | KES 13,600
+**Total** |  |  | **KES 26,800**
+</xl-grid>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Type the quote above with plain numbers (4, 2350, 9400 …), no units or KES.</li>
+        <li>Make row 1 bold with a light fill, and add a thin border under it.</li>
+        <li>Give the Qty column the custom format <code>0" pcs"</code> and the price columns <code>"KES "#,##0</code>.</li>
+        <li>Add a title <strong>Quotation</strong> in a new top row, centred across A to D <em>without</em> merging.</li>
+        <li>Put a top border and a double bottom border on the total.</li>
+        <li>In a spare cell type <code>16%</code>. Then in another, type <code>16</code> and click the % button. Compare.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 3: select B2:B4, <kbd>Ctrl</kbd>+<kbd>1</kbd> › Custom › type <code>0" pcs"</code>. Then select C2:D5 and use <code>"KES "#,##0</code>. Step 4: insert a row above row 1, type <em>Quotation</em> in A1, select A1:D1, <kbd>Ctrl</kbd>+<kbd>1</kbd> › Alignment › Horizontal: Center Across Selection. Step 6: typing <code>16%</code> gives 16% (stored as 0.16). Typing 16 and clicking % gives 1600%.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Does Decrease Decimal change the value used in calculations?</summary><p>No. It only changes how the number looks. Use ROUND to change the stored value.</p></details>
+    <details><summary>Why is Center Across Selection better than Merge &amp; Center?</summary><p>It looks the same but keeps the cells separate, so selecting, sorting, copying and formulas keep working.</p></details>
+    <details><summary>What custom format shows 2.5 as 2.50 mm?</summary><p><code>0.00" mm"</code></p></details>
+    <details><summary>Which shortcut opens the Format Cells dialog?</summary><p><kbd>Ctrl</kbd>+<kbd>1</kbd>.</p></details>
+</div>

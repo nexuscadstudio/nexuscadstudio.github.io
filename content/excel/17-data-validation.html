@@ -1,0 +1,117 @@
+<!--{
+  "title": "Drop-down lists and data validation",
+  "summary": "Stop mistakes before they happen: drop-down lists, number and date limits, input messages, error alerts, dependent drop-downs and protecting a sheet.",
+  "module": 3
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Making a drop-down list from typed items or a range</li>
+        <li>Limiting entries: whole numbers, decimals, dates, text length</li>
+        <li>Input messages and error alerts</li>
+        <li>Custom rules with formulas (no duplicates)</li>
+        <li>Dependent drop-downs</li>
+        <li>Protecting a sheet so people can only type in the input cells</li>
+    </ul>
+</div>
+
+<h2>Why validate?</h2>
+<p>Every report is only as good as the data typed into it. If one person types "Steel", another "steel " and a third "MS", your COUNTIF and PivotTables go wrong. Data validation controls <em>what</em> can be typed into a cell. It is set up in <span class="ui">Data › Data Validation</span>.</p>
+
+<h2>A drop-down list</h2>
+<xl-grid caption="A job entry form. The yellow cells are inputs; B3 has a drop-down list of materials taken from the list in E2:E5.">
+Job entry |  |  | | Materials
+Customer | [y]Wanjiru | | | Steel
+Material | [y]!Stainless | | | Stainless
+Quantity | [y]4 | | | Aluminium
+Delivery date | [y]22-Jan-2027 | | | Galvanised
+</xl-grid>
+<ol class="steps">
+    <li>Type the list of allowed values somewhere, for example E2:E5 (or on a separate <em>Lists</em> sheet, which is tidier).</li>
+    <li>Select the input cell(s), here B3.</li>
+    <li><span class="ui">Data › Data Validation</span>. On the <strong>Settings</strong> tab, under Allow choose <span class="ui">List</span>.</li>
+    <li>Click in <strong>Source</strong> and select E2:E5. Excel writes <code>=$E$2:$E$5</code>.</li>
+    <li>Click OK. Click B3: a small arrow appears. Pick a value from the list, or type it; anything else is refused.</li>
+</ol>
+<p>For a short list that never changes you can type it straight into Source, separated by commas: <code>Pending,In progress,Done</code>.</p>
+
+<div class="tip">
+    <p class="box-title">Tip: lists that grow</p>
+    <p>Make the list a Table (<kbd>Ctrl</kbd>+<kbd>T</kbd>), say <code>tblMaterials</code>. Then use <code>=INDIRECT("tblMaterials[Material]")</code> as the Source. New materials added to the Table appear in the drop-down automatically. In Microsoft 365 you can also point at a spilled list like <code>=$G$2#</code> (lesson 23).</p>
+</div>
+
+<h2>Limits on numbers, dates and text</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Allow</th><th>Example setting</th><th>Stops</th></tr></thead>
+    <tbody>
+        <tr><td>Whole number</td><td>between 1 and 500</td><td>Quantities like 2.5, 0, −3 or 5000</td></tr>
+        <tr><td>Decimal</td><td>between 0.5 and 25</td><td>Impossible plate thicknesses</td></tr>
+        <tr><td>Date</td><td>greater than or equal to <code>=TODAY()</code></td><td>Delivery dates in the past</td></tr>
+        <tr><td>Text length</td><td>equal to 11</td><td>Part numbers of the wrong length</td></tr>
+        <tr><td>Custom</td><td>a formula, see below</td><td>Anything you can describe with a formula</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>Input message and error alert</h3>
+<ul>
+    <li><strong>Input Message</strong> tab: a yellow note that appears when the cell is selected, like "Enter the quantity in pieces, 1 to 500". Kinder than an error.</li>
+    <li><strong>Error Alert</strong> tab: what happens on a wrong entry. <em>Stop</em> refuses it. <em>Warning</em> asks "Continue?". <em>Information</em> only informs. Write a helpful message, not just "Invalid".</li>
+</ul>
+
+<h3>Custom rules with a formula</h3>
+<p>Choose Allow: <span class="ui">Custom</span> and type a formula that is TRUE for good entries. Write it for the first selected cell:</p>
+<ul>
+    <li>No duplicate part numbers in A2:A500: <code>=COUNTIF($A$2:$A$500, A2)=1</code></li>
+    <li>Part numbers must start with "BRK-": <code>=LEFT(A2,4)="BRK-"</code></li>
+    <li>A discount only for trade customers: <code>=OR(C2=0, B2="Trade")</code></li>
+</ul>
+
+<div class="warn">
+    <p class="box-title">Watch out: validation is not a wall</p>
+    <p>Validation only checks what is <em>typed</em>. Pasting over a cell removes its validation, and old bad data stays. To find existing wrong entries, use <span class="ui">Data › Data Validation › Circle Invalid Data</span>: Excel draws red circles around them.</p>
+</div>
+
+<h2>Dependent drop-downs</h2>
+<p>The second list depends on the first: choose <em>Square tube</em> as the category, and the size list shows only tube sizes.</p>
+<ol class="steps">
+    <li>On a Lists sheet, put each category's items in a column with the category name as heading: <em>Square_tube</em> (25×25, 40×40, 50×50) and <em>Angle</em> (30×30, 40×40, 50×50).</li>
+    <li>Select each list of items (without heading) and name it exactly like its heading: type the name in the Name Box and press <kbd>Enter</kbd>. (Names can't contain spaces, hence the underscore.)</li>
+    <li>Category cell B2: a normal list with the source <code>Square_tube,Angle</code>.</li>
+    <li>Size cell C2: a list with the source <code>=INDIRECT(B2)</code>. INDIRECT turns the text in B2 into a reference to the range with that name.</li>
+</ol>
+<p>If the categories have spaces, you can keep spaces on the sheet and use <code>=INDIRECT(SUBSTITUTE(B2," ","_"))</code>.</p>
+
+<h2>Protecting a sheet</h2>
+<p>To let people fill in only the yellow input cells:</p>
+<ol class="steps">
+    <li>Select the input cells, press <kbd>Ctrl</kbd>+<kbd>1</kbd>, go to the <strong>Protection</strong> tab and <strong>untick Locked</strong>. (All cells are locked by default, but locking only works once the sheet is protected.)</li>
+    <li><span class="ui">Review › Protect Sheet</span>. Optionally type a password. Tick what users may still do, for example "Use AutoFilter".</li>
+    <li>Click OK. Now only the unlocked cells can be changed. Formulas are safe from accidental damage.</li>
+</ol>
+<p>Sheet protection prevents accidents, it is not real security: the passwords are weak. For confidential files, use the workbook password from lesson 5.</p>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L17</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Give B3 a drop-down list of the materials in E2:E5.</li>
+        <li>Allow only whole numbers from 1 to 500 in B4, with an input message and a Stop alert.</li>
+        <li>Allow only dates from today onwards in B5.</li>
+        <li>Unlock B2:B5 and protect the sheet. Try typing in A2 and in B4.</li>
+        <li>Add "Brass" to the materials list. Does it appear in the drop-down? How could you make it appear automatically?</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 4: A2 is locked, so Excel refuses the change. B4 accepts 1 to 500 only.</p>
+        <p>Step 5: if you type Brass in E6, it does <em>not</em> appear, because the source is fixed to E2:E5. Either change the source to <code>=$E$2:$E$6</code>, or make the list a Table and use INDIRECT with the Table column as shown in the tip. (Unprotect the sheet first: Review › Unprotect Sheet.)</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Where do you set up a drop-down list?</summary><p>Data › Data Validation › Allow: List.</p></details>
+    <details><summary>How can you find wrong entries that were there before you added validation?</summary><p>Data › Data Validation › Circle Invalid Data.</p></details>
+    <details><summary>Why does protecting a sheet lock every cell unless you change something first?</summary><p>All cells have the Locked setting on by default. Untick Locked (Ctrl+1 › Protection) for the input cells before protecting the sheet.</p></details>
+</div>

@@ -1,0 +1,122 @@
+<!--{
+  "title": "Final project: a workshop quotation workbook",
+  "summary": "Build a complete, reusable workbook from scratch: price list, BOM with automatic buying quantities, a quote with VAT and markup, Goal Seek for a target price, and a PDF for the customer.",
+  "module": 6
+}-->
+<div class="goals">
+    <p class="box-title">In this project</p>
+    <ul>
+        <li>Plan and build a multi-sheet workbook on your own</li>
+        <li>Use Tables, XLOOKUP, LET, ROUNDUP, SUM and absolute references together</li>
+        <li>Protect the formulas, add drop-downs and conditional formatting</li>
+        <li>Use Goal Seek on a real business question</li>
+        <li>Print a professional quote to PDF</li>
+        <li>Check your numbers against the expected results</li>
+    </ul>
+</div>
+
+<h2>The brief</h2>
+<p>A workshop builds a steel <strong>tool trolley</strong> for a customer. You'll build a workbook that turns a bill of materials into a priced quotation. The point is that it is <em>reusable</em>: for the next job, you only change the BOM and the inputs, and everything else follows.</p>
+<p>Work through the parts in order. Each part says which lessons it uses, so you can look back. The practice workbook has the starting data on the sheets <em>L29 Prices</em>, <em>L29 BOM</em> and <em>L29 Quote</em>, but try building the layout yourself first.</p>
+
+<h2>Part 1: the price list (lessons 4, 6, 14)</h2>
+<ol class="steps">
+    <li>Rename a sheet <strong>Prices</strong> and type the list below.</li>
+    <li>Make it a Table named <code>tblPrices</code>. Format prices with a thousands separator.</li>
+    <li>Bar stock is sold in 6 m lengths; sheets and hardware are sold per piece, so their bar length is left empty.</li>
+</ol>
+<xl-grid sheet="Prices" table="tblPrices" caption="The price list, a Table named tblPrices.">
+Code | Description | Unit | Bar length (m) | Price (KES)
+SHS-25 | Square tube 25×25×1.5 | length | 6 | 1,150
+ANG-40 | Angle 40×40×4 | length | 6 | 1,450
+PL-1.5 | Sheet 1.5 mm (8×4 ft) | sheet |  | 6,800
+CAST-100 | Castor wheel 100 mm | each |  | 950
+BLT-M8 | Bolt M8×25 with nut | each |  | 25
+</xl-grid>
+
+<h2>Part 2: the BOM with automatic buying quantities (lessons 9, 19, 24)</h2>
+<p>The designer's BOM (from SolidWorks, lesson 28) says how much material the trolley <em>needs</em>: 14.4 m of square tube, 4.2 m of angle, one sheet, four castors and 16 bolts. The workshop must <em>buy</em> whole bar lengths.</p>
+<ol class="steps">
+    <li>On a sheet named <strong>BOM</strong>, type the Code and Needed columns, and make it a Table named <code>tblBOM</code>.</li>
+    <li><strong>Description</strong>: XLOOKUP from the price list.</li>
+    <li><strong>Buy qty</strong>: if the item has a bar length, round up Needed ÷ bar length; otherwise buy what is needed. Use LET so the lookup is written once. (Older Excel: use an IF with two VLOOKUPs.)</li>
+    <li><strong>Unit price</strong> and <strong>Cost</strong>.</li>
+</ol>
+<xl-grid sheet="BOM" table="tblBOM" caption="The BOM. Only Code and Needed are typed; everything else is calculated. Use Show formulas to see them.">
+Code | Description | Needed | Buy qty | Unit price | Cost
+SHS-25 | !=XLOOKUP([@Code],tblPrices[Code],tblPrices[Description]) → Square tube 25×25×1.5 | 14.4 | =LET(bar,XLOOKUP([@Code],tblPrices[Code],tblPrices[Bar length (m)]),IF(bar=0,[@Needed],ROUNDUP([@Needed]/bar,0))) → 3 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Price (KES)]) → 1,150 | =[@[Buy qty]]*[@[Unit price]] → 3,450
+ANG-40 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Description]) → Angle 40×40×4 | 4.2 | =LET(bar,XLOOKUP([@Code],tblPrices[Code],tblPrices[Bar length (m)]),IF(bar=0,[@Needed],ROUNDUP([@Needed]/bar,0))) → 1 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Price (KES)]) → 1,450 | =[@[Buy qty]]*[@[Unit price]] → 1,450
+PL-1.5 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Description]) → Sheet 1.5 mm (8×4 ft) | 1 | =LET(bar,XLOOKUP([@Code],tblPrices[Code],tblPrices[Bar length (m)]),IF(bar=0,[@Needed],ROUNDUP([@Needed]/bar,0))) → 1 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Price (KES)]) → 6,800 | =[@[Buy qty]]*[@[Unit price]] → 6,800
+CAST-100 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Description]) → Castor wheel 100 mm | 4 | =LET(bar,XLOOKUP([@Code],tblPrices[Code],tblPrices[Bar length (m)]),IF(bar=0,[@Needed],ROUNDUP([@Needed]/bar,0))) → 4 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Price (KES)]) → 950 | =[@[Buy qty]]*[@[Unit price]] → 3,800
+BLT-M8 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Description]) → Bolt M8×25 with nut | 16 | =LET(bar,XLOOKUP([@Code],tblPrices[Code],tblPrices[Bar length (m)]),IF(bar=0,[@Needed],ROUNDUP([@Needed]/bar,0))) → 16 | =XLOOKUP([@Code],tblPrices[Code],tblPrices[Price (KES)]) → 25 | =[@[Buy qty]]*[@[Unit price]] → 400
+</xl-grid>
+<p>Why <code>bar=0</code>? When XLOOKUP returns an empty cell, the result is 0, not empty text. 14.4 m of tube is 2.4 bars, so the workshop buys 3.</p>
+
+<h2>Part 3: the quote (lessons 7, 8, 13, 17)</h2>
+<ol class="steps">
+    <li>On a sheet named <strong>Quote</strong>, build the layout below. Yellow cells are inputs; everything else is a formula.</li>
+    <li>Materials comes from the BOM Table: <code>=SUM(tblBOM[Cost])</code>.</li>
+    <li>Give B1 a drop-down list of customers (data validation). If you like, add a quote date (<kbd>Ctrl</kbd>+<kbd>;</kbd>) and a "valid until" date (<code>=date+30</code>) to the right of the item, in D1:E2, so the formulas below keep their addresses.</li>
+    <li>Format money with no decimals except VAT and the total, which show cents.</li>
+</ol>
+<xl-grid sheet="Quote" nohead caption="The quote. Change any yellow input and the total updates.">
+Quote for | [y]Baraka Builders
+Item | [y]Tool trolley
+-
+Materials | =SUM(tblBOM[Cost]) → 15,900
+Consumables (5% of materials) | =B4*5% → 795
+Labour hours | [y]10
+Labour rate (KES/h) | [y]600
+Labour | =B6*B7 → 6,000
+Subtotal | =B4+B5+B8 → 22,695
+Markup | [y]20%
+Price before VAT | =B9*(1+B10) → 27,234
+VAT 16% | =B11*16% → 4,357.44
+**Total (KES)** | !=B11+B12 → **31,591.44**
+</xl-grid>
+
+<h2>Part 4: protect, check and polish (lessons 6, 16, 17, 18)</h2>
+<ul>
+    <li>Conditional formatting on the BOM: highlight any row whose Unit price is 0 or an error (a code missing from the price list). Formula rule: <code>=OR(ISERROR($E2), $E2=0)</code>.</li>
+    <li>Add a check cell on the Quote: <code>=IF(ABS(B4-SUMPRODUCT(tblBOM[Buy qty],tblBOM[Unit price]))&lt;0.01,"OK","Check BOM")</code>.</li>
+    <li>Unlock only the yellow input cells and protect the Quote sheet.</li>
+    <li>Set up the page: A4 portrait, fit to one page, your workshop name in the header, "Prices valid for 30 days" in the footer.</li>
+    <li>Export the Quote sheet to PDF.</li>
+</ul>
+
+<h2>Part 5: business questions (lesson 22)</h2>
+<ol class="steps">
+    <li>The customer says their budget is <strong>KES 33,000 including VAT</strong>. Use Goal Seek: set B13 to 33000 by changing B10. What markup can you afford?</li>
+    <li>The supplier raises the price of square tube to 1,300 per length. Change it in the price list only. What is the new total (at 20% markup)?</li>
+    <li>The customer wants six castors. What changes?</li>
+</ol>
+
+<h2>Part 6 (optional): automation and a dashboard (lessons 20, 26, 27)</h2>
+<ul>
+    <li>Add a <strong>Jobs</strong> sheet where each finished quote is logged in a Table (date, customer, item, total, status). Record or write a macro that copies the quote's key numbers into a new row and saves the PDF (lesson 27).</li>
+    <li>Build a small dashboard from the Jobs Table: total quoted this month, number of open quotes, and a chart of quoted value by customer.</li>
+</ul>
+
+<h2>Check your results</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Check</th><th>Expected</th></tr></thead>
+    <tbody>
+        <tr><td>Square tube to buy</td><td>3 lengths, KES 3,450</td></tr>
+        <tr><td>Materials</td><td>KES 15,900</td></tr>
+        <tr><td>Subtotal</td><td>KES 22,695</td></tr>
+        <tr><td>Total at 20% markup</td><td>KES 31,591.44</td></tr>
+    </tbody>
+</table>
+</div>
+<details class="answer">
+    <summary>Show the answers to Part 5</summary>
+    <p>1. Markup = <strong>25.35%</strong> gives exactly 33,000.00. (In practice you'd round it, say 25%, which gives 32,907.75.)</p>
+    <p>2. The tube costs 3 × 1,300 = 3,900, so materials become 16,350, consumables 817.50, subtotal 23,167.50, before VAT 27,801, VAT 4,448.16 and the total <strong>KES 32,249.16</strong>.</p>
+    <p>3. Change Needed for CAST-100 to 6 in the BOM. Materials rise by 2 × 950 = 1,900 to 17,800, and the total (with the original tube price and 20% markup) becomes <strong>KES 34,368.48</strong>.</p>
+</details>
+
+<div class="note">
+    <p class="box-title">Well done!</p>
+    <p>If your numbers match, you have used most of this course in one practical workbook. Make it yours: add your logo, your real prices and a terms-and-conditions block. A tool like this, built by you, is also an excellent thing to show in a job interview.</p>
+</div>

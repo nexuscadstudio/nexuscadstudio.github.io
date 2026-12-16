@@ -1,0 +1,106 @@
+<!--{
+  "title": "Saving, opening and file types",
+  "summary": "Save safely with AutoSave and AutoRecover, choose the right file type (.xlsx, .xlsm, .csv, PDF), open CSV files without damage and use templates.",
+  "module": 1
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Save, Save As and good file names</li>
+        <li>AutoSave, AutoRecover and version history: never lose your work</li>
+        <li>Which file type to use: .xlsx, .xlsm, .xls, .csv, .xltx or PDF</li>
+        <li>Opening CSV files without losing zeros or mixing up dates</li>
+        <li>Templates and password protection</li>
+    </ul>
+</div>
+
+<h2>Save and Save As</h2>
+<ul>
+    <li><kbd>Ctrl</kbd>+<kbd>S</kbd> saves. The first time, Excel asks for a place and a name.</li>
+    <li><kbd>F12</kbd> (or <span class="ui">File › Save As</span>) saves a <em>copy</em> under a new name, place or file type. The original stays as it was.</li>
+    <li>Save often. Get into the habit of pressing <kbd>Ctrl</kbd>+<kbd>S</kbd> every few minutes, without thinking.</li>
+</ul>
+
+<h3>Good file names</h3>
+<p>Names like <em>Book1</em> or <em>final final 2</em> cause trouble later. A name should say <strong>what</strong> it is and <strong>which version</strong>:</p>
+<ul>
+    <li><code>2027-01-15 Quote - Sliding gate - Baraka Builders.xlsx</code></li>
+    <li><code>BOM - Tool trolley - rev B.xlsx</code></li>
+</ul>
+<p>Writing dates as year-month-day (2027-01-15) makes files sort in date order in any folder.</p>
+
+<h2>Never lose your work</h2>
+<ul>
+    <li><strong>AutoSave</strong> (top-left switch) saves every change instantly, but only for files stored in OneDrive or SharePoint. It is on by default for those files.</li>
+    <li><strong>AutoRecover</strong> saves a backup copy every few minutes for files on your computer. If Excel or the computer crashes, Excel offers the recovered file next time it opens. Check the setting in <span class="ui">File › Options › Save</span>: "Save AutoRecover information every <strong>5</strong> minutes" is a good choice.</li>
+    <li><strong>Version history</strong>: for OneDrive files, <span class="ui">File › Info › Version History</span> lets you open or restore an older version. A lifesaver when someone overwrites a sheet.</li>
+</ul>
+
+<div class="warn">
+    <p class="box-title">Watch out with AutoSave</p>
+    <p>With AutoSave on, every change is saved at once, including mistakes. If you want to experiment with a file, first make a copy with <span class="ui">File › Save a Copy</span>, then work on the copy.</p>
+</div>
+
+<h2>File types</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Type</th><th>What it is</th><th>Use it when</th></tr></thead>
+    <tbody>
+        <tr><td><code>.xlsx</code></td><td>The normal Excel workbook</td><td>Almost always. Keeps all sheets, formulas, formatting and charts.</td></tr>
+        <tr><td><code>.xlsm</code></td><td>Workbook <em>with macros</em></td><td>Only when the file contains VBA macros (lesson 27). An .xlsx file cannot store macros.</td></tr>
+        <tr><td><code>.xls</code></td><td>Old format (Excel 97–2003)</td><td>Only for very old software. Limited to 65,536 rows.</td></tr>
+        <tr><td><code>.csv</code></td><td>Comma-separated values: plain text</td><td>Moving data between programs (accounting software, databases, machines, SolidWorks). Keeps <strong>only values of one sheet</strong>: no formulas, formatting or other sheets.</td></tr>
+        <tr><td><code>.xltx</code></td><td>Template</td><td>A starting file you reuse, like a quote layout. Opening it creates a new copy.</td></tr>
+        <tr><td><code>.pdf</code></td><td>Fixed document</td><td>Sending a quote or report that must not be changed. <span class="ui">File › Export › Create PDF/XPS</span> or Save As › PDF.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="warn">
+    <p class="box-title">Watch out: saving as CSV</p>
+    <p>If you save a workbook as CSV, Excel warns that some features will be lost. It means it! Only the current sheet's values are saved. Always keep your real work in .xlsx and save a CSV <em>copy</em> when another program needs one.</p>
+</div>
+
+<h2>Opening files</h2>
+<ul>
+    <li><kbd>Ctrl</kbd>+<kbd>O</kbd> opens the Open screen. Recent files are listed first.</li>
+    <li>Hover over a recent file and click the pin icon to keep it at the top of the list.</li>
+    <li>Files from email or the internet open in <strong>Protected View</strong> (a yellow bar). That is a safety feature. Click <span class="ui">Enable Editing</span> only if you trust the file.</li>
+</ul>
+
+<h3>Opening a CSV file safely</h3>
+<p>Double-clicking a CSV lets Excel guess each column, and it can guess wrong: part numbers like <code>0042</code> lose their zeros, codes like <code>3-4</code> become dates, and long numbers turn into <code>1.23457E+11</code>. The safe way is to <strong>import</strong> it:</p>
+<ol class="steps">
+    <li>Open a blank workbook and go to <span class="ui">Data › From Text/CSV</span>.</li>
+    <li>Choose the CSV file. A preview window opens.</li>
+    <li>Check the <strong>Delimiter</strong> (usually Comma) and the preview. If it looks right, click <span class="ui">Load</span>.</li>
+    <li>If a column needs fixing (for example part numbers must stay as text), click <span class="ui">Transform Data</span> instead. You will learn this window, Power Query, in lesson 25.</li>
+</ol>
+
+<h2>Templates</h2>
+<p><span class="ui">File › New</span> shows ready-made templates: budgets, invoices, project planners, Gantt charts. Search for one, click it and click <span class="ui">Create</span>. Studying good templates is a great way to learn layout ideas.</p>
+<p>To make your own template: build the layout once (for example your company quote with logo and formulas, but no customer data), then <span class="ui">File › Save As</span> and choose <strong>Excel Template (*.xltx)</strong>. Each time you open it, you get a fresh untitled copy, so the template itself stays clean.</p>
+
+<h2>Password protection</h2>
+<p><span class="ui">File › Info › Protect Workbook › Encrypt with Password</span> stops anyone opening the file without the password. Write the password down somewhere safe: Microsoft <strong>cannot recover</strong> a lost password, and neither can anyone else. (Protecting a sheet so people can only type in certain cells is a different feature, covered in lesson 17.)</p>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Open your <em>Excel practice</em> file from lesson 1 and use <kbd>F12</kbd> to save a copy named with today's date first, like <code>2027-01-15 Excel practice.xlsx</code>.</li>
+        <li>Check your AutoRecover time in <span class="ui">File › Options › Save</span> and set it to 5 minutes.</li>
+        <li>Save the budget sheet as a PDF.</li>
+        <li>Save a copy of the file as CSV, close it, then open the CSV in Notepad (right-click › Open with › Notepad). What do you see?</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 4: Notepad shows plain lines of text with commas between the values, for example <code>Rent,12000</code>. There are no formulas (the total is just the number), no formatting and no other sheets. That is all a CSV file is, which is why every program can read it.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>You wrote a macro but saved as .xlsx. What happens?</summary><p>The macros are removed. Files with macros must be saved as .xlsm.</p></details>
+    <details><summary>Why import a CSV with Data › From Text/CSV instead of double-clicking it?</summary><p>So you can check and control how each column is read. Double-clicking lets Excel guess, which can strip leading zeros or turn codes into dates.</p></details>
+    <details><summary>What is the difference between AutoSave and AutoRecover?</summary><p>AutoSave saves every change straight into the file (OneDrive/SharePoint files). AutoRecover keeps a backup copy every few minutes in case of a crash.</p></details>
+</div>

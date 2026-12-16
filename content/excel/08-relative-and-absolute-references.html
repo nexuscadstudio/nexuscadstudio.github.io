@@ -1,0 +1,107 @@
+<!--{
+  "title": "Relative and absolute references ($)",
+  "summary": "The single most important idea in Excel formulas: how references change when you copy, and how the $ sign and F4 lock them.",
+  "module": 2
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>What happens to a formula when you copy it</li>
+        <li>Relative references (<code>A1</code>) and absolute references (<code>$A$1</code>)</li>
+        <li>Mixed references (<code>$A1</code> and <code>A$1</code>) for tables</li>
+        <li>The <kbd>F4</kbd> key, your new best friend</li>
+        <li>Referring to cells on other sheets</li>
+    </ul>
+</div>
+
+<h2>Relative references: the default</h2>
+<p>When you copy <code>=B2*C2</code> from D2 down to D3, Excel does not copy it literally. It copies the <em>relationship</em>: "multiply the two cells to my left". So in D3 it becomes <code>=B3*C3</code>. References that move like this are called <strong>relative</strong>. Most of the time this is exactly what you want.</p>
+
+<h2>The problem: one cell that everyone needs</h2>
+<p>Now add VAT at 16%. The rate is in one cell, B1, and every row must use it:</p>
+
+<xl-grid caption="E4 uses $B$1, so when you fill it down, every row still points at the VAT rate in B1.">
+VAT rate | 16%
+-
+Item | Qty | Unit price (KES) | Net | VAT | Gross
+Angle iron 40×40 | 6 | 1,450 | =B4*C4 → 8,700 | !=D4*$B$1 → 1,392 | =D4+E4 → 10,092
+Flat bar 25×5 | 10 | 380 | =B5*C5 → 3,800 | =D5*$B$1 → 608 | =D5+E5 → 4,408
+Welding rods (kg) | 5 | 420 | =B6*C6 → 2,100 | =D6*$B$1 → 336 | =D6+E6 → 2,436
+**Total** |  |  | =SUM(D4:D6) → **14,600** | =SUM(E4:E6) → **2,336** | =SUM(F4:F6) → **16,936**
+</xl-grid>
+
+<p>Suppose you had written <code>=D4*B1</code> in E4 (no dollar signs) and filled it down. In E5 it would become <code>=D5*B2</code>, and B2 is empty, so the VAT would be 0. In E6, <code>=D6*B3</code> would even point at the text "Qty"! The fix is to <strong>lock</strong> the reference to B1.</p>
+
+<h2>Absolute references: the $ sign</h2>
+<p>A dollar sign in front of the column letter locks the column; in front of the row number it locks the row. <code>$B$1</code> locks both, so it never changes when copied. This is an <strong>absolute reference</strong>. (The dollar sign has nothing to do with money; it is just the symbol Excel uses.)</p>
+
+<h3>The F4 key</h3>
+<ol class="steps">
+    <li>Type <code>=D4*B1</code> in E4 but don't press Enter yet. The cursor is right after <code>B1</code>.</li>
+    <li>Press <kbd>F4</kbd>. The reference becomes <code>$B$1</code>.</li>
+    <li>Press <kbd>Enter</kbd>, then fill the formula down. Every row now uses B1.</li>
+</ol>
+<p>Pressing <kbd>F4</kbd> again cycles through the four options:</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Press F4</th><th>Reference</th><th>When copied</th></tr></thead>
+    <tbody>
+        <tr><td>Once</td><td><code>$B$1</code></td><td>Never changes (absolute)</td></tr>
+        <tr><td>Twice</td><td><code>B$1</code></td><td>Row 1 locked, column can change</td></tr>
+        <tr><td>3 times</td><td><code>$B1</code></td><td>Column B locked, row can change</td></tr>
+        <tr><td>4 times</td><td><code>B1</code></td><td>Both change (relative)</td></tr>
+    </tbody>
+</table>
+</div>
+<p>On a laptop, <kbd>F4</kbd> may need <kbd>Fn</kbd>+<kbd>F4</kbd>. On a Mac, use <kbd>⌘</kbd>+<kbd>T</kbd>. You can also simply type the <code>$</code> signs yourself.</p>
+
+<div class="tip">
+    <p class="box-title">Tip: input cells at the top</p>
+    <p>Put values that many formulas share, like the VAT rate, a labour rate, steel density or an exchange rate, in clearly labelled cells at the top or on an <em>Inputs</em> sheet. Refer to them with absolute references. When the rate changes, you change one cell and the whole workbook updates.</p>
+</div>
+
+<h2>Mixed references: building a table</h2>
+<p>Mixed references lock only the row or only the column. They are perfect for a two-way table. Here is a table of plate weights: areas run down column A, thicknesses run across row 1, and one formula fills the whole table.</p>
+
+<xl-grid caption="B2 holds =$A2*B$1/1000*7850. $A keeps every formula looking at column A for the area; $1 keeps it looking at row 1 for the thickness.">
+Area (m²) / Thk (mm) | 2 | 3 | 5 | 6
+0.5 | !=$A2*B$1/1000*7850 → 7.85 | =$A2*C$1/1000*7850 → 11.775 | =$A2*D$1/1000*7850 → 19.625 | =$A2*E$1/1000*7850 → 23.55
+1 | =$A3*B$1/1000*7850 → 15.7 | =$A3*C$1/1000*7850 → 23.55 | =$A3*D$1/1000*7850 → 39.25 | =$A3*E$1/1000*7850 → 47.1
+2 | =$A4*B$1/1000*7850 → 31.4 | =$A4*C$1/1000*7850 → 47.1 | =$A4*D$1/1000*7850 → 78.5 | =$A4*E$1/1000*7850 → 94.2
+</xl-grid>
+
+<ol class="steps">
+    <li>Write <code>=$A2*B$1/1000*7850</code> in B2.</li>
+    <li>Fill it right to E2, then (with B2:E2 still selected) fill down to row 4. Or select B2:E4 and press <kbd>Ctrl</kbd>+<kbd>D</kbd> then <kbd>Ctrl</kbd>+<kbd>R</kbd>.</li>
+    <li>Click a few cells and read their formulas. The column letter after <code>$A</code> never changes, the row after <code>B$</code> never changes.</li>
+</ol>
+<p>A simple way to remember: the <code>$</code> sits in front of the part you want to <strong>freeze</strong>.</p>
+
+<h2>References to other sheets</h2>
+<p>A formula can use cells on another sheet. Start the formula, click the other sheet's tab, click the cell, and press <kbd>Enter</kbd>. Excel writes something like:</p>
+<pre><code>=Prices!D3*B2
+='Price list'!D3*B2</code></pre>
+<p>The sheet name is followed by <code>!</code>. If the name contains spaces, Excel adds single quotes around it. Renaming the sheet later is safe: Excel updates the formulas.</p>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Build the VAT table above (sheet <em>L08</em> in the practice workbook). Fill E4 down using <code>$B$1</code>.</li>
+        <li>Change the VAT rate in B1 to 8%. Check that all VAT and Gross values change.</li>
+        <li>Deliberately write <code>=D4*B1</code> in E4 without $ and fill down. Look at E5 and E6 to see the mistake, then fix it.</li>
+        <li>Build the plate weight table with a single formula. Then add a column for 10 mm thickness in F.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: at 8% the VAT column shows 696, 304 and 168 (total 1,168) and the gross total becomes 15,768.</p>
+        <p>Step 3: E5 becomes <code>=D5*B2</code>, and B2 is empty, so the VAT shows 0. E6 becomes <code>=D6*B3</code>, and B3 holds the heading "Qty", so it shows <code>#VALUE!</code> (you can't multiply by text).</p>
+        <p>Step 4: type 10 in F1, then fill the formula from E2:E4 right into F2:F4. The results are 39.25, 78.5 and 157 kg.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>You copy =A1*$C$1 from B1 to B2. What is the formula in B2?</summary><p><code>=A2*$C$1</code>. A1 is relative and moves down; $C$1 is absolute and stays.</p></details>
+    <details><summary>Which reference keeps the row fixed but lets the column change?</summary><p><code>A$1</code>: the $ is in front of the row number.</p></details>
+    <details><summary>What does pressing F4 once do to B1 in a formula?</summary><p>It turns it into <code>$B$1</code>.</p></details>
+</div>

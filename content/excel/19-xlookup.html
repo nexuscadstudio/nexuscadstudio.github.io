@@ -1,0 +1,129 @@
+<!--{
+  "title": "Looking up values: XLOOKUP, VLOOKUP and INDEX/MATCH",
+  "summary": "Fetch prices and descriptions from a price list automatically, handle codes that aren't found, look up price tiers, and use the older VLOOKUP and INDEX/MATCH when you must.",
+  "module": 4,
+  "needs": "XLOOKUP: Excel 2021, 2024 or Microsoft 365"
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>What a lookup does, and why it is one of the most useful skills in Excel</li>
+        <li>XLOOKUP step by step: description and price from a price list</li>
+        <li>Handling codes that aren't in the list</li>
+        <li>Approximate lookups for discount tiers and rate bands</li>
+        <li>VLOOKUP and INDEX/MATCH for older versions of Excel</li>
+        <li>Fixing #N/A errors</li>
+    </ul>
+</div>
+
+<h2>The idea</h2>
+<p>You have a price list with codes, descriptions and prices. On a quote you type only the code, and Excel should <strong>look up</strong> the description and price. If the price list changes, every quote that uses it updates. No more copying prices by hand, and no more typing mistakes.</p>
+
+<xl-grid start="H1" caption="The price list in H1:K6, on the same sheet as the order (it could also be on its own Prices sheet).">
+Code | Description | Unit | Price (KES)
+SHS-25 | Square tube 25×25×1.5 | 6 m length | 1,150
+SHS-40 | Square tube 40×40×2 | 6 m length | 2,350
+ANG-40 | Angle 40×40×4 | 6 m length | 1,450
+FLT-25 | Flat bar 25×5 | 6 m length | 380
+PL-1.5 | Sheet 1.5 mm (8×4 ft) | sheet | 6,800
+</xl-grid>
+
+<h2>XLOOKUP</h2>
+<pre><code>=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])</code></pre>
+<p>In plain words: <em>find this value in that column, and give me the matching item from this other column.</em></p>
+<ul>
+    <li><strong>lookup_value</strong>: what to look for, here the code in A2.</li>
+    <li><strong>lookup_array</strong>: where to look for it, the code column <code>$H$2:$H$6</code>.</li>
+    <li><strong>return_array</strong>: what to bring back, for example the price column <code>$K$2:$K$6</code>.</li>
+</ul>
+
+<xl-grid caption="Only the codes and quantities are typed. Descriptions and prices are looked up from the price list.">
+Code | Description | Qty | Unit price | Line total
+SHS-40 | !=XLOOKUP(A2,$H$2:$H$6,$I$2:$I$6) → Square tube 40×40×2 | 4 | =XLOOKUP(A2,$H$2:$H$6,$K$2:$K$6) → 2,350 | =C2*D2 → 9,400
+FLT-25 | =XLOOKUP(A3,$H$2:$H$6,$I$2:$I$6) → Flat bar 25×5 | 10 | =XLOOKUP(A3,$H$2:$H$6,$K$2:$K$6) → 380 | =C3*D3 → 3,800
+PL-1.5 | =XLOOKUP(A4,$H$2:$H$6,$I$2:$I$6) → Sheet 1.5 mm (8×4 ft) | 2 | =XLOOKUP(A4,$H$2:$H$6,$K$2:$K$6) → 6,800 | =C4*D4 → 13,600
+ANG-50 | =XLOOKUP(A5,$H$2:$H$6,$I$2:$I$6,"Not in price list") → Not in price list | 1 | =XLOOKUP(A5,$H$2:$H$6,$K$2:$K$6,0) → 0 | =C5*D5 → 0
+**Total** |  |  |  | =SUM(E2:E5) → **26,800**
+</xl-grid>
+
+<ol class="steps">
+    <li>Click B2 and type <code>=XLOOKUP(</code>.</li>
+    <li>Click A2 (the code) and type a comma.</li>
+    <li>Select H2:H6 (the codes in the price list), press <kbd>F4</kbd> to make it absolute, type a comma.</li>
+    <li>Select I2:I6 (the descriptions), press <kbd>F4</kbd>, close the bracket and press <kbd>Enter</kbd>.</li>
+    <li>Fill down. For the price in D2, do the same with K2:K6 as the return array.</li>
+</ol>
+<p>The ranges must be absolute (<code>$</code>), otherwise they slide down when you fill the formula down and the last rows miss part of the price list.</p>
+
+<h3>Codes that aren't found</h3>
+<p>ANG-50 is not in the price list. Without the 4th argument, XLOOKUP shows <code>#N/A</code>. The <strong>if_not_found</strong> argument gives a friendlier result: a message for the description, and 0 for the price so the total still adds up. (In real life you'd rather fix the code: the message tells you to.)</p>
+
+<h3>Several columns at once</h3>
+<p>In Microsoft 365, the return array can be several columns wide: <code>=XLOOKUP(A2, $H$2:$H$6, $I$2:$K$6)</code> brings back description, unit and price in one go. The results "spill" into the cells to the right (lesson 23).</p>
+
+<h2>Approximate matches: tiers and bands</h2>
+<p>A supplier gives a discount by quantity: 10 or more pieces 5%, 50 or more 10%, 100 or more 15%. An order of 64 is not in the table, but it falls in the "50 or more" band. Set XLOOKUP's <strong>match_mode</strong> to <code>-1</code>: "exact match, or the next smaller item".</p>
+<xl-grid start="A9" caption="Each order quantity finds its band: the largest 'Min qty' that is not more than the order.">
+Min qty | Discount |  | Order qty | Discount (XLOOKUP) | Discount (VLOOKUP)
+0 | 0% |  | 64 | !=XLOOKUP(D10,$A$10:$A$13,$B$10:$B$13,,-1) → 10% | =VLOOKUP(D10,$A$10:$B$13,2,TRUE) → 10%
+10 | 5% |  | 8 | =XLOOKUP(D11,$A$10:$A$13,$B$10:$B$13,,-1) → 0% | =VLOOKUP(D11,$A$10:$B$13,2,TRUE) → 0%
+50 | 10% |  | 150 | =XLOOKUP(D12,$A$10:$A$13,$B$10:$B$13,,-1) → 15% | =VLOOKUP(D12,$A$10:$B$13,2,TRUE) → 15%
+100 | 15% |  | 10 | =XLOOKUP(D13,$A$10:$A$13,$B$10:$B$13,,-1) → 5% | =VLOOKUP(D13,$A$10:$B$13,2,TRUE) → 5%
+</xl-grid>
+<p>Note the two commas in <code>,,-1</code>: we skip the if_not_found argument. The same trick works for tax bands, labour rates by hours, or bend allowance by thickness, and it's much cleaner than a long nested IF.</p>
+
+<h2>For older Excel: VLOOKUP</h2>
+<p>Excel 2019 and earlier don't have XLOOKUP. VLOOKUP does the most common job:</p>
+<pre><code>=VLOOKUP(lookup_value, table_array, col_index_num, FALSE)
+=VLOOKUP(A2, $H$2:$K$6, 4, FALSE)     → 2,350</code></pre>
+<ul>
+    <li>The value is searched for in the <strong>first column</strong> of the table (H).</li>
+    <li><strong>col_index_num</strong> is the column number to return, counted inside the table: H is 1, I is 2, J is 3, K is 4.</li>
+    <li>The last argument <strong>FALSE</strong> means exact match. Always type it for codes! If you leave it out, VLOOKUP does an approximate match and can quietly return a wrong price.</li>
+</ul>
+<div class="warn">
+    <p class="box-title">Watch out: VLOOKUP's weak points</p>
+    <p>VLOOKUP can only look to the <em>right</em> of the code column, and the column number 4 doesn't change if someone inserts a column in the price list, so the formula suddenly returns the wrong column. XLOOKUP has neither problem. Use it when you can.</p>
+</div>
+
+<h2>INDEX and MATCH</h2>
+<p>Before XLOOKUP, experts combined two functions, and you will meet this in many existing workbooks:</p>
+<pre><code>=INDEX($K$2:$K$6, MATCH(A2, $H$2:$H$6, 0))     → 2,350</code></pre>
+<ul>
+    <li><code>MATCH(A2, $H$2:$H$6, 0)</code> finds the <em>position</em> of the code in the list: SHS-40 is 2nd, so 2. The 0 means exact match.</li>
+    <li><code>INDEX($K$2:$K$6, 2)</code> returns the 2nd item of the price column: 2,350.</li>
+</ul>
+<p>It works in every Excel version and can look left. A <strong>two-way lookup</strong> (row and column) uses two MATCHes: <code>=INDEX(table, MATCH(row_item, row_list, 0), MATCH(col_item, col_list, 0))</code>, for example a price for a given material <em>and</em> thickness.</p>
+
+<h2>Fixing #N/A</h2>
+<p>When a lookup says <code>#N/A</code> but you're sure the code is there, check:</p>
+<ul>
+    <li><strong>Extra spaces</strong>: "SHS-40 " is not "SHS-40". Clean with TRIM (lesson 12).</li>
+    <li><strong>Numbers stored as text</strong>: the code 1042 as text won't match the number 1042. Make both the same type.</li>
+    <li><strong>Wrong or relative range</strong>: press <kbd>F2</kbd> on the failing formula and check that the coloured box covers the whole price list.</li>
+    <li><strong>Similar-looking characters</strong>: a letter O instead of zero, or a different dash character copied from a PDF.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L19</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Write the XLOOKUP formulas for description and price in B2:B5 and D2:D5, and the line totals.</li>
+        <li>Change A3 to SHS-25. What happens?</li>
+        <li>The supplier raises the price of PL-1.5 to 7,200. Update the price list. What is the new total?</li>
+        <li>Write the discount formulas in E10:E13 and F10:F13.</li>
+        <li>If you have an older Excel, do step 1 with VLOOKUP and then with INDEX/MATCH.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: B3 becomes "Square tube 25×25×1.5", D3 becomes 1,150 and E3 becomes 11,500, so the total becomes 34,500.</p>
+        <p>Step 3: with the original order, the sheet line becomes 2 × 7,200 = 14,400 and the total becomes <strong>27,600</strong>.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What are the three required arguments of XLOOKUP?</summary><p>What to find, where to find it, and what to return.</p></details>
+    <details><summary>Why must the last argument of VLOOKUP be FALSE for part codes?</summary><p>FALSE forces an exact match. Without it VLOOKUP uses an approximate match and can return the wrong row.</p></details>
+    <details><summary>What does match_mode -1 do in XLOOKUP?</summary><p>Finds an exact match or, if there is none, the next smaller value. Used for bands and tiers.</p></details>
+</div>

@@ -267,6 +267,223 @@ window.SEARCH_INDEX = [
   "x": "library pdf report guide profile flipbook read document portfolio rate card"
  },
  {
+  "k": "page",
+  "t": "Free Excel course: learn Excel from zero",
+  "d": "30 free step-by-step lessons for complete beginners, with exercises and a practice workbook.",
+  "u": "excel/index.html",
+  "x": "excel microsoft spreadsheet course free learn beginner lessons tutorial formulas functions xlookup vlookup pivot table charts power query dashboard macros vba workbook"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 1: What Excel is, and how to get it for free",
+  "d": "What a spreadsheet does, the words you will hear all through the course, and four ways to get Excel, including free ones.",
+  "u": "excel/what-is-excel.html",
+  "x": "excel In this lesson What Excel is and what people use it for The three words you must know: workbook , worksheet and cell How to get Excel, including two free ways How to open Excel and make your first workbook How to get the most out of this course What is Excel? Microsoft Excel is a spreadsheet program. A spreadsheet is a big grid of boxes, like a page of an exercise book with squares. You type numbers and words into the boxes, and Excel can calculate with them: add them up, find averages, compare them, draw charts and much more. The magic is that Excel recalculates automatically . If you change one number, every total that depends on it updates instantly. Here is a tiny example: a monthly budget. The total at the bottom is calculated by Excel, not typed. B6 fx =SUM(B2:B5) A B 1 Item Amount (KES) 2 Rent 12,000 3 Food 9,500 4 Transport 4,000 5 Airtime and data 1,500 6 Total 27,000 =SUM(B2:B5"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 2: A tour of the Excel window",
+  "d": "The ribbon, Name Box, formula bar, sheet tabs and status bar, and how to move around a sheet quickly with the mouse and keyboard.",
+  "u": "excel/the-excel-window.html",
+  "x": "excel In this lesson The name and job of every part of the Excel window How the ribbon is organised into tabs and groups Cells, ranges and how to write a range like A1:C5 Fast ways to move around a sheet with the keyboard The parts of the window Open a blank workbook and find each of these parts on your screen as you read. From top to bottom: Title bar. The very top. Shows the file name (for example Book1 until you save). On the left is the Quick Access Toolbar with Save and Undo, and in newer versions an AutoSave switch. Ribbon. The wide band of buttons. It is split into tabs : File , Home , Insert , Page Layout , Formulas , Data , Review , View and Help . Each tab is split into groups of related buttons, with the group name written underneath (for example the Font group on the Home tab). Search box (also called \"Tell me\"). At the top. Type what you want to do, like \"freeze\", and Excel finds "
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 3: Typing, editing and selecting data",
+  "d": "Enter text, numbers and dates the right way, fix mistakes, select cells, copy and paste, and let AutoFill and Flash Fill do the typing for you.",
+  "u": "excel/entering-and-editing-data.html",
+  "x": "excel In this lesson How to type into cells, confirm, cancel and edit The difference between text, numbers and dates, and why it matters Problems like disappearing zeros and ####### and how to fix them Selecting cells, copy, cut, paste and Paste Special AutoFill and Flash Fill: let Excel type for you Typing into a cell Click a cell and start typing. What you type appears in the cell and in the formula bar. The status bar shows Enter mode. Press Enter to confirm and move down , or Tab to confirm and move right . Clicking another cell also confirms. Changed your mind before confirming? Press Esc and the cell goes back to what it was. Tip: typing a table row by row Type the first value, press Tab , the next, Tab , and so on. At the end of the row press Enter : Excel jumps back to the first column of the next row, ready for the next record. Editing what is already in a cell If you click a cell and"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 4: Rows, columns and worksheets",
+  "d": "Resize, insert, delete, hide and move rows and columns, and add, rename, colour, copy and organise the sheets in a workbook.",
+  "u": "excel/rows-columns-and-sheets.html",
+  "x": "excel In this lesson Making columns wider and rows taller, the quick way Inserting, deleting, hiding and moving rows and columns The difference between clearing and deleting Adding, renaming, colouring, moving, copying and deleting worksheets How to plan a workbook with several sheets Column width and row height Drag: point at the line between two column letters (the pointer becomes a double arrow) and drag. AutoFit: double-click that line. The column becomes exactly as wide as its longest entry. This fixes ####### in one click. Many columns at once: select several column letters (drag across them), then double-click any of their borders. All of them fit their contents. Exact size: right-click the column letter › Column Width and type a number. Row height works the same with the row numbers. The ribbon way: Home › Format › AutoFit Column Width . With KeyTips that is Alt , H , O , I . Insert an"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 5: Saving, opening and file types",
+  "d": "Save safely with AutoSave and AutoRecover, choose the right file type (.xlsx, .xlsm, .csv, PDF), open CSV files without damage and use templates.",
+  "u": "excel/saving-and-file-types.html",
+  "x": "excel In this lesson Save, Save As and good file names AutoSave, AutoRecover and version history: never lose your work Which file type to use: .xlsx, .xlsm, .xls, .csv, .xltx or PDF Opening CSV files without losing zeros or mixing up dates Templates and password protection Save and Save As Ctrl + S saves. The first time, Excel asks for a place and a name. F12 (or File › Save As ) saves a copy under a new name, place or file type. The original stays as it was. Save often. Get into the habit of pressing Ctrl + S every few minutes, without thinking. Good file names Names like Book1 or final final 2 cause trouble later. A name should say what it is and which version : 2027-01-15 Quote - Sliding gate - Baraka Builders.xlsx BOM - Tool trolley - rev B.xlsx Writing dates as year-month-day (2027-01-15) makes files sort in date order in any folder. Never lose your work AutoSave (top-left switch) saves e"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 6: Formatting cells and numbers",
+  "d": "Make sheets clear and professional: fonts, colours, borders, alignment, wrap text, number formats for KES, percentages, dates and units, and Format Painter.",
+  "u": "excel/formatting-cells.html",
+  "x": "excel In this lesson Fonts, fill colours and borders Alignment, wrap text and a safer alternative to Merge & Center Number formats: thousands separators, currency, percentages, dates Custom formats such as KES 1,200 and 25.00 mm Why a cell can show one number but hold another Format Painter and Cell Styles Font, fill and borders The Home tab has everything in the Font group: Bold Ctrl + B , italic Ctrl + I , underline Ctrl + U . Font size, font colour (the A with a coloured bar) and fill colour (the paint bucket) for the cell background. Borders : click the small arrow next to the border button. All Borders draws a grid, Thick Outside Borders frames a block, Bottom Double Border is the accountant's line under a total. The light grey gridlines you see on screen do not print. If you want lines on paper, add borders. Tip: less is more A professional sheet uses one font, one or two colours and ple"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 7: Your first formulas",
+  "d": "Write formulas with + − × ÷ and powers, follow Excel's order of operations, point at cells instead of typing numbers, and understand error messages.",
+  "u": "excel/your-first-formulas.html",
+  "x": "excel In this lesson How every formula starts, and the maths operators The order Excel calculates in, and using brackets Why you should use cell references, not typed numbers Building a real calculation: the weight of steel plates Copying a formula down a column What #DIV/0!, #VALUE!, #NAME? and friends mean Every formula starts with = A formula is an instruction that calculates something. It always starts with an equals sign = . Without it, Excel thinks you are typing text. Click an empty cell and type =5+3 . Press Enter . The cell shows 8 . Click the cell again. The formula bar still shows =5+3 . The cell shows the result; the formula bar shows the formula. The operators A B 1 Operation Result 2 Add 8 =5+3 3 Subtract 6 =10-4 4 Multiply 42 =6*7 5 Divide 5 =20/4 6 Power (2³) 8 =2^3 7 Percent 32 =200*16% 8 Join text Hex bolt =&quot;Hex &quot;&&quot;bolt&quot; Type these formulas in column B. Pr"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 8: Relative and absolute references ($)",
+  "d": "The single most important idea in Excel formulas: how references change when you copy, and how the $ sign and F4 lock them.",
+  "u": "excel/relative-and-absolute-references.html",
+  "x": "excel In this lesson What happens to a formula when you copy it Relative references ( A1 ) and absolute references ( $A$1 ) Mixed references ( $A1 and A$1 ) for tables The F4 key, your new best friend Referring to cells on other sheets Relative references: the default When you copy =B2*C2 from D2 down to D3, Excel does not copy it literally. It copies the relationship : \"multiply the two cells to my left\". So in D3 it becomes =B3*C3 . References that move like this are called relative . Most of the time this is exactly what you want. The problem: one cell that everyone needs Now add VAT at 16%. The rate is in one cell, B1, and every row must use it: E4 fx =D4*$B$1 A B C D E F 1 VAT rate 16% 2 3 Item Qty Unit price (KES) Net VAT Gross 4 Angle iron 40×40 6 1,450 8,700 =B4*C4 1,392 =D4*$B$1 10,092 =D4+E4 5 Flat bar 25×5 10 380 3,800 =B5*C5 608 =D5*$B$1 4,408 =D5+E5 6 Welding rods (kg) 5 420 2,100"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 9: Essential functions: SUM, AVERAGE, MIN, MAX, COUNT, ROUND",
+  "d": "How functions work, AutoSum, and the everyday functions for totals, averages, extremes, counting and rounding, with a quality-control example.",
+  "u": "excel/essential-functions.html",
+  "x": "excel In this lesson What a function is and how to read its arguments AutoSum, the fastest button in Excel SUM, AVERAGE, MIN, MAX COUNT, COUNTA and COUNTBLANK, and how they differ ROUND, ROUNDUP and ROUNDDOWN, including buying full lengths of material Finding any function with Insert Function What is a function? A function is a ready-made calculation with a name. Instead of writing =B2+B3+B4+B5+B6+B7+B8+B9 , you write =SUM(B2:B9) . Excel has over 400 functions, but about 20 of them do most of the work. Every function has the same shape: =FUNCTIONNAME(argument1, argument2, …) The name, then brackets. Inside the brackets, the arguments : the information the function needs, separated by commas. (In some countries Excel uses semicolons ; instead of commas. Use whatever your Excel shows in its tooltips.) Arguments can be numbers, cells, ranges, text in quotes, or even other functions. As you type ="
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 10: Making decisions: IF, AND, OR, IFS and IFERROR",
+  "d": "Let Excel decide: pass or fail a part against its tolerance, flag stock to reorder, grade results and hide errors, with IF and its friends.",
+  "u": "excel/if-and-logic.html",
+  "x": "excel In this lesson Comparison operators: = &lt;&gt; &gt; &lt; &gt;= &lt;= The IF function and its three arguments AND, OR and NOT for several conditions Nested IF and the simpler IFS IFERROR to replace error messages with something friendlier TRUE or FALSE: comparisons Type =5&gt;3 in a cell. Excel answers TRUE . Type =5&lt;3 and it answers FALSE . A comparison is a question with a yes/no answer: Operator Meaning Example = equal to =B2=\"Steel\" &lt;&gt; not equal to =B2&lt;&gt;0 &gt; and &lt; greater than, less than =C2&gt;100 &gt;= and &lt;= at least, at most =C2&lt;=D2 Text comparisons are not case-sensitive: \"steel\" = \"Steel\" is TRUE. Text in a formula always goes inside double quotes. The IF function =IF(logical_test, value_if_true, value_if_false) In plain words: IF this is true, show that, otherwise show the other thing. Example 1: stock reorder D2 fx =IF(B2&lt;=C2,&quot;Reorder&quot;,&"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 11: Totals with conditions: COUNTIF, SUMIF and AVERAGEIF",
+  "d": "Answer questions like \"how much did Baraka Builders spend?\" and \"how many steel gates?\" with COUNTIF(S), SUMIF(S) and AVERAGEIF(S), criteria, wildcards and dates.",
+  "u": "excel/countif-and-sumif.html",
+  "x": "excel In this lesson COUNTIF and COUNTIFS: count rows that match conditions SUMIF and SUMIFS: add up only the matching rows AVERAGEIF(S), MAXIFS and MINIFS Writing criteria: text, numbers, &gt;=, dates, wildcards Building a summary table from a list of criteria The data: a workshop job log A fabrication workshop records every job. We'll ask this list questions. (It is also on the L11 sheet of the practice workbook, and we'll use it again in later lessons.) A B C D E F 1 Date Customer Job type Material Hours Amount (KES) 2 2-Dec-2026 Baraka Builders Gate Steel 12 45,000 3 3-Dec-2026 Otieno Grill Steel 6 18,000 4 4-Dec-2026 Baraka Builders Railing Stainless 9 52,000 5 5-Dec-2026 Wanjiru Gate Steel 14 60,000 6 7-Dec-2026 Otieno Gate Aluminium 8 38,000 7 8-Dec-2026 Baraka Builders Grill Steel 5 15,000 8 9-Dec-2026 Achieng Railing Steel 7 24,000 9 10-Dec-2026 Wanjiru Grill Stainless 6 31,000 Eight "
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 12: Working with text: LEFT, MID, TRIM, & and TEXT",
+  "d": "Split part numbers, clean up messy names, join text into labels and format numbers inside sentences with Excel's text functions.",
+  "u": "excel/text-functions.html",
+  "x": "excel In this lesson Pull pieces out of text: LEFT, RIGHT, MID, LEN, FIND Clean text: TRIM, PROPER, UPPER, LOWER, SUBSTITUTE Join text: & , CONCAT and TEXTJOIN Put formatted numbers into text with TEXT Convert text that looks like numbers into real numbers The new TEXTBEFORE, TEXTAFTER and TEXTSPLIT (Microsoft 365) Taking text apart Our part numbers follow a pattern: type , material , number , separated by dashes, like BRK-ST-0042 (bracket, steel, number 42). B2 fx =LEFT(A2,3) A B C D E F 1 Part number Type Material Number As number Characters 2 BRK-ST-0042 BRK =LEFT(A2,3) ST =MID(A2,5,2) 0042 =RIGHT(A2,4) 42 =VALUE(D2) 11 =LEN(A2) 3 SHF-AL-0107 SHF =LEFT(A3,3) AL =MID(A3,5,2) 0107 =RIGHT(A3,4) 107 =VALUE(D3) 11 =LEN(A3) 4 PLT-SS-1210 PLT =LEFT(A4,3) SS =MID(A4,5,2) 1210 =RIGHT(A4,4) 1210 =VALUE(D4) 11 =LEN(A4) Each piece is pulled out by position. Results of text functions are text, so they l"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 13: Dates and times",
+  "d": "How Excel stores dates and times, entering them without confusion, TODAY, EDATE, EOMONTH, WORKDAY and NETWORKDAYS, project schedules and hours worked.",
+  "u": "excel/dates-and-times.html",
+  "x": "excel In this lesson The secret: dates and times are numbers Typing dates so Excel never mixes up day and month TODAY, NOW, DATE, YEAR, MONTH, DAY and TEXT Adding days and months: EDATE and EOMONTH Working days: WORKDAY and NETWORKDAYS for a project schedule Calculating hours worked, including night shifts Dates are numbers Excel stores every date as a serial number : the number of days since 1 January 1900. So 1 January 1900 is 1, and 15 January 2027 is 46402. The date format just makes that number look like a date. You can see it yourself: type a date, then change its format to General . Because dates are numbers, you can do maths with them: Date + 30 = the date 30 days later. Later date − earlier date = the number of days between them. Times are fractions of a day : 12:00 noon is 0.5, 06:00 is 0.25, and one hour is 1/24. So 15 January 2027 at 18:00 is 46402.75. Typing dates Excel reads date"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 14: Excel Tables: the smart way to store data",
+  "d": "Turn a plain range into a Table with Ctrl+T: automatic formatting, formulas that fill themselves, a total row, and ranges that grow as you add data.",
+  "u": "excel/excel-tables.html",
+  "x": "excel In this lesson The rules of well-organised data Creating a Table with Ctrl + T and naming it Calculated columns and structured references like [@Qty] The Total Row Why Tables make formulas, charts and PivotTables update by themselves First, tidy data Excel's most powerful tools only work well on data laid out like a list. Check your data against these rules: One heading row at the top, with a unique name for each column. One record per row (one job, one part, one measurement). One kind of data per column : dates in the Date column, numbers in the Amount column, no \"TBC\" or \"see note\". No blank rows or columns in the middle, and no merged cells. No totals inside the data. Totals belong in a total row or elsewhere. Create a Table Click any cell inside your data. Press Ctrl + T (or Insert › Table ). Check that the range is right and that My table has headers is ticked. Click OK . The data g"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 15: Sorting and filtering",
+  "d": "Put data in order with one or several sort levels, show only the rows you need with filters, total only the visible rows and remove duplicates.",
+  "u": "excel/sort-and-filter.html",
+  "x": "excel In this lesson Sorting A to Z, largest to smallest, and by several columns Custom sort orders (Small, Medium, Large) Filters for text, numbers, dates and colours SUBTOTAL: totals that follow the filter Removing duplicate rows Quick sort Click one cell in the column you want to sort by (don't select the whole column). Go to Data › Sort A to Z (smallest to largest, oldest to newest) or Sort Z to A . Excel sorts the whole list by that column, keeping each row together. Watch out: sorting one column alone If you select a single column and sort, Excel asks: Expand the selection or Continue with the current selection ? Always choose Expand the selection . Sorting one column alone separates it from the rest of its row: the customer names get mixed up with the wrong amounts, and the data is ruined. If it happens, press Ctrl + Z immediately. Sorting by several columns Example: sort the job log by"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 16: Conditional formatting: let colour find the problems",
+  "d": "Highlight values that need attention automatically: reorder alerts, failed parts, overdue dates, top values, data bars, colour scales, icons and formula-based rules.",
+  "u": "excel/conditional-formatting.html",
+  "x": "excel In this lesson Highlight Cells Rules: greater than, between, text that contains, duplicates Top/Bottom rules, data bars, colour scales and icon sets Your own rules with a formula, including colouring a whole row Managing, editing and removing rules What it is Conditional formatting changes a cell's look (fill, font colour, border, icon) when a condition is true . When the value changes, the colour changes with it. It turns a wall of numbers into something you can read at a glance: red means \"look here\". Everything is on Home › Conditional Formatting . Highlight Cells Rules Select the cells to format, for example the diameters B2:B6 from lesson 10. Click Conditional Formatting › Highlight Cells Rules › Between . Type 24.97 and 25.03, choose Green Fill with Dark Green Text , click OK. The menu has no \"Not Between\", so add two more rules with the cells still selected: Highlight Cells Rules "
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 17: Drop-down lists and data validation",
+  "d": "Stop mistakes before they happen: drop-down lists, number and date limits, input messages, error alerts, dependent drop-downs and protecting a sheet.",
+  "u": "excel/data-validation.html",
+  "x": "excel In this lesson Making a drop-down list from typed items or a range Limiting entries: whole numbers, decimals, dates, text length Input messages and error alerts Custom rules with formulas (no duplicates) Dependent drop-downs Protecting a sheet so people can only type in the input cells Why validate? Every report is only as good as the data typed into it. If one person types \"Steel\", another \"steel \" and a third \"MS\", your COUNTIF and PivotTables go wrong. Data validation controls what can be typed into a cell. It is set up in Data › Data Validation . A drop-down list B3 fx Stainless A B C D E 1 Job entry Materials 2 Customer Wanjiru Steel 3 Material Stainless Stainless 4 Quantity 4 Aluminium 5 Delivery date 22-Jan-2027 Galvanised A job entry form. The yellow cells are inputs; B3 has a drop-down list of materials taken from the list in E2:E5. Type the list of allowed values somewhere, for"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 18: Big sheets, many sheets and printing",
+  "d": "Freeze headings, jump around large sheets, link and total across sheets, and print neatly on A4 or save as PDF with titles, page numbers and the right scale.",
+  "u": "excel/big-sheets-and-printing.html",
+  "x": "excel In this lesson Freeze Panes so headings stay on screen Go To Special, grouping rows and splitting the window Formulas across sheets, and totals across many sheets (3D references) Page setup: orientation, margins, print area, fit to page Repeating headings on every page, headers and footers, page numbers Saving as PDF Freeze Panes Scroll down a long list and the headings disappear. Freeze them: View › Freeze Panes › Freeze Top Row : row 1 always stays visible. Freeze First Column : column A stays visible when you scroll right. Both at once: click the cell below the rows and right of the columns to freeze (for example B2 freezes row 1 and column A), then View › Freeze Panes › Freeze Panes . Undo with View › Freeze Panes › Unfreeze Panes . (If your data is a Table, the headings replace the column letters as you scroll, as you saw in lesson 14.) Moving around big sheets Go To Special : press"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 19: Looking up values: XLOOKUP, VLOOKUP and INDEX/MATCH",
+  "d": "Fetch prices and descriptions from a price list automatically, handle codes that aren't found, look up price tiers, and use the older VLOOKUP and INDEX/MATCH when you must.",
+  "u": "excel/xlookup.html",
+  "x": "excel In this lesson What a lookup does, and why it is one of the most useful skills in Excel XLOOKUP step by step: description and price from a price list Handling codes that aren't in the list Approximate lookups for discount tiers and rate bands VLOOKUP and INDEX/MATCH for older versions of Excel Fixing #N/A errors The idea You have a price list with codes, descriptions and prices. On a quote you type only the code, and Excel should look up the description and price. If the price list changes, every quote that uses it updates. No more copying prices by hand, and no more typing mistakes. H I J K 1 Code Description Unit Price (KES) 2 SHS-25 Square tube 25×25×1.5 6 m length 1,150 3 SHS-40 Square tube 40×40×2 6 m length 2,350 4 ANG-40 Angle 40×40×4 6 m length 1,450 5 FLT-25 Flat bar 25×5 6 m length 380 6 PL-1.5 Sheet 1.5 mm (8×4 ft) sheet 6,800 The price list in H1:K6, on the same sheet as the "
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 20: PivotTables: summaries in seconds",
+  "d": "Summarise any list by customer, month, job type or material with drag and drop: totals, counts, averages, percentages, grouping by month, slicers and refreshing.",
+  "u": "excel/pivottables.html",
+  "x": "excel In this lesson What a PivotTable is and when to use one Creating one and the four areas: Rows, Columns, Values, Filters Sum, count, average and \"% of total\" Grouping dates into months, sorting and formatting Slicers, refreshing, and PivotCharts What is a PivotTable? A PivotTable summarises a long list without a single formula. You drag field names into boxes and Excel builds a summary table. Questions like \"sales per customer\", \"jobs per month by type\" or \"average hours per job type\" take seconds. A list of 8 rows (our job log) or 80,000 rows: it makes no difference to a PivotTable. The data must be a tidy list (lesson 14): one heading row, one record per row. Ideally it is a Table, so new rows are included automatically. Create your first PivotTable Click any cell in the job log (sheet L20 of the practice workbook). Insert › PivotTable (in some versions From Table/Range ). Check the ran"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 21: Charts that tell the story",
+  "d": "Choose the right chart, build column, line, pie and scatter charts, add titles, labels and trendlines, and find a spring constant from test data.",
+  "u": "excel/charts.html",
+  "x": "excel In this lesson Which chart to use for which question Creating a chart in two clicks, then improving it Titles, axis titles, data labels and the format pane Scatter charts for engineering data, with a trendline and its equation Combo charts with a second axis, and sparklines Choose the chart from the question Your question Chart How do these items compare? (sales per customer) Column , or Bar when the names are long How does it change over time? (revenue per month) Line (or column for few periods) What share is each part of the whole? (material share) Pie or Doughnut , only for 2 to 5 parts How does one measurement depend on another? (load vs extension) Scatter (X Y) Two measures with different units? (revenue and number of jobs) Combo with a secondary axis A column chart in two clicks A B 1 Month Revenue (KES) 2 Jul 210,000 3 Aug 245,000 4 Sep 198,000 5 Oct 262,000 6 Nov 288,000 7 Dec 28"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 22: Named ranges and what-if analysis: Goal Seek and Data Tables",
+  "d": "Give cells meaningful names, then let Excel work backwards with Goal Seek and test many options at once with a Data Table, using a beam design example.",
+  "u": "excel/names-and-what-if.html",
+  "x": "excel In this lesson Naming cells and ranges, and using names in formulas Setting up a clean calculation sheet: inputs, then results Goal Seek: find the input that gives the result you want Data Tables: see the result for many input values at once Scenario Manager and Solver, briefly The example: a cantilever beam A rectangular steel bar, fixed at one end, carries a load at the other end. We want to know how much it bends (deflection δ) and how much stress it sees (σ). The textbook formulas are: Second moment of area: I = b·h³ / 12 Deflection at the tip: δ = F·L³ / (3·E·I) Maximum bending stress: σ = F·L·(h/2) / I B9 fx =B2*B3^3/(3*B4*B8) A B C 1 Input Value Unit 2 Load F 500 N 3 Length L 1000 mm 4 Young's modulus E 200000 N/mm² 5 Width b 40 mm 6 Depth h 30 mm 7 8 Second moment I 90,000 =B5*B6^3/12 mm⁴ 9 Deflection δ 9.259 =B2*B3^3/(3*B4*B8) mm 10 Bending stress σ 83.33 =B2*B3*(B6/2)/B8 MPa In"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 23: Dynamic arrays: FILTER, SORT, UNIQUE and spilling",
+  "d": "One formula, many results: list unique customers, filter jobs by any condition, sort and rank, build live summary tables and avoid the #SPILL! error.",
+  "u": "excel/dynamic-arrays.html",
+  "x": "excel In this lesson What \"spilling\" means, and the # spill reference UNIQUE, SORT and SORTBY FILTER with one or several conditions SEQUENCE, and newer helpers like TAKE and CHOOSECOLS A live summary table that grows by itself Fixing #SPILL! errors One formula, many cells Until now, each formula gave one result in one cell. Modern Excel formulas can return a whole list or table. The results spill into the cells below and to the right. Only the first cell contains the formula; the other cells show a thin blue border when selected, and their formula appears greyed out in the formula bar. We'll use the job log from lesson 11 again (A1:F9, sheet L23 in the practice workbook). UNIQUE and SORT =UNIQUE(B2:B9) → Baraka Builders, Otieno, Wanjiru, Achieng (order of first appearance) =SORT(UNIQUE(B2:B9)) → Achieng, Baraka Builders, Otieno, Wanjiru Type the formula in one cell and press Enter . Four names"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 24: LET and LAMBDA: cleaner formulas and your own functions",
+  "d": "Name the parts of a long formula with LET, then turn your favourite calculation into a reusable custom function with LAMBDA, like =PLATEWEIGHT(length, width, thickness).",
+  "u": "excel/let-and-lambda.html",
+  "x": "excel In this lesson LET: give names to values inside a formula Why LET makes long formulas faster and easier to check LAMBDA: write your own Excel function Saving a LAMBDA in the Name Manager and using it everywhere Testing and sharing custom functions LET: names inside one formula Long engineering formulas get hard to read, and often repeat the same piece several times. LET lets you name each piece first, then use the names: =LET(name1, value1, [name2, value2, …], calculation) The beam deflection from lesson 22, with I calculated inside the formula instead of in its own cell: =B2*B3^3/(3*B4*(B5*B6^3/12)) =LET(F, B2, L, B3, E, B4, I, B5*B6^3/12, F*L^3/(3*E*I)) → 9.259 The second version reads like the textbook formula. Press Alt + Enter inside the formula bar to break a long formula into lines like this, and drag the bottom of the formula bar down (or press Ctrl + Shift + U ) to see all the l"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 25: Power Query: clean messy data once, refresh forever",
+  "d": "Import a messy SolidWorks BOM export, clean it step by step (blanks, spaces, units, duplicates) without formulas, then refresh it in one click when the file changes.",
+  "u": "excel/power-query.html",
+  "x": "excel In this lesson What Power Query is and when to use it Importing a CSV file into the Power Query Editor Cleaning steps: remove blank rows and columns, trim, replace, split, change types Grouping rows and adding a calculated column Loading the result and refreshing it when the source changes Combining all the files in a folder Why Power Query? Data from other systems is rarely clean: extra spaces, blank rows, units typed into number columns, inconsistent spelling. You can clean it by hand or with formulas, but next week the new export is just as messy and you start again. Power Query records every cleaning step you do. Next time, you click Refresh and it repeats all the steps on the new file in a second. It lives on the Data tab, in the Get & Transform Data group. The messy file Download messy-bom.csv . It is a bill of materials exported from CAD, with typical problems: A B C D E F 1 ITEM "
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 26: Building a dashboard",
+  "d": "Put it all together: plan a one-screen dashboard for the workshop, with KPI cards, PivotCharts, slicers that control everything, and a clean, professional layout.",
+  "u": "excel/dashboards.html",
+  "x": "excel In this lesson Planning a dashboard: who reads it and what they must decide A solid structure: Data, Calc and Dashboard sheets KPI cards with formulas, and with GETPIVOTDATA so they follow slicers PivotCharts and slicers connected to every chart Layout and polish: alignment, colour, no gridlines Updating the dashboard with one click Plan before you click A dashboard is one screen that answers the important questions at a glance. Before building, write down: Who will read it? (The workshop owner, on a laptop, every Monday.) What must they see? (Revenue, number of jobs, which customers and job types bring the money, how busy the shop is.) What will they want to filter by? (Material, customer, month.) Sketch the layout on paper: title at the top, a row of KPI numbers, two or three charts below, slicers down the side. Five minutes of planning saves an hour of moving charts around. The struct"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 27: Macros and VBA: let Excel do the boring work",
+  "d": "Record your first macro, run it from a button, read and edit the VBA code, write small macros with loops and conditions, and keep macro files safe.",
+  "u": "excel/macros-and-vba.html",
+  "x": "excel In this lesson What macros and VBA are, and when they are worth it Turning on the Developer tab and recording a macro Running a macro from a button, and saving as .xlsm The VBA editor and the basics of the language Three useful macros: add VAT in a loop, export a PDF, clear inputs Macro security and debugging What is a macro? A macro is a recorded or written list of actions that Excel can repeat with one click. Macros are written in VBA (Visual Basic for Applications), a programming language built into Excel, Word and also SolidWorks. If you do the same 20 clicks every week (format a report, export a PDF, clean a sheet), a macro can do them in a second. Use formulas, Tables and Power Query first. Reach for a macro when you need to do something (create files, print, move data around, talk to other programs), not just calculate. Turn on the Developer tab File › Options › Customize Ribbon ."
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 28: Excel and SolidWorks together",
+  "d": "Drive part configurations from Excel with design tables, cost a SolidWorks BOM with XLOOKUP, and update a model's dimensions from an Excel sheet with a VBA macro.",
+  "u": "excel/excel-and-solidworks.html",
+  "x": "excel In this lesson Design tables: many configurations of one part, controlled from Excel The special column headings: dimensions, $STATE , $PRP Exporting a BOM to Excel and costing it with XLOOKUP Driving a SolidWorks model from an Excel macro Where to go next with automation Everything you've learned comes together here. Excel is the engineer's best friend for anything with lists, variants and numbers, and SolidWorks talks to it in several ways. 1. Design tables A family of parts (flanges in DN50, DN80, DN100; brackets in five lengths) is one model with several configurations . A design table is an Excel sheet embedded in the part, with one row per configuration and one column per value to control. Prepare the model Model one size of the part fully, with clean design intent. Give the dimensions you'll control meaningful names : click a dimension, and in the Primary Value box of the Dimensio"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 29: Final project: a workshop quotation workbook",
+  "d": "Build a complete, reusable workbook from scratch: price list, BOM with automatic buying quantities, a quote with VAT and markup, Goal Seek for a target price, and a PDF for the customer.",
+  "u": "excel/final-project.html",
+  "x": "excel In this project Plan and build a multi-sheet workbook on your own Use Tables, XLOOKUP, LET, ROUNDUP, SUM and absolute references together Protect the formulas, add drop-downs and conditional formatting Use Goal Seek on a real business question Print a professional quote to PDF Check your numbers against the expected results The brief A workshop builds a steel tool trolley for a customer. You'll build a workbook that turns a bill of materials into a priced quotation. The point is that it is reusable : for the next job, you only change the BOM and the inputs, and everything else follows. Work through the parts in order. Each part says which lessons it uses, so you can look back. The practice workbook has the starting data on the sheets L29 Prices , L29 BOM and L29 Quote , but try building the layout yourself first. Part 1: the price list (lessons 4, 6, 14) Rename a sheet Prices and type th"
+ },
+ {
+  "k": "article",
+  "t": "Excel lesson 30: Keyboard shortcuts and what to learn next",
+  "d": "The shortcuts that make you fast, a 30-day plan to lock in what you learned, certifications to aim for, and the next skills: Power Pivot, Power BI, Python in Excel and the SolidWorks API.",
+  "u": "excel/shortcuts-and-next-steps.html",
+  "x": "excel In this lesson The most useful Excel shortcuts in one place A 30-day plan to practise and remember Certifications that prove your Excel skills Where to go next, especially as an engineer The shortcuts worth learning Don't learn them all at once. Pick two a week, use them on purpose until they're automatic, then pick two more. On a Mac, use ⌘ for most Ctrl shortcuts. Moving and selecting Keys Action Ctrl + Arrow Jump to the edge of the data Ctrl + Shift + Arrow Select to the edge of the data Ctrl + Home / Ctrl + End Go to A1 / the last used cell Ctrl + Space / Shift + Space Select the column / the row Ctrl + A Select the current region (press again: the whole sheet) Ctrl + Page Up / Page Down Previous / next sheet F5 or Ctrl + G Go To (and Go To Special) Editing Keys Action F2 Edit the active cell Ctrl + Enter Enter the same value in every selected cell Alt + Enter New line inside a cell "
+ },
+ {
   "k": "article",
   "t": "Building a bench vise in SolidWorks: inside our end-of-course project",
   "d": "Why trainees finish the SolidWorks course by designing a working bench vise: lead screw, guide rods, serrated jaws, a sheet-metal base plate, a screw mate and a full drawing set.",

@@ -1,0 +1,173 @@
+<!--{
+  "title": "Typing, editing and selecting data",
+  "summary": "Enter text, numbers and dates the right way, fix mistakes, select cells, copy and paste, and let AutoFill and Flash Fill do the typing for you.",
+  "module": 1
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>How to type into cells, confirm, cancel and edit</li>
+        <li>The difference between text, numbers and dates, and why it matters</li>
+        <li>Problems like disappearing zeros and ####### and how to fix them</li>
+        <li>Selecting cells, copy, cut, paste and Paste Special</li>
+        <li>AutoFill and Flash Fill: let Excel type for you</li>
+    </ul>
+</div>
+
+<h2>Typing into a cell</h2>
+<ol class="steps">
+    <li>Click a cell and start typing. What you type appears in the cell <em>and</em> in the formula bar. The status bar shows <strong>Enter</strong> mode.</li>
+    <li>Press <kbd>Enter</kbd> to confirm and move <strong>down</strong>, or <kbd>Tab</kbd> to confirm and move <strong>right</strong>. Clicking another cell also confirms.</li>
+    <li>Changed your mind before confirming? Press <kbd>Esc</kbd> and the cell goes back to what it was.</li>
+</ol>
+
+<div class="tip">
+    <p class="box-title">Tip: typing a table row by row</p>
+    <p>Type the first value, press <kbd>Tab</kbd>, the next, <kbd>Tab</kbd>, and so on. At the end of the row press <kbd>Enter</kbd>: Excel jumps back to the first column of the next row, ready for the next record.</p>
+</div>
+
+<h3>Editing what is already in a cell</h3>
+<p>If you click a cell and simply start typing, you <strong>replace</strong> everything in it. To change only part of it:</p>
+<ul>
+    <li>Double-click the cell, <em>or</em></li>
+    <li>select it and press <kbd>F2</kbd>, <em>or</em></li>
+    <li>click inside the formula bar.</li>
+</ul>
+<p>A blinking cursor appears (the status bar says <strong>Edit</strong>). Use the arrow keys to move inside the text, fix it, then press <kbd>Enter</kbd>.</p>
+<ul>
+    <li><kbd>Delete</kbd> clears the contents of the selected cells (formatting stays).</li>
+    <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the last action. Press it again to go further back. <kbd>Ctrl</kbd>+<kbd>Y</kbd> redoes.</li>
+    <li><kbd>Alt</kbd>+<kbd>Enter</kbd> while typing starts a new line <em>inside</em> the same cell.</li>
+</ul>
+
+<h2>Text, numbers and dates</h2>
+<p>Excel decides what kind of data you typed, and treats each kind differently:</p>
+<ul>
+    <li><strong>Text</strong> (words, codes like <em>M10</em>): lines up on the <strong>left</strong> of the cell. Cannot be used in calculations.</li>
+    <li><strong>Numbers</strong>: line up on the <strong>right</strong>. Can be calculated.</li>
+    <li><strong>Dates and times</strong>: also on the right, because inside Excel they are numbers (more in lesson 13).</li>
+</ul>
+
+<xl-grid caption="Text sits on the left, numbers and dates on the right. That is your first clue that Excel understood your data.">
+Part | Qty | Length (mm) | Delivered
+Hex bolt M10 | 50 | 40 | 12-Jan-2027
+Plain washer M10 | 100 | 2 | 12-Jan-2027
+Lock nut M10 | 50 | 10 | 15-Jan-2027
+</xl-grid>
+
+<div class="warn">
+    <p class="box-title">Watch out: numbers stored as text</p>
+    <p>If a number lines up on the <em>left</em>, Excel thinks it is text, and your totals will ignore it. It often happens when data is copied from a website or PDF, or typed with a space in front. Excel marks these cells with a small green triangle in the corner. Select them, click the yellow warning icon and choose <span class="ui">Convert to Number</span>.</p>
+</div>
+
+<h3>Common surprises and fixes</h3>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>You see</th><th>Why</th><th>Fix</th></tr></thead>
+    <tbody>
+        <tr><td><code>#######</code></td><td>The column is too narrow to show the number or date.</td><td>Double-click the right border of the column letter to widen it.</td></tr>
+        <tr><td>0712345678 becomes 712345678</td><td>Excel treats a phone number as a number, and numbers don't keep leading zeros.</td><td>Type an apostrophe first: <code>'0712345678</code>. The apostrophe makes it text and is not shown.</td></tr>
+        <tr><td>A long ID number ends in 000</td><td>Excel keeps only 15 significant digits.</td><td>Store IDs, serial numbers and account numbers as text (apostrophe, or format the column as Text first).</td></tr>
+        <tr><td>3/4 turns into a date (3 April)</td><td>Excel guessed it was a date.</td><td>For a fraction type <code>0 3/4</code>. For a code like 3/4 type <code>'3/4</code>.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Selecting cells</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>To select</th><th>Do this</th></tr></thead>
+    <tbody>
+        <tr><td>A range</td><td>Drag from the first cell to the last, or click the first and <kbd>Shift</kbd>+click the last.</td></tr>
+        <tr><td>Cells that are not next to each other</td><td>Select the first group, then hold <kbd>Ctrl</kbd> while selecting the others.</td></tr>
+        <tr><td>A whole column or row</td><td>Click the column letter or row number. Keyboard: <kbd>Ctrl</kbd>+<kbd>Space</kbd> (column), <kbd>Shift</kbd>+<kbd>Space</kbd> (row).</td></tr>
+        <tr><td>To the end of the data</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>↓</kbd> (or any arrow).</td></tr>
+        <tr><td>The whole table you are in</td><td><kbd>Ctrl</kbd>+<kbd>A</kbd>. Press it again for the whole sheet.</td></tr>
+    </tbody>
+</table>
+</div>
+<p><strong>Quick trick:</strong> select several cells, type a value and press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. The value goes into <em>every</em> selected cell at once.</p>
+
+<h2>Copy, cut and paste</h2>
+<ol class="steps">
+    <li>Select the cells and press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy (or <kbd>Ctrl</kbd>+<kbd>X</kbd> to cut). A moving dotted border appears around them.</li>
+    <li>Click the top-left cell of where you want them.</li>
+    <li>Press <kbd>Ctrl</kbd>+<kbd>V</kbd>. Press <kbd>Esc</kbd> to remove the moving border when you are done.</li>
+</ol>
+<p>To <strong>move</strong> cells with the mouse, point at the border of the selection until the pointer becomes a four-way arrow, then drag. Hold <kbd>Ctrl</kbd> while dragging to copy instead.</p>
+
+<h3>Paste Special: paste only what you need</h3>
+<p>After copying, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd> (or <span class="ui">Home › Paste › Paste Special</span>). The most useful choices:</p>
+<ul>
+    <li><strong>Values</strong>: pastes the results only, not the formulas. Use it to "freeze" calculated numbers before sending a file.</li>
+    <li><strong>Formats</strong>: copies only the look (colours, borders, number format).</li>
+    <li><strong>Transpose</strong>: turns rows into columns and columns into rows.</li>
+</ul>
+
+<h2>AutoFill: the fill handle</h2>
+<p>The small square at the bottom-right corner of the selected cell is the <strong>fill handle</strong>. Drag it down or across and Excel continues a pattern:</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Type this</th><th>Drag the fill handle and get</th></tr></thead>
+    <tbody>
+        <tr><td><code>Mon</code></td><td>Tue, Wed, Thu, Fri …</td></tr>
+        <tr><td><code>January</code></td><td>February, March, April …</td></tr>
+        <tr><td><code>Part 1</code></td><td>Part 2, Part 3, Part 4 …</td></tr>
+        <tr><td><code>1</code> and <code>2</code> in two cells, select both</td><td>3, 4, 5, 6 …</td></tr>
+        <tr><td><code>10</code> and <code>20</code>, select both</td><td>30, 40, 50 … (Excel follows the step)</td></tr>
+        <tr><td><code>1</code> alone</td><td>1, 1, 1 … (hold <kbd>Ctrl</kbd> while dragging to count up instead)</td></tr>
+    </tbody>
+</table>
+</div>
+<ul>
+    <li><strong>Double-click</strong> the fill handle to fill down automatically as far as the column next to it has data. Great for long lists.</li>
+    <li><kbd>Ctrl</kbd>+<kbd>D</kbd> fills down from the cell above; <kbd>Ctrl</kbd>+<kbd>R</kbd> fills right.</li>
+    <li>After filling, a small <strong>Auto Fill Options</strong> button appears. Use it to choose "Copy Cells" or "Fill Formatting Only" if Excel guessed wrong.</li>
+</ul>
+
+<h2>Flash Fill: Excel spots your pattern</h2>
+<p>Flash Fill watches an example you type, then does the rest. Say column A has part numbers and you want only the material code in the middle:</p>
+
+<xl-grid caption="Type the first answer yourself (ST), go to B3 and press Ctrl+E. Excel fills the rest.">
+Part number | Material
+BRK-ST-0042 | ST
+SHF-AL-0107 | AL
+PLT-SS-1210 | SS
+BRK-ST-0043 | ST
+</xl-grid>
+
+<ol class="steps">
+    <li>In B2 type <strong>ST</strong> and press <kbd>Enter</kbd>.</li>
+    <li>In B3 press <kbd>Ctrl</kbd>+<kbd>E</kbd> (or <span class="ui">Data › Flash Fill</span>).</li>
+    <li>Excel fills AL, SS, ST. Check the results: if one is wrong, type the correct value in that cell and Excel adjusts the others.</li>
+</ol>
+<p>Flash Fill is perfect for splitting full names into first and last names, joining columns, or tidying codes. The results are plain values: if column A changes later, they do <em>not</em> update. For results that update, use the text formulas in lesson 12.</p>
+
+<h2>Find and Replace</h2>
+<ul>
+    <li><kbd>Ctrl</kbd>+<kbd>F</kbd> finds text anywhere in the sheet. Click <span class="ui">Find All</span> for a list of every match.</li>
+    <li><kbd>Ctrl</kbd>+<kbd>H</kbd> replaces. For example, replace "Mild Steel" with "MS" in one go. Click <span class="ui">Options</span> to search the whole workbook or match the entire cell only.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>On a new sheet, type the bolts table from this lesson (Part, Qty, Length, Delivered). Use <kbd>Tab</kbd> and <kbd>Enter</kbd> as shown.</li>
+        <li>In E1 type <strong>Item no.</strong>, in E2 type <code>1</code> and in E3 type <code>2</code>. Select E2:E3 and double-click the fill handle.</li>
+        <li>In G1 type <code>Mon</code> and drag the fill handle right to M1.</li>
+        <li>In A6 type the phone number 0722000111 so that the zero stays.</li>
+        <li>Copy A1:D4 and paste it with <strong>Transpose</strong> in A8.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: E2:E4 shows 1, 2, 3. Double-click fills only as far as the data in column D goes (row 4). Step 3: G1:M1 shows Mon to Sun. Step 4: type <code>'0722000111</code>. Step 5: after <kbd>Ctrl</kbd>+<kbd>C</kbd> on A1:D4, click A8, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>, tick <span class="ui">Transpose</span> and click OK. The headings now run down column A (rows 8 to 11) and each part becomes a column.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>A number in your list sits on the left of its cell and your total ignores it. Why?</summary><p>It is stored as text. Convert it with the warning icon (Convert to Number) or retype it without spaces.</p></details>
+    <details><summary>How do you edit part of a cell without retyping everything?</summary><p>Press <kbd>F2</kbd> (or double-click the cell, or click in the formula bar), change the part you want, then press <kbd>Enter</kbd>.</p></details>
+    <details><summary>What does Paste Special › Values do?</summary><p>It pastes the results of the copied cells without their formulas.</p></details>
+    <details><summary>Which shortcut runs Flash Fill?</summary><p><kbd>Ctrl</kbd>+<kbd>E</kbd>.</p></details>
+</div>

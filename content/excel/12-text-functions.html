@@ -1,0 +1,116 @@
+<!--{
+  "title": "Working with text: LEFT, MID, TRIM, & and TEXT",
+  "summary": "Split part numbers, clean up messy names, join text into labels and format numbers inside sentences with Excel's text functions.",
+  "module": 2
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Pull pieces out of text: LEFT, RIGHT, MID, LEN, FIND</li>
+        <li>Clean text: TRIM, PROPER, UPPER, LOWER, SUBSTITUTE</li>
+        <li>Join text: <code>&amp;</code>, CONCAT and TEXTJOIN</li>
+        <li>Put formatted numbers into text with TEXT</li>
+        <li>Convert text that looks like numbers into real numbers</li>
+        <li>The new TEXTBEFORE, TEXTAFTER and TEXTSPLIT (Microsoft 365)</li>
+    </ul>
+</div>
+
+<h2>Taking text apart</h2>
+<p>Our part numbers follow a pattern: <strong>type</strong>, <strong>material</strong>, <strong>number</strong>, separated by dashes, like <code>BRK-ST-0042</code> (bracket, steel, number 42).</p>
+<xl-grid caption="Each piece is pulled out by position. Results of text functions are text, so they line up on the left.">
+Part number | Type | Material | Number | As number | Characters
+BRK-ST-0042 | !=LEFT(A2,3) → BRK | =MID(A2,5,2) → ST | =RIGHT(A2,4) → '0042 | =VALUE(D2) → 42 | =LEN(A2) → 11
+SHF-AL-0107 | =LEFT(A3,3) → SHF | =MID(A3,5,2) → AL | =RIGHT(A3,4) → '0107 | =VALUE(D3) → 107 | =LEN(A3) → 11
+PLT-SS-1210 | =LEFT(A4,3) → PLT | =MID(A4,5,2) → SS | =RIGHT(A4,4) → '1210 | =VALUE(D4) → 1210 | =LEN(A4) → 11
+</xl-grid>
+<ul>
+    <li><code>=LEFT(text, n)</code>: the first <em>n</em> characters.</li>
+    <li><code>=RIGHT(text, n)</code>: the last <em>n</em> characters.</li>
+    <li><code>=MID(text, start, n)</code>: <em>n</em> characters starting at position <em>start</em>. In BRK-ST-0042, "S" is the 5th character (B-R-K-dash-S).</li>
+    <li><code>=LEN(text)</code>: how many characters, spaces included.</li>
+    <li><code>=VALUE(text)</code>: turns text that looks like a number ("0042") into a real number (42). A quick alternative is <code>=--D2</code> (two minus signs).</li>
+</ul>
+
+<h3>When the pieces have different lengths: FIND</h3>
+<p>LEFT(A2,3) only works if the type code is always 3 letters. If codes vary (like <code>BRKT-ST-0042</code>), find the dash instead:</p>
+<pre><code>=FIND("-", A2)                → 4  (the dash is the 4th character)
+=LEFT(A2, FIND("-", A2) - 1)  → BRK  (everything before the first dash)</code></pre>
+<p>FIND is case-sensitive; SEARCH does the same but ignores case and allows wildcards.</p>
+
+<h2>Cleaning text</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Formula</th><th>Turns</th><th>Into</th></tr></thead>
+    <tbody>
+        <tr><td><code>=TRIM(A2)</code></td><td>"&nbsp;&nbsp;john&nbsp;&nbsp;&nbsp;kamau&nbsp;"</td><td>"john kamau" (extra spaces removed, single spaces between words kept)</td></tr>
+        <tr><td><code>=PROPER(A2)</code></td><td>"john kamau"</td><td>"John Kamau"</td></tr>
+        <tr><td><code>=UPPER(A2)</code></td><td>"brk-st-0042"</td><td>"BRK-ST-0042"</td></tr>
+        <tr><td><code>=LOWER(A2)</code></td><td>"STEEL"</td><td>"steel"</td></tr>
+        <tr><td><code>=SUBSTITUTE(A2,"-","/")</code></td><td>"BRK-ST-0042"</td><td>"BRK/ST/0042"</td></tr>
+        <tr><td><code>=PROPER(TRIM(A2))</code></td><td>"&nbsp;&nbsp;JOHN&nbsp;&nbsp;KAMAU"</td><td>"John Kamau" (functions can be combined)</td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="tip">
+    <p class="box-title">Tip: why TRIM matters</p>
+    <p>"Steel" and "Steel " (with a space at the end) look the same, but to Excel they are different, so COUNTIF and lookups miss them. Data copied from other systems is full of extra spaces. TRIM first, then calculate.</p>
+</div>
+
+<h3>Making the cleaned text permanent</h3>
+<p>Formulas need the original column to stay. To replace the messy data with the clean version: write the formulas in a helper column, copy them, then <span class="ui">Paste Special › Values</span> over the original column, and delete the helper column.</p>
+
+<h2>Joining text</h2>
+<p>The <code>&amp;</code> operator glues pieces together. Put spaces and units in quotes:</p>
+<xl-grid caption="D2 builds a size label from three numbers. F2 puts a nicely formatted amount into a sentence.">
+Length | Width | Thickness | Size label | Price | Price text
+1000 | 500 | 6 | !=A2&" × "&B2&" × "&C2&" mm" → 1000 × 500 × 6 mm | 4474.5 | ="KES "&TEXT(E2,"#,##0.00") → KES 4,474.50
+600 | 300 | 5 | =A3&" × "&B3&" × "&C3&" mm" → 600 × 300 × 5 mm | 1342.35 | ="KES "&TEXT(E3,"#,##0.00") → KES 1,342.35
+</xl-grid>
+<ul>
+    <li><code>=CONCAT(A2, " × ", B2)</code> does the same as &amp; (Excel 2019 and newer; older versions call it CONCATENATE).</li>
+    <li><code>=TEXTJOIN(", ", TRUE, A2:A10)</code> joins a whole range with a separator and skips empty cells (TRUE). Handy for "Materials used: Steel, Stainless, Aluminium".</li>
+</ul>
+
+<h3>TEXT: numbers and dates inside text</h3>
+<p>If you join a number directly, you lose its formatting: <code>="Total: "&amp;E2</code> gives "Total: 4474.5". TEXT formats the number first using the same codes as custom formats (lesson 6):</p>
+<pre><code>="Total: KES "&amp;TEXT(E2,"#,##0.00")       → Total: KES 4,474.50
+="Delivery on "&amp;TEXT(G2,"dddd d mmmm")   → Delivery on Friday 15 January</code></pre>
+<p>(Here G2 holds the date 15-Jan-2027.)</p>
+<p>The result of TEXT is text, so use it only for labels, never for numbers you still need to calculate with.</p>
+
+<h2>New in Microsoft 365: TEXTBEFORE, TEXTAFTER, TEXTSPLIT</h2>
+<p>If you have Microsoft 365, splitting text gets much easier:</p>
+<pre><code>=TEXTBEFORE(A2, "-")        → BRK   (before the first dash)
+=TEXTAFTER(A2, "-")         → ST-0042
+=TEXTAFTER(A2, "-", -1)     → 0042  (after the last dash)
+=TEXTSPLIT(A2, "-")         → BRK | ST | 0042  (spills into three cells)</code></pre>
+<p>The results of TEXTSPLIT "spill" into the cells to the right. You'll learn about spilling in lesson 23.</p>
+
+<div class="note">
+    <p class="box-title">Formulas or Flash Fill?</p>
+    <p>Flash Fill (<kbd>Ctrl</kbd>+<kbd>E</kbd>, lesson 3) is faster for a one-off clean-up. Formulas are better when the data will change or grow, because they update automatically.</p>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L12</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Fill in the Type, Material, Number, As number and Characters columns with formulas.</li>
+        <li>Write a formula that builds a description like <code>BRK in ST, no. 42</code> from the pieces.</li>
+        <li>Build the size labels in D2:D3 and the price text in F2:F3.</li>
+        <li>For the part number <code>BRKT-STEEL-0042</code>, write a formula that returns everything before the first dash, without using TEXTBEFORE.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: <code>=B2&amp;" in "&amp;C2&amp;", no. "&amp;E2</code>.</p>
+        <p>Step 4: <code>=LEFT(A2,FIND("-",A2)-1)</code> → BRKT.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What does =MID("SHF-AL-0107",5,2) return?</summary><p>AL.</p></details>
+    <details><summary>Why might COUNTIF(A:A,"Steel") miss some steel rows?</summary><p>Some cells may have extra spaces ("Steel ") or other hidden characters. Clean them with TRIM.</p></details>
+    <details><summary>How do you show 4474.5 as "KES 4,474.50" inside a sentence?</summary><p><code>="KES "&amp;TEXT(E2,"#,##0.00")</code>.</p></details>
+</div>

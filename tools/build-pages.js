@@ -396,6 +396,7 @@ function footer(extraScripts = '') {
                 <h2>Learn</h2>
                 <a href="../training/index.html">CAD training</a>
                 <a href="../exams/index.html">SolidWorks exam practice</a>
+                <a href="../excel/index.html">Free Excel course</a>
                 <a href="../library/index.html">Library</a>
                 <a href="../blog/index.html">CAD Tips</a>
                 <a href="../verify/index.html">Verify a certificate</a>
@@ -1187,7 +1188,18 @@ ${seatDeposit(T)}                        <a class="btn btn-outline" href="../ind
             </div>
         </section>
 
-${leadMagnet('../')}${downloadsBand('../')}
+${leadMagnet('../')}${downloadsBand('../')}${EXCEL ? `
+        <section class="section verify-band xl-band">
+            <div class="container verify-cta">
+                <span class="verify-cta-icon">${icon('chart')}</span>
+                <div>
+                    <h2>New: a free Excel course</h2>
+                    <p>${EXCEL.lessons.length} step-by-step lessons from zero to PivotTables, dashboards and macros, with a practice workbook.</p>
+                </div>
+                <a class="btn btn-navy" href="../excel/">Start learning Excel ${icon('arrow')}</a>
+            </div>
+        </section>
+` : ''}
         <section class="section verify-band">
             <div class="container verify-cta">
                 <span class="verify-cta-icon">${icon('award')}</span>
@@ -2272,6 +2284,309 @@ function libraryPage() {
 ` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/pdf-viewer.js?v=5"></script>\n');
 }
 
+/* ---------- Free Excel course: content/excel/ → excel/ ----------
+   content/excel/course.json   the course title, modules and practice workbook
+   content/excel/NN-slug.html  one lesson per file, in NN order, with a header like the blog's:
+       <!--{ "title": "...", "summary": "...", "module": 2, "minutes": 25,
+             "needs": "Excel 2021 or Microsoft 365" }-->       (needs is optional)
+   Spreadsheet examples are typed as plain text and drawn like an Excel sheet:
+       <xl-grid caption="Text under the sheet" start="A1">
+       Item | Qty | Price (KES) | Total
+       Bolt M10 | 20 | 15 | !=B2*C2 → 300
+       </xl-grid>
+   Cells are split by "|". "=formula → result" shows the result, and the formula with the
+   sheet's Show formulas button. A cell starting with "!" is highlighted as the selected cell
+   and shown in the formula bar. [r] [g] [y] [b] at the start of a cell give it a red, green,
+   yellow or blue fill (for conditional formatting). A leading ' keeps a number as text, as in
+   Excel. A cell starting with "~" is a result spilled by a dynamic array formula: shown on
+   the page, left empty in the practice workbook. **text** is bold, a line with only "-" is an empty row.
+   The first row is styled as headings unless the tag has nohead; start="B3" moves the
+   top-left cell; rows="1,2,5,6" sets the row numbers (a filtered list); bar="no" hides the
+   formula bar; practice="no" leaves the sheet out of the practice workbook, and hidden puts
+   it in the workbook without showing it on the page (tools/build-excel-workbook.py reads
+   the same blocks). */
+const XL = 'content/excel';
+const XL_CSS = '<link rel="stylesheet" href="../css/course.css?v=1">';
+const XL_JS = '    <script defer src="../js/course.js?v=1"></script>\n';
+const xlCol = (n) => { let s = ''; for (n += 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };
+const xlRef = (ref) => { const m = /^([A-Z]{1,3})(\d+)$/.exec(String(ref || 'A1').toUpperCase()); if (!m) throw new Error('xl-grid: bad start="' + ref + '"'); return { col: [...m[1]].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1, row: Number(m[2]) }; };
+const XL_RIGHT = /^[-+(]?(KES\s?)?[-+]?(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?%?\)?(\s?(mm|cm|m|kg|g|N|kN|MPa|GPa|h|hrs?|days?|pcs|mm⁴|N·mm))?$|^\d{1,2}[-/ ][A-Z][a-z]{2}([-/ ]\d{2,4})?$|^\d{1,2}\/\d{1,2}\/\d{2,4}$|^\d{1,2}:\d{2}( ?[AP]M)?$|^\d{4}-\d{2}-\d{2}$/;
+const XL_CENTER = /^(#[A-Z0-9/]+[!?]?|#+|TRUE|FALSE)$/;
+function xlInline(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+function xlGrid(attrText, body) {
+    const a = {};
+    attrText.replace(/([\w-]+)(?:="([^"]*)")?/g, (m, k, v) => { a[k] = v === undefined ? true : v; });
+    const start = xlRef(a.start);
+    const lines = body.split('\n').map((l) => l.trim()).filter((l) => l !== '');
+    const rows = lines.map((l) => (l === '-' ? [] : l.split('|').map((c) => c.trim())));
+    const width = Math.max(1, ...rows.map((r) => r.length));
+    const nums = a.rows ? String(a.rows).split(',').map((x) => Number(x.trim())) : null;
+    if (nums && nums.length !== rows.length) throw new Error('xl-grid: rows="' + a.rows + '" needs ' + rows.length + ' numbers');
+    const rowNo = (r) => (nums ? nums[r] : start.row + r);
+    let sel = null, hasF = false;
+    const cellHtml = (raw, r, c) => {
+        let t = raw, cls = [];
+        for (let m; (m = /^(!|~|\[([rgyb])\])\s*/.exec(t)); ) {   // the marks may come in any order
+            t = t.slice(m[0].length);
+            cls.push(m[1] === '!' ? 'is-sel' : m[1] === '~' ? 'xl-spill' : 'xl-fill-' + m[2]);   // ~ = a value spilled from a formula above or left
+        }
+        const addr = xlCol(start.col + c) + rowNo(r);
+        const f = /^(=.*?)\s*→\s*(.*)$/.exec(t);
+        let shown = f ? f[2] : t;
+        const asText = /^(\*\*)?'/.test(shown);   // a leading ' marks text, as in Excel: shown without it, on the left
+        if (asText) shown = shown.replace(/^(\*\*)?'/, '$1');
+        let html;
+        if (f) {
+            hasF = true; cls.push('xl-f');
+            html = '<span class="xl-val">' + xlInline(shown) + '</span><code class="xl-code">' + esc(f[1]) + '</code>';
+        } else html = xlInline(shown);
+        const plain = shown.replace(/\*\*/g, '');
+        if (XL_CENTER.test(plain)) cls.push('xl-c'); else if (plain && !asText && XL_RIGHT.test(plain)) cls.push('xl-r');
+        if (r === 0 && !a.nohead) cls.push('xl-h');
+        if (cls.includes('is-sel') && !sel) sel = { addr, content: f ? f[1] : t.replace(/\*\*/g, ''), col: start.col + c, row: rowNo(r) };
+        return '<td' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') + '>' + html + '</td>';
+    };
+    const bodyRows = rows.map((r, i) => {
+        const cells = [];
+        for (let c = 0; c < width; c++) cells.push(cellHtml(r[c] || '', i, c));
+        return '<tr><th scope="row">' + rowNo(i) + '</th>' + cells.join('') + '</tr>';
+    });
+    const heads = [];
+    for (let c = 0; c < width; c++) heads.push('<th scope="col">' + xlCol(start.col + c) + '</th>');
+    let html = bodyRows.join('\n');
+    let headHtml = heads.join('');
+    if (sel) {   // light up the selected cell's column letter and row number, as Excel does
+        headHtml = headHtml.replace('<th scope="col">' + xlCol(sel.col) + '</th>', '<th scope="col" class="is-on">' + xlCol(sel.col) + '</th>');
+        html = html.replace('<tr><th scope="row">' + sel.row + '</th>', '<tr><th scope="row" class="is-on">' + sel.row + '</th>');
+    }
+    if (a.hidden) return '';   // only for the practice workbook
+    const bar = sel && a.bar !== 'no' ? `<div class="xl-bar" aria-label="Formula bar"><span class="xl-name">${esc(sel.addr)}</span><span class="xl-fx">fx</span><code class="xl-input">${esc(sel.content)}</code></div>` : '';
+    return `<figure class="xl${hasF ? ' has-f' : ''}${nums ? ' xl-filtered' : ''}">${bar}<div class="xl-scroll"><table class="xl-grid"><thead><tr><th class="xl-corner"></th>${headHtml}</tr></thead><tbody>
+${html}
+</tbody></table></div>${a.caption || hasF ? `<figcaption>${a.caption ? '<span>' + xlInline(a.caption) + '</span>' : ''}${hasF ? '<button type="button" class="xl-toggle" aria-pressed="false">Show formulas</button>' : ''}</figcaption>` : ''}</figure>`;
+}
+
+function loadExcelCourse() {
+    if (!fs.existsSync(path.join(ROOT, XL, 'course.json'))) return null;
+    const course = JSON.parse(read(XL + '/course.json'));
+    const files = fs.readdirSync(path.join(ROOT, XL)).filter((f) => /^\d+-[a-z0-9-]+\.html$/.test(f)).sort();
+    course.lessons = files.map((f, i) => {
+        const src = read(XL + '/' + f);
+        const m = src.match(/^\s*<!--\s*(\{[\s\S]*?\})\s*-->/);
+        if (!m) throw new Error(XL + '/' + f + ': missing the <!--{ ... }--> header');
+        const meta = JSON.parse(m[1]);
+        const used = new Set();
+        const body = src.slice(m[0].length).trim()
+            .replace(/<xl-grid\b([^>]*)>([\s\S]*?)<\/xl-grid>/g, (x, at, b) => xlGrid(at, b))
+            .replace(/<h2>([\s\S]*?)<\/h2>/g, (x, t) => {   // ids so a heading can be linked to
+                let id = t.replace(/<[^>]+>/g, '').toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'part';
+                while (used.has(id)) id += '-2';
+                used.add(id);
+                return '<h2 id="' + id + '">' + t + '</h2>';
+            });
+        const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+        return Object.assign({ slug: f.replace(/^\d+-/, '').replace(/\.html$/, ''), n: i + 1, body, minutes: Math.max(5, Math.round(words / 120)) }, meta);
+    });
+    course.modules.forEach((mod) => { mod.lessons = course.lessons.filter((l) => l.module === mod.n); });
+    course.lessons.forEach((l) => { l.mod = course.modules.find((mod) => mod.n === l.module); if (!l.mod) throw new Error(l.slug + ': no module ' + l.module + ' in course.json'); });
+    course.hours = Math.round(course.lessons.reduce((s, l) => s + l.minutes, 0) / 60);
+    return course;
+}
+
+function excelSide(course, current) {
+    return `<details class="xl-toc" open data-no-i18n>
+                        <summary>Course contents <span class="xl-toc-count" data-xl-count></span></summary>
+                        <nav aria-label="Excel course lessons">
+${course.modules.map((mod) => `                            <p class="xl-toc-mod">Module ${mod.n} · ${esc(mod.title)}</p>
+                            <ol start="${mod.lessons[0] ? mod.lessons[0].n : 1}">
+${mod.lessons.map((l) => `                                <li><a href="${esc(l.slug)}.html" data-lesson="${esc(l.slug)}"${l === current ? ' aria-current="page"' : ''}><span class="xl-num">${l.n}</span><span>${esc(l.title)}</span></a></li>`).join('\n')}
+                            </ol>`).join('\n')}
+                        </nav>
+                    </details>`;
+}
+
+function excelLessonPage(course, l) {
+    const url = SITE + 'excel/' + l.slug + '.html';
+    const all = course.lessons, prev = all[l.n - 2], next = all[l.n];
+    const jsonld = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: l.title,
+        description: l.summary,
+        url,
+        image: SITE + 'og-image.jpg?v=2',
+        datePublished: course.published || course.updated,
+        dateModified: course.updated,
+        inLanguage: 'en',
+        isAccessibleForFree: true,
+        author: { '@type': 'Person', name: 'Edison Ochieng', url: SITE },
+        publisher: { '@type': 'Organization', name: 'Nexus CAD Studio' },
+        isPartOf: { '@type': 'Course', name: course.title, url: SITE + 'excel/' }
+    };
+    return head({ title: l.title + ' | Free Excel course, lesson ' + l.n, description: l.summary, url, image: SITE + 'og-image.jpg?v=2', type: 'article', jsonld }).replace('</head>', '    ' + XL_CSS + '\n</head>') + '\n' + header('training') + `
+    <main id="main">
+        <section class="page-hero theme-${esc(l.mod.theme)}">
+            <div class="container page-hero-inner xl-hero">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="index.html">Free Excel course</a><span aria-hidden="true">/</span><a href="index.html#module-${l.mod.n}">Module ${l.mod.n}</a>
+                </nav>
+                <p class="page-kicker" data-no-i18n>Lesson ${l.n} of ${all.length} · ${esc(l.mod.title)}</p>
+                <h1 class="page-title" data-no-i18n>${esc(l.title)}</h1>
+                <p class="page-lede" data-no-i18n>${esc(l.summary)}</p>
+                <p class="page-byline" data-no-i18n><span>About ${l.minutes} minutes</span>${l.needs ? ' · <span>' + esc(l.needs) + '</span>' : ''}</p>
+            </div>
+        </section>
+
+        <section class="section article-wrap xl-wrap">
+            <div class="container xl-layout">
+                <aside class="xl-side">
+                    <!--XL-NOI18N-->${excelSide(course, l)}<!--/XL-NOI18N-->
+                </aside>
+                <div class="xl-main">
+                    <p class="article-lang-note">This course is available in English only.</p>
+                    <!--XL-NOI18N--><article class="article xl-article" data-no-i18n>
+${l.body.replace(/^/gm, '                        ')}
+                    </article><!--/XL-NOI18N-->
+
+                    <div class="xl-finish">
+                        <button type="button" class="btn btn-navy xl-done" data-done="${esc(l.slug)}" aria-pressed="false">${icon('check')} <span>Mark lesson ${l.n} as complete</span></button>
+                        <a class="btn btn-outline" href="../${esc(course.workbook)}" download>${icon('doc')} Practice workbook (.xlsx)</a>
+                    </div>
+
+                    <nav class="pager xl-pager" aria-label="Lessons" data-no-i18n>
+                        ${prev ? `<a class="pager-link prev" href="${esc(prev.slug)}.html"><small>Previous lesson</small><span>${prev.n}. ${esc(prev.title)}</span></a>` : '<span></span>'}
+                        <a class="pager-link all" href="index.html">All lessons</a>
+                        ${next ? `<a class="pager-link next" href="${esc(next.slug)}.html"><small>Next lesson</small><span>${next.n}. ${esc(next.title)}</span></a>` : '<span></span>'}
+                    </nav>
+                </div>
+            </div>
+        </section>
+${excelTeacherBand()}    </main>
+` + footer(XL_JS);
+}
+
+function excelTeacherBand() {
+    return `
+        <section class="section verify-band xl-teacher">
+            <div class="container verify-cta">
+                <span class="verify-cta-icon">${icon('users')}</span>
+                <div>
+                    <h2>Prefer learning with a teacher?</h2>
+                    <p>Join a live class, one-on-one or as a team, online or in Nairobi. Ask on WhatsApp.</p>
+                </div>
+                <a class="btn btn-navy" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hello Edison, I would like to learn Excel with a teacher.')}" target="_blank" rel="noopener">${icon('whatsapp')} Ask on WhatsApp</a>
+            </div>
+        </section>
+`;
+}
+
+function excelIndexPage(course) {
+    const url = SITE + 'excel/';
+    const n = course.lessons.length;
+    const jsonld = {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: course.title,
+        description: course.description,
+        url,
+        inLanguage: 'en',
+        isAccessibleForFree: true,
+        educationalLevel: 'Beginner',
+        provider: { '@type': 'Organization', name: 'Nexus CAD Studio', sameAs: SITE },
+        offers: { '@type': 'Offer', category: 'Free', price: 0, priceCurrency: 'KES' },
+        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT' + course.hours + 'H' },
+        syllabusSections: course.modules.map((mod) => ({ '@type': 'Syllabus', name: 'Module ' + mod.n + ': ' + mod.title, description: mod.summary })),
+        hasPart: course.lessons.map((l) => ({ '@type': 'Article', name: l.title, url: SITE + 'excel/' + l.slug + '.html' }))
+    };
+    const first = course.lessons[0];
+    return head({ title: 'Free Excel course for beginners: learn Excel from zero | Nexus CAD Studio', description: course.description, url, image: SITE + 'og-image.jpg?v=2', type: 'website', jsonld }).replace('</head>', '    ' + XL_CSS + '\n</head>') + '\n' + header('training') + `
+    <main id="main">
+        <section class="page-hero theme-green">
+            <div class="container page-hero-inner">
+                <nav class="crumbs" aria-label="Breadcrumb">
+                    <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../training/index.html">Training</a><span aria-hidden="true">/</span><span aria-current="page">Free Excel course</span>
+                </nav>
+                <p class="page-kicker">Free course · ${n} lessons</p>
+                <h1 class="page-title">Learn Excel from <em>zero</em>.</h1>
+                <p class="page-lede">${esc(course.lede)}</p>
+                <div class="xl-hero-actions">
+                    <a class="btn btn-sun" href="${esc(first.slug)}.html" data-xl-continue>Start lesson 1 ${icon('arrow')}</a>
+                    <a class="btn btn-outline-light" href="../${esc(course.workbook)}" download>${icon('doc')} Practice workbook</a>
+                </div>
+                <ul class="xl-stats">
+                    <li><strong>${n}</strong> lessons</li>
+                    <li><strong>${course.modules.length}</strong> modules</li>
+                    <li><strong>~${course.hours}</strong> hours</li>
+                    <li><strong>Free</strong> no sign-up</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section xl-how">
+            <div class="container">
+                <header class="section-head center">
+                    <p class="kicker">How it works</p>
+                    <h2 class="section-title">One lesson a day, <em>hands on</em>.</h2>
+                    <p class="section-lede">Every lesson explains one skill step by step, then gives you a task to do yourself in Excel.</p>
+                </header>
+                <ol class="xl-how-grid">
+                    <li><span class="xl-how-n">1</span><h3>Open Excel next to the lesson</h3><p>Read a step, then do it. Typing along is how it sticks. On a phone? Use a laptop if you can: Excel is much easier with a keyboard and mouse.</p></li>
+                    <li><span class="xl-how-n">2</span><h3>Use the practice workbook</h3><p>It has a sheet for every lesson with the example data ready. Blue cells are where you write the formulas, and each one tells you the answer to check against.</p></li>
+                    <li><span class="xl-how-n">3</span><h3>Try before you peek</h3><p>Each lesson ends with exercises and a quick check. The answers are hidden until you tap them.</p></li>
+                    <li><span class="xl-how-n">4</span><h3>Track your progress</h3><p>Mark lessons as complete. Your progress is saved in this browser, with no account needed.</p></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section xl-modules" id="lessons">
+            <div class="container">
+                <div class="xl-progress" data-xl-progress hidden>
+                    <div><strong data-xl-progress-text>0 of ${n} lessons complete</strong><a href="${esc(first.slug)}.html" data-xl-continue>Continue ${icon('arrow')}</a></div>
+                    <div class="xl-progress-bar"><span data-xl-progress-bar></span></div>
+                </div>
+<!--XL-NOI18N-->
+${course.modules.map((mod) => `                <article class="xl-module theme-${esc(mod.theme)}" id="module-${mod.n}" data-no-i18n>
+                    <header class="xl-module-head">
+                        <span class="xl-module-icon">${icon(mod.icon || 'cube')}</span>
+                        <div>
+                            <p class="xl-module-kicker">Module ${mod.n} · ${mod.lessons.length} lessons</p>
+                            <h2>${esc(mod.title)}</h2>
+                            <p>${esc(mod.summary)}</p>
+                        </div>
+                    </header>
+                    <ol class="xl-lessons" start="${mod.lessons[0] ? mod.lessons[0].n : 1}">
+${mod.lessons.map((l) => `                        <li><a href="${esc(l.slug)}.html" data-lesson="${esc(l.slug)}"><span class="xl-num">${l.n}</span><span class="xl-lesson-text"><strong>${esc(l.title)}</strong><small>${esc(l.summary)}</small></span><span class="xl-min">${l.minutes} min</span></a></li>`).join('\n')}
+                    </ol>
+                </article>`).join('\n')}
+<!--/XL-NOI18N-->
+            </div>
+        </section>
+
+        <section class="section xl-versions">
+            <div class="container narrow">
+                <header class="section-head center">
+                    <p class="kicker">Before you start</p>
+                    <h2 class="section-title">Which Excel do <em>you need</em>?</h2>
+                    <p class="section-lede">Any recent Excel works for most of the course. Lessons that need a newer version say so at the top.</p>
+                </header>
+                <div class="xl-table-wrap">
+                    <table class="xl-versions-table">
+                        <thead><tr><th scope="col">Version</th><th scope="col">Cost</th><th scope="col">Lessons you can follow</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Excel for Microsoft 365 (Windows or Mac)</th><td>Subscription</td><td>All ${n} lessons. The best choice if you have it.</td></tr>
+                            <tr><th scope="row">Excel 2021 or 2024</th><td>One-off purchase</td><td>All lessons. Excel 2021 has no LAMBDA (part of lesson 24).</td></tr>
+                            <tr><th scope="row">Excel 2016 or 2019</th><td>One-off purchase</td><td>Most lessons. No XLOOKUP or dynamic arrays: the lessons show the older formulas to use instead.</td></tr>
+                            <tr><th scope="row">Excel for the web (office.com)</th><td>Free with a Microsoft account</td><td>Most lessons. No VBA macros, and Power Query is limited.</td></tr>
+                            <tr><th scope="row">Google Sheets</th><td>Free with a Google account</td><td>Most formulas work the same. Menus and some features are different.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+${excelTeacherBand()}${newsletter()}    </main>
+` + footer(XL_JS);
+}
+
 /* ---------- Homepage cards ---------- */
 function homeCards(posts) {
     return posts.slice(0, 3).map((x) => postCard(x, 'blog/')).join('\n                    ');
@@ -2299,6 +2614,7 @@ ${[
         u('exams/', '0.8', 'monthly'),
         u('verify/', '0.4', 'yearly'),
         u('library/', '0.7', 'monthly'),
+        ...(EXCEL ? [u('excel/', '0.9', 'monthly', EXCEL.updated), ...EXCEL.lessons.map((l) => u('excel/' + l.slug + '.html', '0.7', 'yearly', l.updated || EXCEL.updated))] : []),
         ...(loadCampaign() ? [u('offer/', '0.6', 'weekly')] : []),
         ...posts.map((p) => u('blog/' + p.slug + '.html', '0.7', 'yearly', p.updated || p.date)),
         ...projects.map((p) => u('projects/' + p.id + '.html', '0.7', 'yearly'))
@@ -2352,6 +2668,8 @@ function searchIndex(projects, posts) {
         { k: 'page', t: 'Track your project', d: 'Check the status of your project with your reference.', u: 'track/index.html', x: 'status progress order client reference tracker delivery' },
         { k: 'page', t: 'CAD Tips', d: 'All articles on CAD software, DFM and working with a designer.', u: 'blog/index.html', x: 'blog articles tips tutorials' },
         { k: 'page', t: 'Library', d: 'Reports, guides and profiles to read as a flipbook: zoom, full screen and share a page.', u: 'library/index.html', x: 'library pdf report guide profile flipbook read document portfolio rate card' },
+        ...(EXCEL ? [{ k: 'page', t: 'Free Excel course: learn Excel from zero', d: EXCEL.lessons.length + ' free step-by-step lessons for complete beginners, with exercises and a practice workbook.', u: 'excel/index.html', x: 'excel microsoft spreadsheet course free learn beginner lessons tutorial formulas functions xlookup vlookup pivot table charts power query dashboard macros vba workbook' },
+            ...EXCEL.lessons.map((l) => ({ k: 'article', t: 'Excel lesson ' + l.n + ': ' + l.title, d: l.summary, u: 'excel/' + l.slug + '.html', x: 'excel ' + strip(l.body).slice(0, 900) }))] : []),
         ...posts.map((p) => ({ k: 'article', t: p.title, d: p.description, u: 'blog/' + p.slug + '.html', x: (p.tags || []).join(' ') + ' ' + strip(p.body).slice(0, 1200) })),
         ...ctxP.window.PACKAGES.map((p) => ({ k: 'service', t: p.name, d: p.description, p: p.price ? 'From ' + p.price : '', u: 'index.html#pricing', x: (p.includes || []).join(' ') + ' ' + p.category })),
         ...faqs
@@ -2394,6 +2712,7 @@ const posts = loadPosts();
 projects.forEach((p, i) => write('projects/' + p.id + '.html', projectPage(p, i, projects)));
 posts.forEach((p, i) => write('blog/' + p.slug + '.html', postPage(p, i, posts)));
 write('blog/index.html', blogIndex(posts));
+const EXCEL = loadExcelCourse();   // the free Excel course (content/excel/), also linked from the training page
 const TRAINING = loadTraining();
 write('training/index.html', trainingPage(TRAINING));
 // One page per course; pages for courses no longer in the sheet are removed
@@ -2406,6 +2725,13 @@ write('offer/index.html', offerPage(CAMPAIGN));
 write('share/index.html', sharePage(TRAINING, CAMPAIGN));
 write('verify/index.html', verifyPage());
 write('library/index.html', libraryPage());
+// The free Excel course; pages for lessons no longer in content/excel/ are removed
+if (EXCEL) {
+    write('excel/index.html', excelIndexPage(EXCEL));
+    EXCEL.lessons.forEach((l) => write('excel/' + l.slug + '.html', excelLessonPage(EXCEL, l)));
+    const keep = new Set(EXCEL.lessons.map((l) => l.slug + '.html').concat('index.html'));
+    fs.readdirSync(path.join(ROOT, 'excel')).filter((f) => f.endsWith('.html') && !keep.has(f)).forEach((f) => { fs.rmSync(path.join(ROOT, 'excel', f)); console.log('  removed excel/' + f); });
+}
 write('start/index.html', startPage());
 write(LEAD.page, cheatSheetPage());
 write('account/index.html', accountPage());
@@ -2470,7 +2796,8 @@ function wantedTranslations() {
         if (k.length > 1 && k.length <= 4500 && /\p{L}{2}/u.test(k) && !/^(https?:|mailto:|tel:)|@|\.(html|pdf|jpg|png|glb)\b/i.test(k) && !known(k)) found.add(k);
     };
     const fromHtml = (html) => {
-        const h = html.replace(/<(script|style|svg|code|noscript|textarea)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
+        const h = html.replace(/<!--XL-NOI18N-->[\s\S]*?<!--\/XL-NOI18N-->/g, ' ')   // Excel course lessons: English only, like the articles
+            .replace(/<(script|style|svg|code|noscript|textarea)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ')
             .replace(/<div class="syl-body" data-no-i18n>[\s\S]*?<\/details>/g, ' ');   // syllabus topics: kept in English, like the software menus
         for (const m of h.matchAll(/\s(?:alt|title|placeholder|aria-label)="([^"]*)"/g)) add(m[1]);
         h.replace(/^[\s\S]*?<body[^>]*>/i, '').split(/<[^>]+>/).forEach(add);

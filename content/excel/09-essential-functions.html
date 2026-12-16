@@ -1,0 +1,145 @@
+<!--{
+  "title": "Essential functions: SUM, AVERAGE, MIN, MAX, COUNT, ROUND",
+  "summary": "How functions work, AutoSum, and the everyday functions for totals, averages, extremes, counting and rounding, with a quality-control example.",
+  "module": 2
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>What a function is and how to read its arguments</li>
+        <li>AutoSum, the fastest button in Excel</li>
+        <li>SUM, AVERAGE, MIN, MAX</li>
+        <li>COUNT, COUNTA and COUNTBLANK, and how they differ</li>
+        <li>ROUND, ROUNDUP and ROUNDDOWN, including buying full lengths of material</li>
+        <li>Finding any function with Insert Function</li>
+    </ul>
+</div>
+
+<h2>What is a function?</h2>
+<p>A <strong>function</strong> is a ready-made calculation with a name. Instead of writing <code>=B2+B3+B4+B5+B6+B7+B8+B9</code>, you write <code>=SUM(B2:B9)</code>. Excel has over 400 functions, but about 20 of them do most of the work.</p>
+<p>Every function has the same shape:</p>
+<pre><code>=FUNCTIONNAME(argument1, argument2, …)</code></pre>
+<ul>
+    <li>The name, then brackets.</li>
+    <li>Inside the brackets, the <strong>arguments</strong>: the information the function needs, separated by commas. (In some countries Excel uses semicolons <code>;</code> instead of commas. Use whatever your Excel shows in its tooltips.)</li>
+    <li>Arguments can be numbers, cells, ranges, text in quotes, or even other functions.</li>
+</ul>
+<p>As you type <code>=SUM(</code>, a yellow <strong>tooltip</strong> appears showing the arguments: <code>SUM(number1, [number2], …)</code>. Arguments in square brackets are optional.</p>
+
+<h2>AutoSum</h2>
+<ol class="steps">
+    <li>Click the empty cell right under a column of numbers.</li>
+    <li>Press <kbd>Alt</kbd>+<kbd>=</kbd> (or click <span class="ui">Home › AutoSum</span>, the Σ symbol).</li>
+    <li>Excel writes <code>=SUM(…)</code> and guesses the range with a moving border. Check the guess, then press <kbd>Enter</kbd>.</li>
+</ol>
+<p>Click the small arrow next to the AutoSum button for Average, Count Numbers, Max and Min in the same way.</p>
+
+<h2>The quality-control example</h2>
+<p>A workshop turned eight shafts with a nominal diameter of 25.00 mm and measured them. Sample S6 was not measured. Let's describe the batch:</p>
+
+<xl-grid caption="The measurements. B7 is empty because S6 was not measured.">
+Sample | Diameter (mm)
+S1 | 25.02
+S2 | 24.98
+S3 | 25.01
+S4 | 25.05
+S5 | 24.97
+S6 |
+S7 | 25.00
+S8 | 24.99
+</xl-grid>
+
+<xl-grid start="D1" caption="The statistics, on the same sheet in columns D and E.">
+Statistic | Result
+Total | =SUM(B2:B9) → 175.02
+Average | !=AVERAGE(B2:B9) → 25.00286
+Smallest | =MIN(B2:B9) → 24.97
+Largest | =MAX(B2:B9) → 25.05
+Measured | =COUNT(B2:B9) → 7
+Samples | =COUNTA(A2:A9) → 8
+Not measured | =COUNTBLANK(B2:B9) → 1
+Average (3 dp) | =ROUND(AVERAGE(B2:B9),3) → 25.003
+Range | =MAX(B2:B9)-MIN(B2:B9) → 0.08
+</xl-grid>
+
+<h3>SUM, AVERAGE, MIN and MAX</h3>
+<ul>
+    <li><code>=SUM(B2:B9)</code> adds all the numbers in the range. You can give several ranges: <code>=SUM(B2:B9, D2:D9)</code>.</li>
+    <li><code>=AVERAGE(B2:B9)</code> is the mean. Note it ignores the empty cell B7, so it divides by 7, not 8. (An empty cell is ignored; a cell containing 0 is included. That difference matters!)</li>
+    <li><code>=MIN(…)</code> and <code>=MAX(…)</code> give the smallest and largest. Largest minus smallest is the <strong>range</strong> of the batch: 0.08 mm here.</li>
+</ul>
+
+<h3>The three counting functions</h3>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Function</th><th>Counts</th><th>Here</th></tr></thead>
+    <tbody>
+        <tr><td><code>COUNT</code></td><td>Cells containing <strong>numbers</strong> (and dates)</td><td>7 measurements</td></tr>
+        <tr><td><code>COUNTA</code></td><td>Cells that are <strong>not empty</strong> (numbers, text, anything)</td><td>8 sample names</td></tr>
+        <tr><td><code>COUNTBLANK</code></td><td><strong>Empty</strong> cells</td><td>1 missing measurement</td></tr>
+    </tbody>
+</table>
+</div>
+<p>To count cells that meet a condition ("how many are above 25.02?") you need COUNTIF, coming in lesson 11.</p>
+
+<h2>Rounding</h2>
+<p>Remember from lesson 6: formatting only changes what you see. These functions change the actual value.</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Formula</th><th>Result</th><th>What it does</th></tr></thead>
+    <tbody>
+        <tr><td><code>=ROUND(2.456, 1)</code></td><td>2.5</td><td>Normal rounding to 1 decimal place</td></tr>
+        <tr><td><code>=ROUND(2.456, 0)</code></td><td>2</td><td>To a whole number</td></tr>
+        <tr><td><code>=ROUND(1234.5, -2)</code></td><td>1200</td><td>Negative: to the nearest hundred</td></tr>
+        <tr><td><code>=ROUNDUP(4.1, 0)</code></td><td>5</td><td>Always up (away from zero)</td></tr>
+        <tr><td><code>=ROUNDDOWN(4.9, 0)</code></td><td>4</td><td>Always down (towards zero)</td></tr>
+        <tr><td><code>=MROUND(37, 5)</code></td><td>35</td><td>To the nearest multiple of 5</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>ROUNDUP for buying material</h3>
+<p>Steel tube comes in 6 m lengths. A gate needs 26.4 m of tube in total. 26.4 ÷ 6 = 4.4, but you can't buy 4.4 lengths: you need 5. ROUNDUP gives the right answer:</p>
+<xl-grid start="A12" caption="On the same sheet, from row 12. Always round UP when buying material, never to the nearest.">
+Tube needed (m) | 26.4
+Length per bar (m) | 6
+Plain division | =B12/B13 → 4.4
+**Bars to buy** | !=ROUNDUP(B12/B13,0) → **5**
+</xl-grid>
+
+<div class="tip">
+    <p class="box-title">Tip: functions inside functions</p>
+    <p><code>=ROUND(AVERAGE(B2:B9),3)</code> puts one function inside another. Excel works from the inside out: first the AVERAGE, then it rounds the answer. This is called <strong>nesting</strong>, and you will do it a lot.</p>
+</div>
+
+<h2>Finding the function you need</h2>
+<ul>
+    <li>Click the <strong>fx</strong> button next to the formula bar (or <kbd>Shift</kbd>+<kbd>F3</kbd>) to open <strong>Insert Function</strong>. Type what you want ("round up") and click Go. Choose a function and a helper window explains each argument and shows a preview of the result.</li>
+    <li>The <span class="ui">Formulas</span> tab lists all functions by category: Financial, Logical, Text, Date &amp; Time, Lookup, Math &amp; Trig and more.</li>
+    <li>While typing <code>=ROU</code>, Excel shows a list of matching functions. Press <kbd>Tab</kbd> to accept the highlighted one.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L09</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Write all nine statistics formulas in E2:E10.</li>
+        <li>Type <code>25.04</code> into B7 (S6 has now been measured). Which results change?</li>
+        <li>Now type <code>0</code> into B7 instead. What happens to the average and minimum, and why is that misleading?</li>
+        <li>A railing needs 41 m of 40 × 40 tube. How many 6 m lengths do you buy? Write the formula.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: Total becomes 200.06, Average 25.0075, Measured 8, Not measured 0. Min, Max and the range stay the same.</p>
+        <p>Step 3: the 0 counts as a real measurement: Average drops to 21.8775 and Minimum becomes 0. That's why missing data should be left <em>empty</em>, not typed as zero.</p>
+        <p>Step 4: <code>=ROUNDUP(41/6,0)</code> gives <strong>7</strong> lengths (41 ÷ 6 = 6.83).</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What is the difference between COUNT and COUNTA?</summary><p>COUNT counts only cells with numbers. COUNTA counts every cell that isn't empty.</p></details>
+    <details><summary>Which shortcut inserts AutoSum?</summary><p><kbd>Alt</kbd>+<kbd>=</kbd>.</p></details>
+    <details><summary>What does =ROUND(1876,-2) give?</summary><p>1900.</p></details>
+    <details><summary>Does AVERAGE include empty cells?</summary><p>No, empty cells are ignored. Cells containing 0 are included.</p></details>
+</div>

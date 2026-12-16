@@ -1,0 +1,118 @@
+<!--{
+  "title": "Dates and times",
+  "summary": "How Excel stores dates and times, entering them without confusion, TODAY, EDATE, EOMONTH, WORKDAY and NETWORKDAYS, project schedules and hours worked.",
+  "module": 2
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>The secret: dates and times are numbers</li>
+        <li>Typing dates so Excel never mixes up day and month</li>
+        <li>TODAY, NOW, DATE, YEAR, MONTH, DAY and TEXT</li>
+        <li>Adding days and months: EDATE and EOMONTH</li>
+        <li>Working days: WORKDAY and NETWORKDAYS for a project schedule</li>
+        <li>Calculating hours worked, including night shifts</li>
+    </ul>
+</div>
+
+<h2>Dates are numbers</h2>
+<p>Excel stores every date as a <strong>serial number</strong>: the number of days since 1 January 1900. So 1 January 1900 is 1, and 15 January 2027 is 46402. The date format just makes that number look like a date. You can see it yourself: type a date, then change its format to <em>General</em>.</p>
+<p>Because dates are numbers, you can do maths with them:</p>
+<ul>
+    <li>Date + 30 = the date 30 days later.</li>
+    <li>Later date − earlier date = the number of days between them.</li>
+</ul>
+<p>Times are <strong>fractions of a day</strong>: 12:00 noon is 0.5, 06:00 is 0.25, and one hour is 1/24. So 15 January 2027 at 18:00 is 46402.75.</p>
+
+<h2>Typing dates</h2>
+<p>Excel reads dates using your computer's region settings. In Kenya the normal order is day/month/year, but if a computer is set to the United States, <code>05/01/2027</code> means <strong>May 1</strong>, not 5 January. To be safe:</p>
+<ul>
+    <li>Type the month as a word: <code>5-Jan-2027</code> or <code>5 Jan 2027</code>. That can't be misread.</li>
+    <li>Or type year-month-day: <code>2027-01-05</code>. Excel always understands this.</li>
+    <li>If a date sits on the <strong>left</strong> of the cell, Excel didn't recognise it and stored text.</li>
+</ul>
+<p>Shortcuts: <kbd>Ctrl</kbd>+<kbd>;</kbd> types today's date, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>;</kbd> types the current time. Both are fixed values that don't change tomorrow.</p>
+
+<h2>Date functions</h2>
+<xl-grid nohead caption="B1 holds a delivery date. Every other result is calculated from it.">
+Delivery date | 15-Jan-2027
+Year | =YEAR(B1) → 2027
+Month | =MONTH(B1) → 1
+Day | =DAY(B1) → 15
+Day name | =TEXT(B1,"dddd") → Friday
+30 days later | =B1+30 → 14-Feb-2027
+3 months later | =EDATE(B1,3) → 15-Apr-2027
+End of the month | !=EOMONTH(B1,0) → 31-Jan-2027
+Due: end of next month | =EOMONTH(B1,1) → 28-Feb-2027
+</xl-grid>
+<ul>
+    <li><code>=TODAY()</code> gives today's date and <code>=NOW()</code> the date and time. They update every time the sheet recalculates, so they're perfect for "days overdue" calculations: <code>=TODAY()-B2</code>.</li>
+    <li><code>=DATE(2027,1,15)</code> builds a date from year, month and day. Use it in formulas instead of typing a date in quotes.</li>
+    <li><code>=EDATE(date, months)</code> moves whole months (good for warranty or subscription dates). <code>=EOMONTH(date, months)</code> gives the last day of a month: 0 for this month, 1 for next month. Many companies pay invoices "at the end of the following month".</li>
+    <li><code>=WEEKDAY(date, 2)</code> gives 1 for Monday up to 7 for Sunday.</li>
+    <li><code>=DATEDIF(start, end, "y")</code> gives complete years between two dates, for ages or years of service. Use "m" for months and "d" for days. (Excel doesn't suggest DATEDIF while you type, but it works.)</li>
+</ul>
+
+<h2>Working days and a project schedule</h2>
+<p>Workshops don't work every day, so plain "+ days" is not enough for a schedule:</p>
+<ul>
+    <li><code>=WORKDAY(start, days, [holidays])</code> gives the date a number of <strong>working</strong> days after the start, skipping Saturdays, Sundays and any holiday dates you list.</li>
+    <li><code>=NETWORKDAYS(start, end, [holidays])</code> counts the working days between two dates, both ends included.</li>
+</ul>
+
+<xl-grid caption="A gate project. Each task starts the working day after the previous one finishes. Finish = WORKDAY(Start, Days − 1), because the start day itself is the first working day.">
+Task | Start | Work days | Finish
+Design | 4-Jan-2027 | 5 | !=WORKDAY(B2,C2-1) → 8-Jan-2027
+Approval | =WORKDAY(D2,1) → 11-Jan-2027 | 3 | =WORKDAY(B3,C3-1) → 13-Jan-2027
+Fabrication | =WORKDAY(D3,1) → 14-Jan-2027 | 8 | =WORKDAY(B4,C4-1) → 25-Jan-2027
+Painting | =WORKDAY(D4,1) → 26-Jan-2027 | 2 | =WORKDAY(B5,C5-1) → 27-Jan-2027
+Installation | =WORKDAY(D5,1) → 28-Jan-2027 | 2 | =WORKDAY(B6,C6-1) → 29-Jan-2027
+**Total working days** |  | =NETWORKDAYS(B2,D6) → **20** |
+</xl-grid>
+<p>Change the first start date or any duration, and the whole schedule moves. That is how real planning sheets work.</p>
+
+<h3>Holidays and six-day weeks</h3>
+<ul>
+    <li>List public holiday dates in a range, say H2:H12, and add it as the last argument: <code>=WORKDAY(B2, C2-1, $H$2:$H$12)</code>.</li>
+    <li>If your workshop also works on Saturdays, use <code>WORKDAY.INTL</code> and <code>NETWORKDAYS.INTL</code> with weekend code <strong>11</strong> (Sunday only): <code>=WORKDAY.INTL(B2, C2-1, 11, $H$2:$H$12)</code>.</li>
+</ul>
+
+<h2>Times and hours worked</h2>
+<p>Subtracting two times gives a fraction of a day. Multiply by 24 to get hours:</p>
+<xl-grid caption="Hours = (End − Start) × 24. For a shift past midnight, MOD(End − Start, 1) fixes the negative result.">
+Day | Start | End | Hours
+Monday | 08:00 | 17:30 | !=(C2-B2)*24 → 9.5
+Tuesday | 07:30 | 16:00 | =(C3-B3)*24 → 8.5
+Night shift | 22:00 | 06:00 | =MOD(C4-B4,1)*24 → 8
+**Total** |  |  | =SUM(D2:D4) → **26**
+</xl-grid>
+<p>A night shift from 22:00 to 06:00 gives a negative time (06:00 − 22:00), which Excel can't show. <code>MOD(…, 1)</code> adds a day when needed, so the answer is always right.</p>
+
+<div class="warn">
+    <p class="box-title">Watch out: totals of times over 24 hours</p>
+    <p>If you add up time values directly (without × 24), a total of 26 hours displays as 02:00, because the normal time format rolls over each day. Use the custom format <code>[h]:mm</code> to show 26:00, or convert to decimal hours as above.</p>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L13</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Fill in the date function results for 15-Jan-2027.</li>
+        <li>Complete the project schedule. Then change Fabrication to 10 days. When does installation finish now?</li>
+        <li>An invoice dated 20-Jan-2027 must be paid within 30 days. Write formulas for the due date, and for the number of days overdue based on TODAY() (0 if not yet due).</li>
+        <li>Add a Wednesday row to the hours table: 08:15 to 18:45.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: with 10 days of fabrication, it ends on 27-Jan-2027, painting runs 28–29 January and installation finishes on <strong>Tuesday 2-Feb-2027</strong>. NETWORKDAYS becomes 22.</p>
+        <p>Step 3: due date <code>=A2+30</code> → 19-Feb-2027. Days overdue: <code>=MAX(0, TODAY()-B2)</code>, where B2 is the due date. MAX stops it going negative.</p>
+        <p>Step 4: <code>=(C5-B5)*24</code> → <strong>10.5</strong> hours.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Why does a date sometimes show as a number like 46402?</summary><p>Dates are stored as serial numbers. The cell has the General or Number format; apply a date format.</p></details>
+    <details><summary>Which function gives the last day of the month?</summary><p><code>EOMONTH(date, 0)</code>.</p></details>
+    <details><summary>How do you turn a time difference into hours?</summary><p>Multiply by 24: <code>=(End-Start)*24</code>.</p></details>
+</div>

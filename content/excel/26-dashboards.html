@@ -1,0 +1,118 @@
+<!--{
+  "title": "Building a dashboard",
+  "summary": "Put it all together: plan a one-screen dashboard for the workshop, with KPI cards, PivotCharts, slicers that control everything, and a clean, professional layout.",
+  "module": 5
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Planning a dashboard: who reads it and what they must decide</li>
+        <li>A solid structure: Data, Calc and Dashboard sheets</li>
+        <li>KPI cards with formulas, and with GETPIVOTDATA so they follow slicers</li>
+        <li>PivotCharts and slicers connected to every chart</li>
+        <li>Layout and polish: alignment, colour, no gridlines</li>
+        <li>Updating the dashboard with one click</li>
+    </ul>
+</div>
+
+<h2>Plan before you click</h2>
+<p>A dashboard is one screen that answers the important questions at a glance. Before building, write down:</p>
+<ul>
+    <li><strong>Who</strong> will read it? (The workshop owner, on a laptop, every Monday.)</li>
+    <li><strong>What</strong> must they see? (Revenue, number of jobs, which customers and job types bring the money, how busy the shop is.)</li>
+    <li><strong>What</strong> will they want to filter by? (Material, customer, month.)</li>
+</ul>
+<p>Sketch the layout on paper: title at the top, a row of KPI numbers, two or three charts below, slicers down the side. Five minutes of planning saves an hour of moving charts around.</p>
+
+<h2>The structure: three sheets</h2>
+<ol class="steps">
+    <li><strong>Data</strong>: the job log as a Table named <code>tblJobs</code> (lesson 14). New jobs are added here and nowhere else. The <em>L26</em> sheet of the practice workbook has it ready.</li>
+    <li><strong>Calc</strong>: the PivotTables that feed the charts. Nobody needs to look at this sheet; you can hide it later.</li>
+    <li><strong>Dashboard</strong>: only titles, KPI cards, charts and slicers.</li>
+</ol>
+
+<xl-grid hidden table="tblJobs">
+Date | Customer | Job type | Material | Hours | Amount (KES)
+2-Dec-2026 | Baraka Builders | Gate | Steel | 12 | 45,000
+3-Dec-2026 | Otieno | Grill | Steel | 6 | 18,000
+4-Dec-2026 | Baraka Builders | Railing | Stainless | 9 | 52,000
+5-Dec-2026 | Wanjiru | Gate | Steel | 14 | 60,000
+7-Dec-2026 | Otieno | Gate | Aluminium | 8 | 38,000
+8-Dec-2026 | Baraka Builders | Grill | Steel | 5 | 15,000
+9-Dec-2026 | Achieng | Railing | Steel | 7 | 24,000
+10-Dec-2026 | Wanjiru | Grill | Stainless | 6 | 31,000
+</xl-grid>
+
+<h2>KPI cards</h2>
+<p>KPIs (key performance indicators) are the few big numbers at the top. Calculate them from the Table:</p>
+<xl-grid start="H1" caption="KPI formulas using the Table's column names. They include new jobs automatically.">
+KPI | Value
+Revenue (KES) | !=SUM(tblJobs[Amount (KES)]) → 283,000
+Jobs | =ROWS(tblJobs) → 8
+Average job (KES) | =AVERAGE(tblJobs[Amount (KES)]) → 35,375
+Hours worked | =SUM(tblJobs[Hours]) → 67
+Revenue per hour | =I2/I5 → 4,224
+Steel share | =SUMIFS(tblJobs[Amount (KES)],tblJobs[Material],"Steel")/I2 → 57.2%
+</xl-grid>
+<p>On the Dashboard sheet, make each KPI a "card": a cell with the label in small grey text, and below it a cell linked to the KPI (<code>=Calc!I2</code>) in a large bold font, with a light fill and no borders. Merge nothing; use Center Across Selection if you need to.</p>
+
+<h3>KPIs that follow the slicers</h3>
+<p>The formulas above always show <em>all</em> jobs. Slicers only filter PivotTables. To make a KPI react to the slicers, build a small PivotTable on the Calc sheet with just Sum of Amount, Count of Customer and Sum of Hours in Values, connect it to the slicers (below), and point the cards at it with GETPIVOTDATA. The easy way to write it: type <code>=</code> on the Dashboard, then click the grand total in that PivotTable. Excel writes something like:</p>
+<pre><code>=GETPIVOTDATA("Amount (KES)", Calc!$A$3)</code></pre>
+<p>Unlike a plain link to a cell, GETPIVOTDATA finds the right number even when the PivotTable changes size.</p>
+
+<h2>The charts</h2>
+<ol class="steps">
+    <li>On the Calc sheet, make three PivotTables from tblJobs (lesson 20): <strong>Amount by Customer</strong> (sorted largest first), <strong>Amount by Job type</strong>, and <strong>Amount by Date</strong> grouped by days or months.</li>
+    <li>Click in each PivotTable and choose <span class="ui">PivotTable Analyze › PivotChart</span>: a bar chart for customers, a column or doughnut chart for job types, a line or column chart over time.</li>
+    <li>Cut each chart (<kbd>Ctrl</kbd>+<kbd>X</kbd>) and paste it on the Dashboard sheet.</li>
+    <li>Tidy each chart: a title that states the point, data labels instead of an axis where possible, no legend for single-series charts. Right-click the field buttons on the chart › <span class="ui">Hide All Field Buttons on Chart</span>.</li>
+</ol>
+
+<h2>Slicers that control everything</h2>
+<ol class="steps">
+    <li>Click one PivotTable › <span class="ui">PivotTable Analyze › Insert Slicer</span>. Tick <strong>Material</strong> and <strong>Customer</strong>. Add a <strong>Timeline</strong> for Date too, if you like.</li>
+    <li>Cut the slicers and paste them on the Dashboard.</li>
+    <li>Right-click each slicer › <span class="ui">Report Connections</span> and tick <strong>all</strong> the PivotTables. Now one click filters every chart and the GETPIVOTDATA cards together.</li>
+    <li>Use <span class="ui">Slicer › Columns</span> to lay the buttons out in a row, and pick a slicer style that matches your colours.</li>
+</ol>
+
+<h2>Layout and polish</h2>
+<ul>
+    <li><strong>Hide the gridlines</strong>: <span class="ui">View › Gridlines</span> (untick). Instantly looks like a report instead of a spreadsheet.</li>
+    <li><strong>Align</strong>: hold <kbd>Alt</kbd> while dragging or resizing to snap charts to cell edges. Select several charts (<kbd>Ctrl</kbd>+click) and use <span class="ui">Shape Format › Align › Align Top</span> and <span class="ui">Distribute Horizontally</span>.</li>
+    <li><strong>Colour</strong>: one main colour plus grey. Use a strong colour only for what needs attention.</li>
+    <li><strong>Order</strong>: most important at the top left, where people look first.</li>
+    <li><strong>Fit one screen</strong>: test at the zoom and screen size your reader uses. Set the zoom on the sheet so it fits.</li>
+    <li><strong>Lock it down</strong>: hide the Calc sheet (right-click tab › Hide) and protect the Dashboard sheet, allowing "Use PivotTable &amp; PivotChart" and slicers.</li>
+</ul>
+
+<h2>Updating</h2>
+<p>Add new jobs to tblJobs on the Data sheet, then <span class="ui">Data › Refresh All</span>. Every PivotTable, chart, slicer and card updates. If the data comes from Power Query (lesson 25), the same click also re-imports and cleans the source files. That's the whole weekly routine: paste or import, Refresh All, done.</p>
+<div class="tip">
+    <p class="box-title">Tip: refresh on opening</p>
+    <p>Right-click a PivotTable › <span class="ui">PivotTable Options › Data</span> › tick <em>Refresh data when opening the file</em>. Then the dashboard is never out of date.</p>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>On the <em>L26</em> sheet, write the six KPI formulas in I2:I7.</li>
+        <li>Build the Calc sheet with the three PivotTables and the Dashboard sheet with three PivotCharts.</li>
+        <li>Add Material and Customer slicers connected to all PivotTables.</li>
+        <li>Add a KPI card with GETPIVOTDATA, click the "Stainless" slicer button and check that the card changes.</li>
+        <li>Add three new jobs to tblJobs and press Refresh All.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 1: 283,000; 8; 35,375; 67; 4,224 (283,000 ÷ 67 = 4,223.9); 57.2% (162,000 ÷ 283,000).</p>
+        <p>Step 4: with only Stainless selected, the revenue card should show 83,000 (52,000 + 31,000), while the plain SUM card still shows 283,000.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>How do you make one slicer filter several PivotTables?</summary><p>Right-click the slicer › Report Connections, and tick every PivotTable it should control.</p></details>
+    <details><summary>Why use GETPIVOTDATA for a KPI card instead of SUM on the Table?</summary><p>GETPIVOTDATA reads from a PivotTable, so it follows the slicers. SUM on the Table always shows all the data.</p></details>
+    <details><summary>Which single click updates the whole dashboard after new data is added?</summary><p>Data › Refresh All.</p></details>
+</div>

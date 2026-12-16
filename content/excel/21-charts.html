@@ -1,0 +1,153 @@
+<!--{
+  "title": "Charts that tell the story",
+  "summary": "Choose the right chart, build column, line, pie and scatter charts, add titles, labels and trendlines, and find a spring constant from test data.",
+  "module": 4
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Which chart to use for which question</li>
+        <li>Creating a chart in two clicks, then improving it</li>
+        <li>Titles, axis titles, data labels and the format pane</li>
+        <li>Scatter charts for engineering data, with a trendline and its equation</li>
+        <li>Combo charts with a second axis, and sparklines</li>
+    </ul>
+</div>
+
+<h2>Choose the chart from the question</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Your question</th><th>Chart</th></tr></thead>
+    <tbody>
+        <tr><td>How do these items compare? (sales per customer)</td><td><strong>Column</strong>, or <strong>Bar</strong> when the names are long</td></tr>
+        <tr><td>How does it change over time? (revenue per month)</td><td><strong>Line</strong> (or column for few periods)</td></tr>
+        <tr><td>What share is each part of the whole? (material share)</td><td><strong>Pie</strong> or <strong>Doughnut</strong>, only for 2 to 5 parts</td></tr>
+        <tr><td>How does one measurement depend on another? (load vs extension)</td><td><strong>Scatter</strong> (X Y)</td></tr>
+        <tr><td>Two measures with different units? (revenue and number of jobs)</td><td><strong>Combo</strong> with a secondary axis</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>A column chart in two clicks</h2>
+<xl-grid caption="Workshop revenue for the second half of 2026.">
+Month | Revenue (KES)
+Jul | 210,000
+Aug | 245,000
+Sep | 198,000
+Oct | 262,000
+Nov | 288,000
+Dec | 283,000
+</xl-grid>
+<ol class="steps">
+    <li>Select A1:B7, headings included.</li>
+    <li>Press <kbd>Alt</kbd>+<kbd>F1</kbd>. A column chart appears on the sheet. (Or use <span class="ui">Insert › Recommended Charts</span> to choose; <kbd>F11</kbd> puts the chart on its own sheet.)</li>
+    <li>Drag the chart by its border to move it; drag a corner to resize. Hold <kbd>Alt</kbd> while dragging to snap it to the cell grid.</li>
+</ol>
+<figure class="xl-chart">
+<svg viewBox="0 0 560 300" role="img" aria-label="Column chart of monthly revenue from July to December 2026, highest in November">
+    <text x="280" y="18" text-anchor="middle" class="xc-title">Workshop revenue, Jul–Dec 2026 (KES)</text>
+    <g class="xc-grid">
+        <line x1="60" y1="250" x2="540" y2="250"/><line x1="60" y1="176.7" x2="540" y2="176.7"/><line x1="60" y1="103.3" x2="540" y2="103.3"/><line x1="60" y1="30" x2="540" y2="30"/>
+    </g>
+    <g class="xc-axis" text-anchor="end">
+        <text x="52" y="254">0</text><text x="52" y="181">100,000</text><text x="52" y="107">200,000</text><text x="52" y="34">300,000</text>
+    </g>
+    <g class="xc-bars">
+        <rect x="75" y="96" width="50" height="154"/><rect x="155" y="70.3" width="50" height="179.7"/><rect x="235" y="104.8" width="50" height="145.2"/><rect x="315" y="57.9" width="50" height="192.1"/><rect x="395" y="38.8" width="50" height="211.2"/><rect x="475" y="42.5" width="50" height="207.5"/>
+    </g>
+    <g class="xc-axis" text-anchor="middle">
+        <text x="100" y="270">Jul</text><text x="180" y="270">Aug</text><text x="260" y="270">Sep</text><text x="340" y="270">Oct</text><text x="420" y="270">Nov</text><text x="500" y="270">Dec</text>
+    </g>
+    <g class="xc-label" text-anchor="middle">
+        <text x="100" y="90">210k</text><text x="180" y="64">245k</text><text x="260" y="99">198k</text><text x="340" y="52">262k</text><text x="420" y="33">288k</text><text x="500" y="37">283k</text>
+    </g>
+</svg>
+<figcaption>The finished chart: a clear title, data labels, and an axis that starts at zero.</figcaption>
+</figure>
+
+<h2>Improving the chart</h2>
+<p>Click the chart. Three small buttons appear at its top-right corner:</p>
+<ul>
+    <li><strong>+ Chart Elements</strong>: tick Chart Title, Axis Titles, Data Labels, Legend, Gridlines, Trendline.</li>
+    <li><strong>Brush (Chart Styles)</strong>: ready-made styles and colour sets.</li>
+    <li><strong>Funnel (Chart Filters)</strong>: hide some categories or series without changing the data.</li>
+</ul>
+<p>For full control, <strong>double-click</strong> any part of the chart (or select it and press <kbd>Ctrl</kbd>+<kbd>1</kbd>) to open the <strong>Format pane</strong> on the right: colours, axis limits, number format of labels, gap width between columns and more.</p>
+<p>The <span class="ui">Chart Design</span> tab has <span class="ui">Change Chart Type</span>, <span class="ui">Switch Row/Column</span> (if the chart groups the data the wrong way) and <span class="ui">Select Data</span> (to add or remove series).</p>
+
+<div class="tip">
+    <p class="box-title">Tip: a title that says something</p>
+    <p>Click the chart title and type the message, not just the topic: "November was our best month" beats "Revenue". To make the title follow a cell, click the title, type <code>=</code> in the formula bar, click the cell and press Enter.</p>
+</div>
+
+<h3>Good chart habits</h3>
+<ul>
+    <li>Start the value axis of column and bar charts at <strong>zero</strong>. A cut-off axis makes small differences look huge.</li>
+    <li>No 3D effects. They distort the values.</li>
+    <li>Sort bars from largest to smallest unless the order means something (like months).</li>
+    <li>Delete what doesn't help: a legend for a single series, heavy gridlines, borders.</li>
+</ul>
+
+<h2>Scatter charts for engineering data</h2>
+<p>A spring was loaded in steps and its extension measured. For an X-Y relationship, use a <strong>scatter</strong> chart, never a line chart: a line chart treats the X values as evenly spaced labels, even when they aren't.</p>
+<xl-grid caption="Spring test results. The slope of extension against load gives the spring's flexibility; 1/slope is its stiffness k.">
+Load (N) | Extension (mm) |  | Result | Value
+0 | 0 |  | Slope (mm per N) | !=SLOPE(B2:B7,A2:A7) → 0.200286
+10 | 2.1 |  | Stiffness k (N/mm) | =1/E2 → 4.99287
+20 | 4.0 |  | R² | =RSQ(B2:B7,A2:A7) → 0.999219
+30 | 6.2
+40 | 7.9
+50 | 10.1
+</xl-grid>
+<ol class="steps">
+    <li>Select A1:B7 and choose <span class="ui">Insert › Scatter</span> (the X Y dots icon) › <em>Scatter</em>.</li>
+    <li>Add axis titles: + › Axis Titles. Type "Load (N)" and "Extension (mm)".</li>
+    <li>Right-click a data point › <span class="ui">Add Trendline</span>. In the Format pane keep <em>Linear</em>, and tick <span class="ui">Display Equation on chart</span> and <span class="ui">Display R-squared value on chart</span>.</li>
+</ol>
+<figure class="xl-chart">
+<svg viewBox="0 0 560 300" role="img" aria-label="Scatter chart of extension against load with a straight trendline, y = 0.2003x + 0.0429, R squared 0.9992">
+    <text x="290" y="18" text-anchor="middle" class="xc-title">Spring test: extension vs load</text>
+    <g class="xc-grid">
+        <line x1="60" y1="250" x2="520" y2="250"/><line x1="60" y1="176.7" x2="520" y2="176.7"/><line x1="60" y1="103.3" x2="520" y2="103.3"/><line x1="60" y1="30" x2="520" y2="30"/>
+    </g>
+    <g class="xc-axis" text-anchor="end"><text x="52" y="254">0</text><text x="52" y="181">4</text><text x="52" y="107">8</text><text x="52" y="34">12</text></g>
+    <g class="xc-axis" text-anchor="middle"><text x="60" y="270">0</text><text x="152" y="270">10</text><text x="244" y="270">20</text><text x="336" y="270">30</text><text x="428" y="270">40</text><text x="520" y="270">50</text></g>
+    <text x="290" y="292" text-anchor="middle" class="xc-axis">Load (N)</text>
+    <text x="16" y="140" text-anchor="middle" class="xc-axis" transform="rotate(-90 16 140)">Extension (mm)</text>
+    <line x1="60" y1="249.2" x2="520" y2="65.6" class="xc-trend"/>
+    <g class="xc-dots"><circle cx="60" cy="250" r="5"/><circle cx="152" cy="211.5" r="5"/><circle cx="244" cy="176.7" r="5"/><circle cx="336" cy="136.3" r="5"/><circle cx="428" cy="105.2" r="5"/><circle cx="520" cy="64.8" r="5"/></g>
+    <text x="120" y="60" class="xc-label">y = 0.2003x + 0.0429</text>
+    <text x="120" y="80" class="xc-label">R² = 0.9992</text>
+</svg>
+<figcaption>The trendline's slope, 0.2003 mm per N, matches SLOPE. R² close to 1 means the points lie almost exactly on a straight line.</figcaption>
+</figure>
+<p>So this spring has a stiffness of about <strong>5 N/mm</strong>. The SLOPE, INTERCEPT and RSQ functions give the same numbers as the trendline, in cells you can use in further calculations.</p>
+
+<h2>Combo charts and a second axis</h2>
+<p>To show revenue (hundreds of thousands) and number of jobs (tens) together, a single axis would flatten the jobs to nothing. Select both series, <span class="ui">Insert › Combo Chart</span>, make revenue a <em>Clustered Column</em> and jobs a <em>Line</em>, and tick <span class="ui">Secondary Axis</span> for jobs. Label both axes clearly.</p>
+
+<h2>Sparklines</h2>
+<p>Sparklines are tiny charts inside a single cell, perfect next to each row of a table. Select the cells to put them in, <span class="ui">Insert › Sparklines › Line</span>, choose the data range, and OK. Use <span class="ui">Sparkline › Marker Color › High Point</span> to mark the best value.</p>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L21</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Make the revenue column chart with a title, data labels and no gridlines.</li>
+        <li>Change it to a line chart, then back.</li>
+        <li>Make the spring scatter chart with axis titles and a trendline showing its equation and R².</li>
+        <li>Write SLOPE, 1/slope and RSQ in E2:E4. Do they match the trendline?</li>
+        <li>From the PivotTable of lesson 20, make a PivotChart of amount per customer.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 4: slope 0.200286 mm/N, stiffness 4.993 N/mm, R² 0.999219. The trendline shows the same values rounded: y = 0.2003x + 0.0429, R² = 0.9992. The intercept (0.0429) comes from <code>=INTERCEPT(B2:B7,A2:A7)</code>.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Which chart for load against extension, and why not a line chart?</summary><p>A scatter chart, because both axes are numbers. A line chart spaces the X values evenly as labels, whatever their real values.</p></details>
+    <details><summary>Which shortcut creates a chart from the selected data on the same sheet?</summary><p><kbd>Alt</kbd>+<kbd>F1</kbd>. <kbd>F11</kbd> creates it on a separate chart sheet.</p></details>
+    <details><summary>When should you use a pie chart?</summary><p>Only to show parts of a whole, with a few (2 to 5) parts.</p></details>
+</div>

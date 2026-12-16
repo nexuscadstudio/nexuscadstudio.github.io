@@ -1,0 +1,122 @@
+<!--{
+  "title": "Conditional formatting: let colour find the problems",
+  "summary": "Highlight values that need attention automatically: reorder alerts, failed parts, overdue dates, top values, data bars, colour scales, icons and formula-based rules.",
+  "module": 3
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Highlight Cells Rules: greater than, between, text that contains, duplicates</li>
+        <li>Top/Bottom rules, data bars, colour scales and icon sets</li>
+        <li>Your own rules with a formula, including colouring a whole row</li>
+        <li>Managing, editing and removing rules</li>
+    </ul>
+</div>
+
+<h2>What it is</h2>
+<p>Conditional formatting changes a cell's look (fill, font colour, border, icon) <strong>when a condition is true</strong>. When the value changes, the colour changes with it. It turns a wall of numbers into something you can read at a glance: red means "look here".</p>
+<p>Everything is on <span class="ui">Home › Conditional Formatting</span>.</p>
+
+<h2>Highlight Cells Rules</h2>
+<ol class="steps">
+    <li>Select the cells to format, for example the diameters B2:B6 from lesson 10.</li>
+    <li>Click <span class="ui">Conditional Formatting › Highlight Cells Rules › Between</span>.</li>
+    <li>Type 24.97 and 25.03, choose <em>Green Fill with Dark Green Text</em>, click OK.</li>
+    <li>The menu has no "Not Between", so add two more rules with the cells still selected: <span class="ui">Highlight Cells Rules › Less Than</span> 24.97 with <em>Light Red Fill with Dark Red Text</em>, then <span class="ui">Greater Than</span> 25.03 with the same red.</li>
+</ol>
+<xl-grid caption="Diameters coloured by three rules: green inside the tolerance, red outside.">
+Sample | Diameter (mm) | Result
+S1 | [g]25.02 | PASS
+S2 | [g]24.98 | PASS
+S3 | [r]25.05 | FAIL
+S4 | [r]24.95 | FAIL
+S5 | [g]25.03 | PASS
+</xl-grid>
+<p>Instead of typing a number into the rule, you can click a cell (like the limit in F1). Then the rule follows that cell when it changes.</p>
+<p>Other useful Highlight Cells Rules:</p>
+<ul>
+    <li><strong>Text that Contains</strong>: highlight "FAIL", "Urgent" or "Reorder".</li>
+    <li><strong>A Date Occurring</strong>: Yesterday, This Week, Next Month …</li>
+    <li><strong>Duplicate Values</strong>: instantly shows repeated part numbers or invoice numbers. Great for checking data.</li>
+</ul>
+
+<h2>Top/Bottom, data bars, colour scales and icons</h2>
+<ul>
+    <li><strong>Top/Bottom Rules</strong>: Top 10 items, Top 10%, Above Average. Change 10 to any number.</li>
+    <li><strong>Data Bars</strong>: a bar inside each cell, as long as the value. A mini chart inside the table, perfect for comparing amounts.</li>
+    <li><strong>Color Scales</strong>: shades from green to red (or any colours) by value. Good for heat maps like hours per day per machine.</li>
+    <li><strong>Icon Sets</strong>: arrows, traffic lights or ticks. Use <span class="ui">More Rules</span> to set exactly when each icon appears.</li>
+</ul>
+<div class="tip">
+    <p class="box-title">Tip</p>
+    <p>Use colour sparingly. If everything is red, nothing stands out. One or two rules per table that answer a real question ("what must I act on?") work best.</p>
+</div>
+
+<h2>Rules with a formula</h2>
+<p>For anything the menus can't do, write a formula that gives TRUE or FALSE. Example: colour the <strong>whole row</strong> red when stock is at or below the reorder level.</p>
+<ol class="steps">
+    <li>Select the whole data area <strong>without</strong> headings: A2:D5. The active cell (the white one) is A2.</li>
+    <li><span class="ui">Conditional Formatting › New Rule › Use a formula to determine which cells to format</span>.</li>
+    <li>Type the formula as if it were for the active cell A2: <code>=$B2&lt;=$C2</code></li>
+    <li>Click <span class="ui">Format</span>, choose a light red fill on the Fill tab, click OK twice.</li>
+</ol>
+<xl-grid caption="One rule, =$B2<=$C2, applied to A2:D5. Rows where stock is at or below the reorder level turn red from end to end.">
+Part | In stock | Reorder level | Supplier
+M10 bolts | 120 | 50 | Fasteners Ltd
+[r]M10 nuts | [r]40 | [r]50 | [r]Fasteners Ltd
+[r]Washers | [r]50 | [r]50 | [r]Fasteners Ltd
+Cutting discs | 15 | 10 | Tools Depot
+</xl-grid>
+
+<h3>Why the $ is so important here</h3>
+<p>Excel applies the formula to every selected cell, adjusting it like a copied formula. <code>$B2</code> locks the column, so every cell in row 2 (A2, B2, C2, D2) checks column B and C of <em>its own row</em>. Without the <code>$</code>, cell D2 would check E2 and F2, and the colouring would go wrong. The row number has no $ so that row 3 checks row 3, and so on.</p>
+
+<p>More formula rule ideas:</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Formula</th><th>Highlights</th></tr></thead>
+    <tbody>
+        <tr><td><code>=$E2&lt;TODAY()</code></td><td>Rows whose due date (column E) has passed</td></tr>
+        <tr><td><code>=AND($E2&lt;TODAY(), $F2&lt;&gt;"Paid")</code></td><td>Overdue <em>and</em> unpaid invoices</td></tr>
+        <tr><td><code>=$C2="Gate"</code></td><td>All gate jobs</td></tr>
+        <tr><td><code>=MOD(ROW(),2)=0</code></td><td>Every second row (banding)</td></tr>
+        <tr><td><code>=COUNTIF($A$2:$A$100,$A2)&gt;1</code></td><td>Rows whose part number appears more than once</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>Managing rules</h2>
+<p><span class="ui">Conditional Formatting › Manage Rules</span> shows every rule. At the top, choose "This Worksheet" to see all of them. Here you can:</p>
+<ul>
+    <li><strong>Edit</strong> a rule's formula or format.</li>
+    <li>Change <strong>Applies to</strong>, for example from <code>=$A$2:$D$5</code> to <code>=$A$2:$D$500</code> as the list grows. (Using a Table avoids this, because rules extend with the Table.)</li>
+    <li>Change the <strong>order</strong>: rules higher in the list win when two rules colour the same cell.</li>
+    <li><strong>Delete</strong> a rule. Or remove all at once: <span class="ui">Conditional Formatting › Clear Rules › from Entire Sheet</span>.</li>
+</ul>
+<div class="warn">
+    <p class="box-title">Watch out: copied rules pile up</p>
+    <p>Copying and pasting cells also copies their rules, and after a while a sheet can have dozens of broken, overlapping rules that slow it down. Check Manage Rules now and then, and paste with <span class="ui">Paste Special › Values</span> or <span class="ui">Formulas</span> when you don't want the formatting.</p>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L16</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Colour the diameters green when in tolerance and red when outside, as above.</li>
+        <li>Make the stock table turn a whole row red at or below the reorder level. Then change the stock of M10 bolts to 45 and watch.</li>
+        <li>On the job log (lesson 11 data), add data bars to the Amount column.</li>
+        <li>Highlight the job rows of the customer typed in a cell, say H1, so that typing a different name in H1 changes which rows light up.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: with the stock at 45 (≤ 50), the M10 bolts row turns red too.</p>
+        <p>Step 4: select A2:F9, New Rule › Use a formula: <code>=$B2=$H$1</code>. H1 is absolute because every cell must compare with that one cell.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>You want each whole row coloured by the value in column D. Which reference do you use in the rule?</summary><p><code>$D2</code>: column locked, row free (assuming the data starts in row 2).</p></details>
+    <details><summary>Which rule type shows a bar inside each cell?</summary><p>Data Bars.</p></details>
+    <details><summary>How do you find every rule on a sheet?</summary><p>Conditional Formatting › Manage Rules, then choose "This Worksheet".</p></details>
+</div>

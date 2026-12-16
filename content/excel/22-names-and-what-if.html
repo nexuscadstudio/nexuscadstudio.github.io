@@ -1,0 +1,126 @@
+<!--{
+  "title": "Named ranges and what-if analysis: Goal Seek and Data Tables",
+  "summary": "Give cells meaningful names, then let Excel work backwards with Goal Seek and test many options at once with a Data Table, using a beam design example.",
+  "module": 4
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Naming cells and ranges, and using names in formulas</li>
+        <li>Setting up a clean calculation sheet: inputs, then results</li>
+        <li>Goal Seek: find the input that gives the result you want</li>
+        <li>Data Tables: see the result for many input values at once</li>
+        <li>Scenario Manager and Solver, briefly</li>
+    </ul>
+</div>
+
+<h2>The example: a cantilever beam</h2>
+<p>A rectangular steel bar, fixed at one end, carries a load at the other end. We want to know how much it bends (deflection δ) and how much stress it sees (σ). The textbook formulas are:</p>
+<ul>
+    <li>Second moment of area: I = b·h³ / 12</li>
+    <li>Deflection at the tip: δ = F·L³ / (3·E·I)</li>
+    <li>Maximum bending stress: σ = F·L·(h/2) / I</li>
+</ul>
+<xl-grid caption="Inputs at the top (yellow), results below. Units: N and mm, so stress comes out in N/mm², which is MPa.">
+Input | Value | Unit
+Load F | [y]500 | N
+Length L | [y]1000 | mm
+Young's modulus E | [y]200000 | N/mm²
+Width b | [y]40 | mm
+Depth h | [y]30 | mm
+-
+Second moment I | =B5*B6^3/12 → 90,000 | mm⁴
+Deflection δ | !=B2*B3^3/(3*B4*B8) → 9.259 | mm
+Bending stress σ | =B2*B3*(B6/2)/B8 → 83.33 | MPa
+</xl-grid>
+<p>A 30 mm deep bar bends 9.26 mm. Too much: the design limit is <strong>2 mm</strong>. How deep must the bar be? We'll get there in a moment.</p>
+
+<h2>Named ranges</h2>
+<p><code>=B2*B3^3/(3*B4*B8)</code> works, but it's hard to check. With names, the same formula reads <code>=Load*Span^3/(3*Modulus*Inertia)</code>.</p>
+<h3>Three ways to name cells</h3>
+<ol class="steps">
+    <li><strong>Name Box</strong>: select B2, click in the Name Box (left of the formula bar), type <code>Load</code> and press <kbd>Enter</kbd>.</li>
+    <li><strong>Create from Selection</strong>: select A2:B6 and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F3</kbd> (or <span class="ui">Formulas › Create from Selection</span>), tick <em>Left column</em>. Excel names each value after its label. Labels with spaces get underscores ("Load_F").</li>
+    <li><strong>Define Name</strong>: <span class="ui">Formulas › Define Name</span> lets you also add a comment and choose whether the name works in the whole workbook or one sheet.</li>
+</ol>
+<p>Rules: names start with a letter, have no spaces, and can't look like a cell address (so not "E1" or "R2"). <span class="ui">Formulas › Name Manager</span> (<kbd>Ctrl</kbd>+<kbd>F3</kbd>) lists, edits and deletes names. While typing a formula, press <kbd>F3</kbd> to paste a name from a list.</p>
+<p>Names are absolute references, so they never shift when you copy a formula. A name like <code>VAT_rate</code> used all over a workbook is much clearer than <code>$B$1</code>.</p>
+
+<h2>Goal Seek: working backwards</h2>
+<p>Normally you change inputs and read the result. Goal Seek does the opposite: you say which result you want, and Excel finds the input.</p>
+<ol class="steps">
+    <li><span class="ui">Data › What-If Analysis › Goal Seek</span>.</li>
+    <li><strong>Set cell</strong>: B9 (the deflection, which must contain a formula).</li>
+    <li><strong>To value</strong>: 2</li>
+    <li><strong>By changing cell</strong>: B6 (the depth, which must be a typed value, not a formula).</li>
+    <li>Click OK. Excel tries values until the deflection is 2. It reports "Goal Seeking found a solution". Click OK to keep it, or Cancel to go back.</li>
+</ol>
+<xl-grid practice="no" caption="After Goal Seek: a depth of 50 mm gives exactly 2 mm deflection, and the stress drops to 30 MPa.">
+Input | Value | Unit
+Load F | 500 | N
+Length L | 1000 | mm
+Young's modulus E | 200000 | N/mm²
+Width b | 40 | mm
+Depth h | [g]!50 | mm
+-
+Second moment I | 416,667 | mm⁴
+Deflection δ | [g]2.000 | mm
+Bending stress σ | 30.00 | MPa
+</xl-grid>
+<p>Goal Seek changes only one input. In practice you then round up to a stock size and check again: a 50 mm deep bar is fine here.</p>
+
+<h2>Data Tables: many answers at once</h2>
+<p>How does the deflection change for depths from 30 to 60 mm? A one-variable <strong>Data Table</strong> calculates them all:</p>
+<ol class="steps">
+    <li>In E3:E9 type the depths 30, 35, 40 … 60.</li>
+    <li>In F2 (one row above the first depth, one column to the right) type <code>=B9</code>, a link to the result you want to see.</li>
+    <li>Select E2:F9.</li>
+    <li><span class="ui">Data › What-If Analysis › Data Table</span>. Leave <em>Row input cell</em> empty. In <strong>Column input cell</strong> click B6 (the depth), because the values you listed are depths. Click OK.</li>
+</ol>
+<xl-grid start="E2" practice="no" caption="The finished Data Table. Excel puts each depth from column E into B6 in turn and records the deflection. The formula in F3:F9 is {=TABLE(,B6)}.">
+Depth h (mm) | =B9 → 9.259
+30 | 9.259
+35 | 5.831
+40 | 3.906
+45 | 2.743
+50 | [g]2.000
+55 | [g]1.503
+60 | [g]1.157
+</xl-grid>
+<p>Now you can see the trend at a glance, and that 50 mm is the smallest depth in the list that meets the 2 mm limit. Add more columns with <code>=B10</code> (stress) or <code>=B8</code> next to F2 to tabulate several results at once. A <strong>two-variable</strong> Data Table has one input across the top and one down the side (for example depth and width), with the result formula in the top-left corner.</p>
+<div class="warn">
+    <p class="box-title">Watch out</p>
+    <p>Data Tables recalculate the whole model many times and can slow down big workbooks. If Excel feels slow, set <span class="ui">Formulas › Calculation Options › Automatic except for Data Tables</span> and press <kbd>F9</kbd> to update them when needed.</p>
+</div>
+
+<h2>Scenario Manager and Solver</h2>
+<ul>
+    <li><strong>Scenario Manager</strong> (<span class="ui">What-If Analysis › Scenario Manager</span>) stores named sets of inputs, such as "Light duty" and "Heavy duty", and switches between them or writes a summary report.</li>
+    <li><strong>Solver</strong> is Goal Seek's big brother: several changing cells, plus limits. For example "minimise the beam's cross-section area b×h, keeping deflection ≤ 2 mm and stress ≤ 120 MPa, with b between 20 and 60". Turn it on in <span class="ui">File › Options › Add-ins › Manage Excel Add-ins › Go › tick Solver Add-in</span>. It then appears at <span class="ui">Data › Solver</span>.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L22</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Write the three formulas in B8:B10 and check you get 90,000, 9.259 and 83.33.</li>
+        <li>Name the five inputs with Create from Selection, and rewrite the deflection formula using the names.</li>
+        <li>Use Goal Seek to find the depth for a 2 mm deflection.</li>
+        <li>Put the depth back to 30. With Goal Seek, find the <em>load</em> that gives a stress of exactly 120 MPa.</li>
+        <li>Build the Data Table of deflection for depths 30 to 60, then add a column for stress.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: with Create from Selection the names become Load_F, Length_L, Young_s_modulus_E, Width_b and Depth_h. Excel replaces the apostrophe with an underscore. You can rename them in the Name Manager to something shorter.</p>
+        <p>Step 3: depth h = 50 mm.</p>
+        <p>Step 4: Set cell B10 to 120 by changing B2: load F = <strong>720 N</strong> (stress is proportional to load: 500 × 120 / 83.33).</p>
+        <p>Step 5: the stress column shows 83.33, 61.22, 46.88, 37.04, 30.00, 24.79 and 20.83 MPa.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>In Goal Seek, what must the "Set cell" contain?</summary><p>A formula that depends (directly or indirectly) on the "By changing" cell.</p></details>
+    <details><summary>In a one-variable Data Table with the inputs listed down a column, which box do you fill?</summary><p>Column input cell.</p></details>
+    <details><summary>Give one advantage of named ranges.</summary><p>Formulas are easier to read and check, and names are always absolute, so they don't shift when copied.</p></details>
+</div>

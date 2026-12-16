@@ -1,0 +1,112 @@
+<!--{
+  "title": "LET and LAMBDA: cleaner formulas and your own functions",
+  "summary": "Name the parts of a long formula with LET, then turn your favourite calculation into a reusable custom function with LAMBDA, like =PLATEWEIGHT(length, width, thickness).",
+  "module": 5,
+  "needs": "LET: Excel 2021 or newer. LAMBDA: Excel 2024 or Microsoft 365"
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>LET: give names to values inside a formula</li>
+        <li>Why LET makes long formulas faster and easier to check</li>
+        <li>LAMBDA: write your own Excel function</li>
+        <li>Saving a LAMBDA in the Name Manager and using it everywhere</li>
+        <li>Testing and sharing custom functions</li>
+    </ul>
+</div>
+
+<h2>LET: names inside one formula</h2>
+<p>Long engineering formulas get hard to read, and often repeat the same piece several times. LET lets you name each piece first, then use the names:</p>
+<pre><code>=LET(name1, value1, [name2, value2, …], calculation)</code></pre>
+<p>The beam deflection from lesson 22, with I calculated inside the formula instead of in its own cell:</p>
+<pre><code>=B2*B3^3/(3*B4*(B5*B6^3/12))
+
+=LET(F, B2, L, B3, E, B4, I, B5*B6^3/12,
+     F*L^3/(3*E*I))                                 → 9.259</code></pre>
+<p>The second version reads like the textbook formula. Press <kbd>Alt</kbd>+<kbd>Enter</kbd> inside the formula bar to break a long formula into lines like this, and drag the bottom of the formula bar down (or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd>) to see all the lines.</p>
+
+<h3>LET avoids calculating the same thing twice</h3>
+<p>Look at this formula, which shows "Too heavy" for plates over 25 kg and otherwise the weight:</p>
+<pre><code>=IF(B2*C2*D2/10^9*7850 &gt; 25, "Too heavy", B2*C2*D2/10^9*7850)
+
+=LET(kg, B2*C2*D2/10^9*7850,
+     IF(kg &gt; 25, "Too heavy", kg))</code></pre>
+<p>Without LET, the weight is written (and calculated) twice, and if you fix one copy you must remember the other. With LET it is calculated once and named <code>kg</code>.</p>
+<p>Rules: names must start with a letter, can't look like a cell address, and the last argument is always the calculation that gives the result.</p>
+
+<h2>LAMBDA: make your own function</h2>
+<p>If you calculate plate weights all the time, wouldn't it be nice to type <code>=PLATEWEIGHT(B2, C2, D2)</code>? LAMBDA makes that possible, with no programming.</p>
+<pre><code>=LAMBDA(parameter1, [parameter2, …], calculation)</code></pre>
+
+<h3>Step 1: build and test it in a cell</h3>
+<p>A LAMBDA on its own gives <code>#CALC!</code>, because it is a function waiting for its inputs. To test it, put the inputs in brackets right after it:</p>
+<pre><code>=LAMBDA(length, width, thickness, length*width*thickness/10^9*7850)(1000, 500, 6)   → 23.55</code></pre>
+<p>23.55 kg is the base plate from lesson 7, so the function works.</p>
+
+<h3>Step 2: save it with a name</h3>
+<ol class="steps">
+    <li>Copy the LAMBDA part of the formula, without the test inputs: <code>=LAMBDA(length, width, thickness, length*width*thickness/10^9*7850)</code></li>
+    <li><span class="ui">Formulas › Name Manager › New</span> (or <span class="ui">Define Name</span>).</li>
+    <li><strong>Name</strong>: <code>PLATEWEIGHT</code>. <strong>Comment</strong>: "Steel plate weight in kg from length, width and thickness in mm". The comment appears as a tooltip when you use the function.</li>
+    <li><strong>Refers to</strong>: paste the LAMBDA. Click OK.</li>
+</ol>
+
+<h3>Step 3: use it like any function</h3>
+<xl-grid caption="E2 uses LET; F2 uses the custom PLATEWEIGHT function saved in the Name Manager. Both give the same weights.">
+Part | Length (mm) | Width (mm) | Thickness (mm) | Weight (LET) | Weight (PLATEWEIGHT)
+Base plate | 1000 | 500 | 6 | =LET(vol,B2*C2*D2/10^9,vol*7850) → 23.55 | !=PLATEWEIGHT(B2,C2,D2) → 23.55
+Side plate | 600 | 300 | 5 | =LET(vol,B3*C3*D3/10^9,vol*7850) → 7.065 | =PLATEWEIGHT(B3,C3,D3) → 7.065
+Gusset | 150 | 150 | 8 | =LET(vol,B4*C4*D4/10^9,vol*7850) → 1.413 | =PLATEWEIGHT(B4,C4,D4) → 1.413
+</xl-grid>
+<p>Type <code>=PLA</code> and your function appears in the list with its comment, just like Excel's own functions.</p>
+
+<h2>Making it better: an optional density</h2>
+<p>Add a fourth parameter for the material density, with steel as the default when it's left out. <code>ISOMITTED</code> checks whether an argument was given:</p>
+<pre><code>=LAMBDA(length, width, thickness, [density],
+    LET(rho, IF(ISOMITTED(density), 7850, density),
+        length*width*thickness/10^9*rho))</code></pre>
+<p>Now <code>=PLATEWEIGHT(1000,500,6)</code> is steel (23.55 kg) and <code>=PLATEWEIGHT(1000,500,6,2700)</code> is aluminium (8.1 kg).</p>
+
+<h2>Ideas for your own functions</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Name</th><th>LAMBDA</th></tr></thead>
+    <tbody>
+        <tr><td>WITHVAT</td><td><code>=LAMBDA(net, net*1.16)</code></td></tr>
+        <tr><td>BARSNEEDED</td><td><code>=LAMBDA(total_m, [bar_m], ROUNDUP(total_m/IF(ISOMITTED(bar_m),6,bar_m),0))</code></td></tr>
+        <tr><td>RECTI</td><td><code>=LAMBDA(b, h, b*h^3/12)</code> (second moment of area)</td></tr>
+        <tr><td>CIRCLEAREA</td><td><code>=LAMBDA(d, PI()*d^2/4)</code></td></tr>
+    </tbody>
+</table>
+</div>
+
+<div class="note">
+    <p class="box-title">Good to know</p>
+    <ul>
+        <li>A LAMBDA lives in the workbook where you defined it. To use it in another workbook, copy a sheet that uses it into that workbook (the name comes along), or define it again.</li>
+        <li>Functions like <code>MAP</code>, <code>BYROW</code> and <code>REDUCE</code> take a LAMBDA as an argument to process every item of a list. For example <code>=BYROW(B2:D4, LAMBDA(r, PRODUCT(r)/10^9*7850))</code> calculates all three weights at once.</li>
+        <li>If someone opens the file in an Excel without LAMBDA, they see <code>#NAME?</code>. Keep that in mind for files you send to clients.</li>
+    </ul>
+</div>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L24</em> sheet of the practice workbook.</p>
+    <ol>
+        <li>Write the LET weight formula in E2 and fill it down.</li>
+        <li>Test the LAMBDA in a spare cell with (1000, 500, 6).</li>
+        <li>Save it as PLATEWEIGHT in the Name Manager and use it in F2:F4.</li>
+        <li>Create BARSNEEDED and check that <code>=BARSNEEDED(26.4)</code> gives 5 and <code>=BARSNEEDED(26.4, 5.8)</code> gives 5 as well.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 4: 26.4 / 6 = 4.4 → 5 bars, and 26.4 / 5.8 = 4.55 → 5 bars. Try 30 m: 30 / 6 = exactly 5 → 5 bars, but 30 / 5.8 = 5.17 → 6 bars.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What is always the last argument of LET?</summary><p>The calculation that produces the result, using the names defined before it.</p></details>
+    <details><summary>Why does =LAMBDA(x, x*2) alone show #CALC!?</summary><p>It defines a function but gives it no input. Call it with inputs, like <code>=LAMBDA(x,x*2)(5)</code>, or save it with a name.</p></details>
+    <details><summary>Where do you save a LAMBDA so you can use it by name?</summary><p>In the Name Manager (Formulas › Name Manager › New).</p></details>
+</div>

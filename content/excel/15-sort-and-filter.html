@@ -1,0 +1,133 @@
+<!--{
+  "title": "Sorting and filtering",
+  "summary": "Put data in order with one or several sort levels, show only the rows you need with filters, total only the visible rows and remove duplicates.",
+  "module": 3
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>Sorting A to Z, largest to smallest, and by several columns</li>
+        <li>Custom sort orders (Small, Medium, Large)</li>
+        <li>Filters for text, numbers, dates and colours</li>
+        <li>SUBTOTAL: totals that follow the filter</li>
+        <li>Removing duplicate rows</li>
+    </ul>
+</div>
+
+<xl-grid hidden>
+Date | Customer | Job type | Material | Hours | Amount (KES)
+2-Dec-2026 | Baraka Builders | Gate | Steel | 12 | 45,000
+3-Dec-2026 | Otieno | Grill | Steel | 6 | 18,000
+4-Dec-2026 | Baraka Builders | Railing | Stainless | 9 | 52,000
+5-Dec-2026 | Wanjiru | Gate | Steel | 14 | 60,000
+7-Dec-2026 | Otieno | Gate | Aluminium | 8 | 38,000
+8-Dec-2026 | Baraka Builders | Grill | Steel | 5 | 15,000
+9-Dec-2026 | Achieng | Railing | Steel | 7 | 24,000
+10-Dec-2026 | Wanjiru | Grill | Stainless | 6 | 31,000
+</xl-grid>
+
+<h2>Quick sort</h2>
+<ol class="steps">
+    <li>Click <strong>one cell</strong> in the column you want to sort by (don't select the whole column).</li>
+    <li>Go to <span class="ui">Data › Sort A to Z</span> (smallest to largest, oldest to newest) or <span class="ui">Sort Z to A</span>.</li>
+    <li>Excel sorts the <em>whole</em> list by that column, keeping each row together.</li>
+</ol>
+
+<div class="warn">
+    <p class="box-title">Watch out: sorting one column alone</p>
+    <p>If you select a single column and sort, Excel asks: <em>Expand the selection</em> or <em>Continue with the current selection</em>? Always choose <strong>Expand the selection</strong>. Sorting one column alone separates it from the rest of its row: the customer names get mixed up with the wrong amounts, and the data is ruined. If it happens, press <kbd>Ctrl</kbd>+<kbd>Z</kbd> immediately.</p>
+</div>
+
+<h2>Sorting by several columns</h2>
+<p>Example: sort the job log by customer, and within each customer by amount, biggest first.</p>
+<ol class="steps">
+    <li>Click in the data and open <span class="ui">Data › Sort</span> (the big button).</li>
+    <li>Check that <span class="ui">My data has headers</span> is ticked.</li>
+    <li>Sort by: <strong>Customer</strong>, Order: A to Z.</li>
+    <li>Click <span class="ui">Add Level</span>. Then by: <strong>Amount (KES)</strong>, Order: Largest to Smallest.</li>
+    <li>Click <span class="ui">OK</span>.</li>
+</ol>
+<xl-grid practice="no" caption="The job log after a two-level sort: by Customer, then by Amount from largest to smallest.">
+Date | Customer | Job type | Material | Hours | Amount (KES)
+9-Dec-2026 | Achieng | Railing | Steel | 7 | 24,000
+4-Dec-2026 | Baraka Builders | Railing | Stainless | 9 | 52,000
+2-Dec-2026 | Baraka Builders | Gate | Steel | 12 | 45,000
+8-Dec-2026 | Baraka Builders | Grill | Steel | 5 | 15,000
+7-Dec-2026 | Otieno | Gate | Aluminium | 8 | 38,000
+3-Dec-2026 | Otieno | Grill | Steel | 6 | 18,000
+5-Dec-2026 | Wanjiru | Gate | Steel | 14 | 60,000
+10-Dec-2026 | Wanjiru | Grill | Stainless | 6 | 31,000
+</xl-grid>
+
+<h3>Custom orders</h3>
+<p>A to Z doesn't always make sense. Sizes should go Small, Medium, Large, and priorities High, Medium, Low. In the Sort dialog, under Order choose <span class="ui">Custom List</span>, type your order (one per line, or separated by commas), click <span class="ui">Add</span> and OK. Days of the week and months are already built in.</p>
+<p>You can also sort by <strong>cell colour</strong> or <strong>font colour</strong>: in the Sort dialog, change "Sort On" from Cell Values to Cell Color.</p>
+
+<div class="tip">
+    <p class="box-title">Tip: keep the original order</p>
+    <p>Before heavy sorting, add a column <em>No.</em> numbered 1, 2, 3 … (fill handle!). Sorting by that column brings the list back to its original order at any time.</p>
+</div>
+
+<h2>Filtering</h2>
+<p>A filter <strong>hides</strong> the rows you don't want to see, without deleting anything.</p>
+<ol class="steps">
+    <li>Click in the data and press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> (or <span class="ui">Data › Filter</span>). Drop-down arrows appear on every heading. (Tables have them already.)</li>
+    <li>Click the arrow on <strong>Job type</strong>. Untick <span class="ui">(Select All)</span>, tick <strong>Gate</strong> and click OK.</li>
+    <li>Only the gate rows are left. The row numbers turn blue and skip the hidden rows, and the arrow becomes a funnel icon. The status bar says "3 of 8 records found".</li>
+</ol>
+<xl-grid rows="1,2,5,6" practice="no" caption="Filtered to gates only. Rows 3, 4, 7, 8 and 9 are hidden, not deleted.">
+Date | Customer | Job type | Material | Hours | Amount (KES)
+2-Dec-2026 | Baraka Builders | Gate | Steel | 12 | 45,000
+5-Dec-2026 | Wanjiru | Gate | Steel | 14 | 60,000
+7-Dec-2026 | Otieno | Gate | Aluminium | 8 | 38,000
+</xl-grid>
+
+<h3>More filter types</h3>
+<ul>
+    <li><strong>Text Filters</strong>: Contains, Begins With, Does Not Equal … for example customers that contain "Builders".</li>
+    <li><strong>Number Filters</strong>: Greater Than, Between, Top 10, Above Average … for example amounts above 40,000.</li>
+    <li><strong>Date Filters</strong>: Today, This Week, Last Month, Between … and the date list groups by year and month.</li>
+    <li><strong>Filter by Color</strong>: show only cells highlighted red, for example by conditional formatting.</li>
+    <li>The <strong>Search</strong> box in the drop-down is the fastest way to find one value in a long list.</li>
+    <li>Filters on several columns combine: Job type = Gate <em>and</em> Material = Steel.</li>
+</ul>
+<p>To remove one filter, open its drop-down and choose <span class="ui">Clear Filter</span>. To remove all: <span class="ui">Data › Clear</span>. To remove the arrows completely, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> again.</p>
+
+<h2>Totals of visible rows only: SUBTOTAL</h2>
+<p>SUM adds every row, hidden or not. SUBTOTAL adds only what you can see:</p>
+<pre><code>=SUM(F2:F9)             → 283,000  (always everything)
+=SUBTOTAL(109, F2:F9)   → 143,000  (only the visible gates)</code></pre>
+<p>The first argument picks the calculation: 109 = SUM, 101 = AVERAGE, 102 = COUNT, 103 = COUNTA, 104 = MAX, 105 = MIN. (The 100-numbers also ignore rows you hid by hand; 9, 1, 2 … ignore only filtered rows.) Put SUBTOTAL formulas <em>above</em> the data, so they stay visible when you filter.</p>
+
+<h2>Remove Duplicates</h2>
+<ol class="steps">
+    <li>Make a copy of the data first (or be ready to Undo). This deletes rows!</li>
+    <li>Click in the data and go to <span class="ui">Data › Remove Duplicates</span>.</li>
+    <li>Tick the columns that together define a duplicate. All columns ticked = rows must match completely. Only <em>Customer</em> ticked = keep the first row of each customer.</li>
+    <li>Click OK. Excel tells you how many duplicates were removed and how many unique values remain.</li>
+</ol>
+<p>To just get a list of unique values without deleting anything, use the UNIQUE function (lesson 23).</p>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <p>Use the <em>L15</em> sheet of the practice workbook (the job log).</p>
+    <ol>
+        <li>Sort by Material A to Z, then by Date oldest to newest.</li>
+        <li>Put the filter on and show only Steel jobs over 20,000.</li>
+        <li>Above the data (insert a few rows first), write SUBTOTAL formulas for the visible total amount and the visible number of jobs. Try them with different filters.</li>
+        <li>Clear all filters and sort the list back into date order.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 1: Aluminium (7 Dec) first, then Stainless (4 Dec, 10 Dec), then Steel (2, 3, 5, 8, 9 Dec).</p>
+        <p>Step 2: Material = Steel and Amount › Number Filters › Greater Than 20000 leaves three jobs: 45,000, 60,000 and 24,000.</p>
+        <p>Step 3: <code>=SUBTOTAL(109,F5:F12)</code> → 129,000 and <code>=SUBTOTAL(103,B5:B12)</code> → 3 with that filter (adjust the ranges to where your data now starts).</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>Does a filter delete the rows it hides?</summary><p>No. The rows are only hidden. Clear the filter and they come back.</p></details>
+    <details><summary>Which shortcut switches filters on and off?</summary><p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>.</p></details>
+    <details><summary>What is the difference between SUM and SUBTOTAL(109, …)?</summary><p>SUM adds every row. SUBTOTAL(109, …) adds only visible rows, so it follows the filter.</p></details>
+</div>

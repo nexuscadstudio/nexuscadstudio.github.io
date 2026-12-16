@@ -1,0 +1,125 @@
+<!--{
+  "title": "Dynamic arrays: FILTER, SORT, UNIQUE and spilling",
+  "summary": "One formula, many results: list unique customers, filter jobs by any condition, sort and rank, build live summary tables and avoid the #SPILL! error.",
+  "module": 5,
+  "needs": "Excel 2021, 2024 or Microsoft 365"
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>What "spilling" means, and the <code>#</code> spill reference</li>
+        <li>UNIQUE, SORT and SORTBY</li>
+        <li>FILTER with one or several conditions</li>
+        <li>SEQUENCE, and newer helpers like TAKE and CHOOSECOLS</li>
+        <li>A live summary table that grows by itself</li>
+        <li>Fixing #SPILL! errors</li>
+    </ul>
+</div>
+
+<h2>One formula, many cells</h2>
+<p>Until now, each formula gave one result in one cell. Modern Excel formulas can return a whole list or table. The results <strong>spill</strong> into the cells below and to the right. Only the first cell contains the formula; the other cells show a thin blue border when selected, and their formula appears greyed out in the formula bar.</p>
+<p>We'll use the job log from lesson 11 again (A1:F9, sheet <em>L23</em> in the practice workbook).</p>
+
+<xl-grid hidden>
+Date | Customer | Job type | Material | Hours | Amount (KES)
+2-Dec-2026 | Baraka Builders | Gate | Steel | 12 | 45,000
+3-Dec-2026 | Otieno | Grill | Steel | 6 | 18,000
+4-Dec-2026 | Baraka Builders | Railing | Stainless | 9 | 52,000
+5-Dec-2026 | Wanjiru | Gate | Steel | 14 | 60,000
+7-Dec-2026 | Otieno | Gate | Aluminium | 8 | 38,000
+8-Dec-2026 | Baraka Builders | Grill | Steel | 5 | 15,000
+9-Dec-2026 | Achieng | Railing | Steel | 7 | 24,000
+10-Dec-2026 | Wanjiru | Grill | Stainless | 6 | 31,000
+</xl-grid>
+
+<h2>UNIQUE and SORT</h2>
+<pre><code>=UNIQUE(B2:B9)          → Baraka Builders, Otieno, Wanjiru, Achieng  (order of first appearance)
+=SORT(UNIQUE(B2:B9))    → Achieng, Baraka Builders, Otieno, Wanjiru</code></pre>
+<p>Type the formula in one cell and press <kbd>Enter</kbd>. Four names appear in four cells.</p>
+
+<h3>The spill reference: H2#</h3>
+<p>To use the whole spilled list in another formula, refer to its first cell followed by <code>#</code>. <code>H2#</code> means "the whole list that spills from H2, however long it is today". So one SUMIF gives the total for every customer:</p>
+<xl-grid start="H1" caption="H2 and I2 each hold one formula. Add a new customer to the job log and both columns grow by themselves.">
+Customer | Total (KES)
+!=SORT(UNIQUE(B2:B9)) → Achieng | =SUMIF(B2:B9,H2#,F2:F9) → 24,000
+~Baraka Builders | ~112,000
+~Otieno | ~56,000
+~Wanjiru | ~91,000
+</xl-grid>
+<p>Compare this with lesson 11, where you typed the customer names and filled the formula down. Here, nothing needs to be typed or filled: the summary keeps itself up to date.</p>
+
+<h2>FILTER</h2>
+<pre><code>=FILTER(array, include, [if_empty])</code></pre>
+<p>FILTER returns the rows of <em>array</em> where <em>include</em> is TRUE. All gate jobs:</p>
+<xl-grid start="A12" nohead caption="The FILTER formula in A12 returns the three gate rows, all six columns. Format A12:A14 as dates, or you'll see serial numbers.">
+!=FILTER(A2:F9,C2:C9="Gate") → 2-Dec-2026 | ~Baraka Builders | ~Gate | ~Steel | ~12 | ~45,000
+~5-Dec-2026 | ~Wanjiru | ~Gate | ~Steel | ~14 | ~60,000
+~7-Dec-2026 | ~Otieno | ~Gate | ~Aluminium | ~8 | ~38,000
+</xl-grid>
+<ul>
+    <li>Put the condition in a cell to make a little search screen: <code>=FILTER(A2:F9, C2:C9=H20, "No jobs")</code>. Type a job type in H20 and the list changes.</li>
+    <li><strong>AND</strong>: multiply conditions. <code>=FILTER(A2:F9, (C2:C9="Gate")*(D2:D9="Steel"))</code> → the two steel gates.</li>
+    <li><strong>OR</strong>: add conditions. <code>=FILTER(A2:F9, (D2:D9="Stainless")+(F2:F9&gt;=50000))</code> → stainless jobs or big jobs.</li>
+    <li>The third argument is shown when nothing matches. Without it, an empty result gives <code>#CALC!</code>.</li>
+</ul>
+<p>Unlike the filter button in lesson 15, FILTER leaves the original data alone and puts the result somewhere else, and it updates instantly when the data changes.</p>
+
+<h2>SORT and SORTBY</h2>
+<pre><code>=SORT(A2:F9, 6, -1)                  → all jobs, largest amount first (column 6 of the range, descending)
+=SORT(FILTER(A2:F9, D2:D9="Steel"), 6, -1)   → steel jobs, largest first
+=SORTBY(B2:B9, F2:F9, -1)            → customers ordered by job amount, from a column you don't return</code></pre>
+
+<h2>SEQUENCE</h2>
+<p><code>=SEQUENCE(rows, [columns], [start], [step])</code> makes a list of numbers.</p>
+<ul>
+    <li><code>=SEQUENCE(10)</code> → 1 to 10 down a column. Instant item numbers.</li>
+    <li><code>=SEQUENCE(1, 12, 1, 1)</code> → 1 to 12 across a row.</li>
+    <li><code>=SEQUENCE(8, 1, DATE(2027,1,4), 7)</code> → eight Mondays, one week apart (format as dates). A weekly schedule in one formula.</li>
+</ul>
+
+<h2>Newer helpers (Microsoft 365)</h2>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Formula</th><th>Gives</th></tr></thead>
+    <tbody>
+        <tr><td><code>=TAKE(SORT(A2:F9,6,-1), 3)</code></td><td>The top 3 jobs by amount</td></tr>
+        <tr><td><code>=CHOOSECOLS(A2:F9, 2, 6)</code></td><td>Only the Customer and Amount columns</td></tr>
+        <tr><td><code>=VSTACK(Jan!A2:F50, Feb!A2:F50)</code></td><td>Two lists stacked into one</td></tr>
+        <tr><td><code>=HSTACK(H2#, I2#)</code></td><td>Two lists side by side</td></tr>
+        <tr><td><code>=TOCOL(A2:C4)</code></td><td>A block turned into a single column</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h2>#SPILL! and other surprises</h2>
+<ul>
+    <li><code>#SPILL!</code> means the results have no room: some cell in the spill area isn't empty. Click the error to see a dashed border around the area, clear whatever is in the way, and the results appear.</li>
+    <li>Spilling doesn't work inside a <strong>Table</strong>. Put dynamic array formulas outside Tables (they can still <em>use</em> Table data).</li>
+    <li>If you open a new file in older Excel, these formulas show <code>#NAME?</code>, or appear as old-style array formulas in curly brackets.</li>
+    <li>You may see <code>@</code> in formulas from older workbooks, like <code>=@A2:A10</code>. It means "only one value", the way old Excel worked. Usually you can leave it alone.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>In H2, list the customers alphabetically with one formula. In I2, total each customer with SUMIF and H2#.</li>
+        <li>In J2, count each customer's jobs with COUNTIF and H2#.</li>
+        <li>In A12, show all jobs over 30,000, largest first.</li>
+        <li>Put a material name in H20 and build a FILTER that shows only that material's jobs, with "No jobs" when nothing matches.</li>
+        <li>Add a ninth job for a new customer, "Mwangi". Which of your results update without you touching them?</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>Step 2: <code>=COUNTIF(B2:B9,H2#)</code> → 1, 3, 2, 2.</p>
+        <p>Step 3: <code>=SORT(FILTER(A2:F9,F2:F9&gt;30000),6,-1)</code> → five jobs: 60,000, 52,000, 45,000, 38,000, 31,000.</p>
+        <p>Step 4: <code>=FILTER(A2:F9,D2:D9=H20,"No jobs")</code>.</p>
+        <p>Step 5: with fixed ranges like B2:B9, nothing updates, because row 10 is outside them. Change the ranges to row 10, or better, make the log a Table and use structured references such as <code>tblJobs[Customer]</code>: then UNIQUE, SUMIF and FILTER all include new rows automatically.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What does H2# refer to?</summary><p>The whole range of results spilled by the formula in H2.</p></details>
+    <details><summary>How do you write "Gate AND Steel" inside FILTER?</summary><p>Multiply the conditions: <code>(C2:C9="Gate")*(D2:D9="Steel")</code>.</p></details>
+    <details><summary>What does #SPILL! mean?</summary><p>Something is blocking the cells the results need to spill into.</p></details>
+</div>

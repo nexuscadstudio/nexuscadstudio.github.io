@@ -1,0 +1,134 @@
+<!--{
+  "title": "What Excel is, and how to get it for free",
+  "summary": "What a spreadsheet does, the words you will hear all through the course, and four ways to get Excel, including free ones.",
+  "module": 1
+}-->
+<div class="goals">
+    <p class="box-title">In this lesson</p>
+    <ul>
+        <li>What Excel is and what people use it for</li>
+        <li>The three words you must know: <strong>workbook</strong>, <strong>worksheet</strong> and <strong>cell</strong></li>
+        <li>How to get Excel, including two free ways</li>
+        <li>How to open Excel and make your first workbook</li>
+        <li>How to get the most out of this course</li>
+    </ul>
+</div>
+
+<h2>What is Excel?</h2>
+<p>Microsoft Excel is a <strong>spreadsheet</strong> program. A spreadsheet is a big grid of boxes, like a page of an exercise book with squares. You type numbers and words into the boxes, and Excel can calculate with them: add them up, find averages, compare them, draw charts and much more.</p>
+<p>The magic is that Excel <strong>recalculates automatically</strong>. If you change one number, every total that depends on it updates instantly. Here is a tiny example: a monthly budget. The total at the bottom is calculated by Excel, not typed.</p>
+
+<xl-grid caption="A simple budget. Change any amount and the total updates by itself.">
+Item | Amount (KES)
+Rent | 12,000
+Food | 9,500
+Transport | 4,000
+Airtime and data | 1,500
+**Total** | !=SUM(B2:B5) → **27,000**
+</xl-grid>
+
+<p>Don't worry about the <code>=SUM(B2:B5)</code> part yet. By lesson 9 you will write formulas like this without thinking.</p>
+
+<h3>What people use Excel for</h3>
+<ul>
+    <li><strong>Money:</strong> budgets, quotations, invoices, price lists, payroll.</li>
+    <li><strong>Engineering:</strong> bills of materials (BOMs), weight and cost calculations, test results, tolerance checks, design tables for SolidWorks.</li>
+    <li><strong>Planning:</strong> project schedules, staff rotas, stock control, job trackers.</li>
+    <li><strong>Analysis:</strong> summarising thousands of rows of sales or production data, and turning them into charts and dashboards.</li>
+</ul>
+<p>Almost every office, workshop and engineering firm uses Excel. "Good Excel skills" appears in a huge number of job adverts, so this is time well spent.</p>
+
+<h2>Three words you must know</h2>
+<ul>
+    <li><strong>Workbook:</strong> an Excel file, for example <code>Quote for gate.xlsx</code>. One workbook can hold many worksheets.</li>
+    <li><strong>Worksheet</strong> (or just <strong>sheet</strong>): one page of the grid. You switch between sheets with the tabs at the bottom of the window, like the tabs of a file folder.</li>
+    <li><strong>Cell:</strong> one box in the grid. Each cell has an address made of its column letter and row number. The cell in column B, row 3 is called <strong>B3</strong>.</li>
+</ul>
+
+<xl-grid caption="Columns have letters, rows have numbers. The highlighted cell is C3." practice="no" nohead>
+ |  |  |
+ |  |  |
+ |  | !Hello |
+ |  |  |
+</xl-grid>
+
+<div class="tip">
+    <p class="box-title">Tip</p>
+    <p>Always say the column letter first, then the row number: <strong>C3</strong>, never "3C". It is like a map grid reference.</p>
+</div>
+
+<h2>How to get Excel</h2>
+<p>You have several options. Pick the first one that works for you.</p>
+<div class="xl-table-wrap">
+<table>
+    <thead><tr><th>Option</th><th>Cost</th><th>Good to know</th></tr></thead>
+    <tbody>
+        <tr><td>Excel for the web</td><td>Free</td><td>Runs in your browser at <strong>office.com</strong>. Needs internet and a free Microsoft account. Has almost everything you need for lessons 1 to 24.</td></tr>
+        <tr><td>Your school or employer</td><td>Often free</td><td>Many universities and colleges give students Microsoft 365 through their school email. Many companies already pay for it. Ask!</td></tr>
+        <tr><td>Microsoft 365</td><td>Monthly or yearly subscription</td><td>The full, newest desktop Excel for Windows or Mac. The best option for the whole course.</td></tr>
+        <tr><td>Excel mobile app</td><td>Free for basic use</td><td>Fine for viewing and small edits on a phone. Too small for serious learning.</td></tr>
+    </tbody>
+</table>
+</div>
+
+<h3>Getting the free Excel for the web</h3>
+<ol class="steps">
+    <li>Open your browser and go to <strong>office.com</strong>.</li>
+    <li>Click <span class="ui">Sign in</span>. If you don't have a Microsoft account, choose <span class="ui">Create one</span>. You can use any email address, including Gmail.</li>
+    <li>After signing in, click the <span class="ui">Excel</span> icon on the left (it is green with an X).</li>
+    <li>Click <span class="ui">Blank workbook</span> (or <span class="ui">Create blank workbook</span>). An empty grid opens. You are ready.</li>
+</ol>
+<p>Your files are saved automatically to <strong>OneDrive</strong>, Microsoft's free online storage, so you can open them from any computer.</p>
+
+<div class="note">
+    <p class="box-title">Google Sheets</p>
+    <p>Google Sheets (free at sheets.google.com) works very much like Excel. Most formulas in this course work there too. But the menus are different, and employers usually ask for Excel, so use Excel if you can.</p>
+</div>
+
+<h3>Which version do I have?</h3>
+<p>On desktop Excel, click <span class="ui">File › Account</span>. Under <strong>Product Information</strong> you will see something like "Microsoft 365" or "Office 2019". Click <span class="ui">About Excel</span> for the exact version. Some later lessons need Excel 2021 or Microsoft 365, and they say so at the top.</p>
+
+<h2>Open Excel and make your first workbook</h2>
+<ol class="steps">
+    <li>Open Excel. On Windows, press the <kbd>Windows</kbd> key, type <strong>Excel</strong> and press <kbd>Enter</kbd>. On a Mac, open it from the Dock or Launchpad.</li>
+    <li>On the start screen, click <span class="ui">Blank workbook</span>.</li>
+    <li>You will see an empty grid with a thick green border around cell <strong>A1</strong>. That border marks the <strong>active cell</strong>: whatever you type goes there.</li>
+    <li>Type <strong>My first workbook</strong> and press <kbd>Enter</kbd>. The text goes into A1 and the green border moves down to A2.</li>
+    <li>Press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save. Choose a folder (or OneDrive), name the file <strong>Excel practice</strong> and click <span class="ui">Save</span>.</li>
+</ol>
+
+<div class="tip">
+    <p class="box-title">Using a Mac?</p>
+    <p>Where this course says <kbd>Ctrl</kbd>, press <kbd>⌘ Cmd</kbd> on a Mac for most shortcuts (<kbd>⌘</kbd>+<kbd>S</kbd> to save, <kbd>⌘</kbd>+<kbd>C</kbd> to copy). Function keys like <kbd>F2</kbd> may need the <kbd>fn</kbd> key too.</p>
+</div>
+
+<h2>How to get the most out of this course</h2>
+<ul>
+    <li><strong>Do one lesson a day</strong>, 30 to 45 minutes. Short and regular beats long and rare.</li>
+    <li><strong>Keep Excel open next to the lesson</strong> and do every step yourself. Reading about Excel without doing it is like reading about swimming.</li>
+    <li><strong>Download the practice workbook</strong> (button at the bottom of every lesson). It has a sheet for each lesson with the example data already typed in. Blue cells with a dashed edge are where you write formulas; point at one to see the result the lesson gets.</li>
+    <li><strong>Do the "Try it yourself" tasks before opening the answers.</strong> Struggling a little is how you learn.</li>
+    <li><strong>Use your own data</strong> as soon as you can: your budget, a BOM from SolidWorks, a stock list from work.</li>
+</ul>
+
+<div class="try">
+    <p class="box-title">Try it yourself</p>
+    <ol>
+        <li>Get Excel working using one of the options above.</li>
+        <li>Create a blank workbook and type the budget from the top of this lesson: the words in column A and the amounts in column B. Type the amounts without commas, for example <code>12000</code>.</li>
+        <li>Click cell B6, type <code>=SUM(B2:B5)</code> and press <kbd>Enter</kbd>.</li>
+        <li>Change the rent to 15000. Watch the total change by itself.</li>
+        <li>Save the file as <strong>Excel practice</strong>.</li>
+    </ol>
+    <details class="answer">
+        <summary>Show the answer</summary>
+        <p>B6 should show <strong>27000</strong> at first. After changing the rent to 15000, it shows <strong>30000</strong>. If you see <code>=SUM(B2:B5)</code> as text instead of a number, you probably typed a space before the <code>=</code>. Click the cell, press <kbd>Delete</kbd> and type it again.</p>
+    </details>
+</div>
+
+<div class="quiz">
+    <p class="box-title">Quick check</p>
+    <details><summary>What is the difference between a workbook and a worksheet?</summary><p>A workbook is the whole Excel file. A worksheet is one page (tab) inside it. One workbook can contain many worksheets.</p></details>
+    <details><summary>What is the address of the cell in column D, row 7?</summary><p>D7. Column letter first, then row number.</p></details>
+    <details><summary>Name a free way to use Excel.</summary><p>Excel for the web at office.com with a free Microsoft account. Many students also get Microsoft 365 free through their school email.</p></details>
+</div>
