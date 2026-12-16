@@ -1188,7 +1188,18 @@ ${seatDeposit(T)}                        <a class="btn btn-outline" href="../ind
             </div>
         </section>
 
-${leadMagnet('../')}${downloadsBand('../')}${EXCEL ? `
+${leadMagnet('../')}${downloadsBand('../')}${PAID.map((c) => `
+        <section class="section verify-band xl-band">
+            <div class="container verify-cta">
+                <span class="verify-cta-icon">${icon('layout')}</span>
+                <div>
+                    <h2>Online course: ${esc(c.pub.title)}</h2>
+                    <p>${esc((c.pub.sales || {}).tagline || c.pub.lede)} ${c.pub.lessons.length} lessons, ${kesText((c.pub.sales || {}).price_kes)}. The first lessons are free to read.</p>
+                </div>
+                <a class="btn btn-navy" href="../${c.dir}/">See the course ${icon('arrow')}</a>
+            </div>
+        </section>
+`).join('')}${EXCEL ? `
         <section class="section verify-band xl-band">
             <div class="container verify-cta">
                 <span class="verify-cta-icon">${icon('chart')}</span>
@@ -2306,7 +2317,7 @@ function libraryPage() {
    it in the workbook without showing it on the page (tools/build-excel-workbook.py reads
    the same blocks). */
 const XL = 'content/excel';
-const XL_CSS = '<link rel="stylesheet" href="../css/course.css?v=2">';
+const XL_CSS = '<link rel="stylesheet" href="../css/course.css?v=3">';
 const XL_JS = '    <script defer src="../js/course.js?v=1"></script>\n';
 const xlCol = (n) => { let s = ''; for (n += 1; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + ((n - 1) % 26)) + s; return s; };
 const xlRef = (ref) => { const m = /^([A-Z]{1,3})(\d+)$/.exec(String(ref || 'A1').toUpperCase()); if (!m) throw new Error('xl-grid: bad start="' + ref + '"'); return { col: [...m[1]].reduce((a, ch) => a * 26 + ch.charCodeAt(0) - 64, 0) - 1, row: Number(m[2]) }; };
@@ -2615,7 +2626,126 @@ function membersCoursePage() {
                 <noscript><p>This course needs JavaScript. Please turn it on and reload the page.</p></noscript></div></section>
         </div><!--/XL-NOI18N-->
     </main>
-` + footer('    <script defer src="../js/course-gate.js?v=1"></script>\n');
+` + footer('    <script defer src="../js/course-gate.js?v=2"></script>\n');
+}
+
+/* ---------- Paid online courses: <dir>/index.html ----------
+   A sales page anyone can find (sitemap, search, training page) that turns into the course for buyers.
+   The lessons are encrypted files in <dir>/data/, built from the private course repository, which
+   also writes <dir>/data/public.json: the outline, the sales text and the free preview lessons (plain
+   text on purpose). The page is written only once public.json is there. js/course-gate.js shows the
+   course to the owner and buyers; everyone else gets the sales view below with a live buy box
+   (M-Pesa prompt or card through the Google Sheet script, which gives access as soon as it is paid).
+   The price charged is always the Google Sheet's; the one here is what the page shows before it asks. */
+const PAID_COURSES = [{ id: 'configurations', dir: 'solidworks-configurations', short: 'Configurations Masterclass' }];
+function loadPaidCourses() {
+    return PAID_COURSES.map((c) => {
+        const f = path.join(ROOT, c.dir, 'data', 'public.json');
+        if (!fs.existsSync(f)) { console.log('  (no ' + c.dir + '/data/public.json yet: build the course first; page skipped)'); return null; }
+        return Object.assign({}, c, { pub: JSON.parse(fs.readFileSync(f, 'utf8')) });
+    }).filter(Boolean);
+}
+const kesText = (n) => 'KES ' + Number(n || 0).toLocaleString('en-US');
+
+function paidCoursePage(C) {
+    const P = C.pub, S = P.sales || {}, url = SITE + C.dir + '/', price = Number(S.price_kes) || 0;
+    const lessons = P.lessons, free = lessons.filter((l) => l.preview), first = free[0] || lessons[0];
+    const words = P.title.split(' '), heroTitle = esc(words.slice(0, -1).join(' ')) + ' <em>' + esc(words[words.length - 1]) + '</em>';
+    const description = (S.tagline ? S.tagline + ' ' : '') + lessons.length + ' online lessons' + (free.length ? ', ' + free.length + ' free to try.' : '.');
+    const login = `../account/index.html?next=${C.dir}/index.html`;
+    const ticks = (list) => (list || []).map((x) => `<li>${icon('check')}<span>${esc(x)}</span></li>`).join('');
+    const jsonld = {
+        '@context': 'https://schema.org', '@type': 'Course', name: P.title, description: P.lede, url, inLanguage: 'en',
+        provider: { '@type': 'Organization', name: 'Nexus CAD Studio', url: SITE },
+        offers: { '@type': 'Offer', price: String(price), priceCurrency: 'KES', category: 'Paid', url, availability: 'https://schema.org/InStock' },
+        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Online', courseWorkload: 'PT' + (P.hours || 1) + 'H' },
+        teaches: S.outcomes || []
+    };
+    const lessonRow = (l) => l.preview
+        ? `<li><a href="#/${esc(l.slug)}" data-lesson="${esc(l.slug)}"><span class="xl-num">${l.n}</span><span class="xl-lesson-text"><strong>${esc(l.title)}</strong><small>${esc(l.summary)}</small></span><span class="sw-free">Free</span><span class="xl-min">${l.minutes} min</span></a></li>`
+        : `<li><div class="sw-locked"><span class="xl-num">${l.n}</span><span class="xl-lesson-text"><strong>${esc(l.title)}</strong><small>${esc(l.summary)}</small></span><span class="sw-lock" title="Unlocked when you buy the course">${icon('lock')}<span class="visually-hidden">Locked</span></span><span class="xl-min">${l.minutes} min</span></div></li>`;
+    return head({ title: P.title + ': online course | Nexus CAD Studio', description, url, image: SITE + 'og-image.jpg?v=2', type: 'website', jsonld })
+        .replace('</head>', '    ' + XL_CSS + '\n</head>') + '\n' + header('training') + `
+    <main id="main" class="sw-course sw-paid">
+        <section class="page-hero theme-blue" data-sw-hero>
+            <div class="container page-hero-inner xl-hero">
+                <nav class="crumbs" aria-label="Breadcrumb" data-sw-crumbs>
+                    <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../training/index.html">Training</a><span aria-hidden="true">/</span><span aria-current="page">${esc(C.short)}</span>
+                </nav>
+                <p class="page-kicker" data-sw-kicker data-no-i18n>Online course · SolidWorks</p>
+                <h1 class="page-title" data-sw-title data-no-i18n>${heroTitle}</h1>
+                <p class="page-lede" data-sw-lede data-no-i18n>${esc(P.lede)}</p>
+                <p class="page-byline" data-sw-byline data-no-i18n><span>${lessons.length} lessons</span> · <span>${P.modules.length} modules</span> · <span>about ${P.hours} hours</span>${free.length ? ` · <span>${free.length} free to try</span>` : ''}</p>
+                <div class="xl-hero-actions" data-sw-actions data-no-i18n><a class="btn btn-sun" href="#buy">Get the course · <span data-sw-price>${kesText(price)}</span></a><a class="btn btn-outline-light" href="#/${esc(first.slug)}">Read lesson ${first.n} free ${icon('arrow')}</a></div>
+            </div>
+        </section>
+        <!--XL-NOI18N--><div id="sw-app" data-course="${esc(C.id)}" data-paid="1" data-name="${esc(C.short)}" data-path="${esc(C.dir)}/" data-price="${price}" data-data="data/" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}" data-whatsapp="${esc(WHATSAPP)}" data-no-i18n>
+            <section class="section sw-sales-top">
+                <div class="container sw-sales-grid">
+                    <div class="sw-sales-main">
+                        ${S.tagline ? `<p class="sw-tagline">${esc(S.tagline)}</p>` : ''}
+                        <h2>What you will be able to do</h2>
+                        <ul class="sw-ticks">${ticks(S.outcomes)}</ul>
+                        <h2>Who it is for</h2>
+                        <ul class="sw-ticks is-soft">${ticks(S.for_whom)}</ul>
+                        <h2>How it works</h2>
+                        <ol class="sw-how">
+                            <li><strong>Try it free.</strong> ${free.length ? `Read ${free.length === 1 ? 'the first lesson' : 'the first ' + free.length + ' lessons'} now, no account needed.` : 'See the full curriculum below.'}</li>
+                            <li><strong>Log in and pay.</strong> A free account (a 6-digit code by email, no password), then the M-Pesa prompt on your phone.</li>
+                            <li><strong>Start learning.</strong> The course opens on this page at once, on your phone or computer. The receipt comes by email.</li>
+                        </ol>
+                    </div>
+                    <aside class="sw-buy" id="buy" aria-labelledby="sw-buy-title">
+                        <p class="sw-buy-kicker" id="sw-buy-title">${esc(P.title)}</p>
+                        <p class="sw-price" data-sw-price>${kesText(price)}</p>
+                        <p class="sw-buy-sub">One payment. No subscription.</p>
+                        <ul class="sw-buy-list">${ticks(S.includes)}</ul>
+                        <div class="sw-buy-box" data-sw-buy aria-live="polite">
+                            <a class="btn btn-sun btn-block" href="${login}" data-sw-login>Log in to buy ${icon('arrow')}</a>
+                            <p class="sw-buy-note">Already bought it? Log in with the same email to open it.</p>
+                        </div>
+                        ${S.needs ? `<p class="sw-buy-needs">${icon('cube')}<span>${esc(S.needs)}</span></p>` : ''}
+                    </aside>
+                </div>
+            </section>
+            <section class="section xl-modules sw-curriculum" id="curriculum">
+                <div class="container">
+                    <div class="sw-sec-head">
+                        <h2>Curriculum</h2>
+                        <p>${lessons.length} lessons in ${P.modules.length} modules, about ${P.hours} hours of reading and practice.${free.length ? ' Lessons marked <span class="sw-free">Free</span> are open to everyone.' : ''}</p>
+                    </div>
+${P.modules.map((mod) => { const ls = lessons.filter((l) => l.module === mod.n); return `                    <article class="xl-module theme-${esc(mod.theme)}" id="module-${mod.n}">
+                        <header class="xl-module-head">
+                            <span class="xl-module-icon">${icon(mod.icon || 'cube')}</span>
+                            <div>
+                                <p class="xl-module-kicker">Module ${mod.n} · ${ls.length} lessons</p>
+                                <h3>${esc(mod.title)}</h3>
+                                <p>${esc(mod.summary)}</p>
+                            </div>
+                        </header>
+                        <ol class="xl-lessons" start="${ls[0] ? ls[0].n : 1}">
+${ls.map((l) => '                            ' + lessonRow(l)).join('\n')}
+                        </ol>
+                    </article>`; }).join('\n')}
+                </div>
+            </section>
+${(S.faq || []).length ? `            <section class="section sw-faq">
+                <div class="container narrow">
+                    <div class="sw-sec-head"><h2>Questions</h2></div>
+                    <div class="faq-list">
+${S.faq.map(([q, a], i) => `                        <details class="faq-item"${i === 0 ? ' open' : ''}><summary>${esc(q)}</summary><div class="faq-body"><p>${esc(a)}</p></div></details>`).join('\n')}
+                    </div>
+                </div>
+            </section>
+` : ''}            <section class="section sw-final">
+                <div class="container sw-final-cta">
+                    <div><h2>One model, every size.</h2><p>${lessons.length} lessons, ${esc(kesText(price))} once, yours to keep.</p></div>
+                    <div class="sw-final-actions"><a class="btn btn-sun" href="#buy">Get the course · <span data-sw-price>${kesText(price)}</span></a>${free.length ? `<a class="btn btn-outline-light" href="#/${esc(first.slug)}">Read lesson ${first.n} free</a>` : ''}</div>
+                </div>
+            </section>
+        </div><!--/XL-NOI18N-->
+    </main>
+` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/course-gate.js?v=2"></script>\n');
 }
 
 /* ---------- Homepage cards ---------- */
@@ -2647,6 +2777,7 @@ ${[
         u('library/', '0.7', 'monthly'),
         ...(EXCEL ? [u('excel/', '0.9', 'monthly', EXCEL.updated), ...EXCEL.lessons.map((l) => u('excel/' + l.slug + '.html', '0.7', 'yearly', l.updated || EXCEL.updated))] : []),
         ...(loadCampaign() ? [u('offer/', '0.6', 'weekly')] : []),
+        ...PAID.map((c) => u(c.dir + '/', '0.8', 'monthly', c.pub.updated)),
         ...posts.map((p) => u('blog/' + p.slug + '.html', '0.7', 'yearly', p.updated || p.date)),
         ...projects.map((p) => u('projects/' + p.id + '.html', '0.7', 'yearly'))
     ].join('\n')}
@@ -2701,6 +2832,8 @@ function searchIndex(projects, posts) {
         { k: 'page', t: 'Library', d: 'Reports, guides and profiles to read as a flipbook: zoom, full screen and share a page.', u: 'library/index.html', x: 'library pdf report guide profile flipbook read document portfolio rate card' },
         ...(EXCEL ? [{ k: 'page', t: 'Free Excel course: learn Excel from zero', d: EXCEL.lessons.length + ' free step-by-step lessons for complete beginners, with exercises and a practice workbook.', u: 'excel/index.html', x: 'excel microsoft spreadsheet course free learn beginner lessons tutorial formulas functions xlookup vlookup pivot table charts power query dashboard macros vba workbook' },
             ...EXCEL.lessons.map((l) => ({ k: 'article', t: 'Excel lesson ' + l.n + ': ' + l.title, d: l.summary, u: 'excel/' + l.slug + '.html', x: 'excel ' + strip(l.body).slice(0, 900) }))] : []),
+        ...PAID.map((c) => ({ k: 'page', t: c.pub.title + ' (online course)', d: ((c.pub.sales || {}).tagline || c.pub.lede) + ' ' + c.pub.lessons.length + ' lessons, ' + kesText((c.pub.sales || {}).price_kes) + '.',
+            u: c.dir + '/index.html', x: 'solidworks course online paid buy masterclass premium configurations configuration design table excel family sizes variants derived configurations display states equations global variables assembly configurations speedpak tabulated drawing bom part numbers cswp ' + c.pub.lessons.map((l) => l.title).join(' ') })),
         ...posts.map((p) => ({ k: 'article', t: p.title, d: p.description, u: 'blog/' + p.slug + '.html', x: (p.tags || []).join(' ') + ' ' + strip(p.body).slice(0, 1200) })),
         ...ctxP.window.PACKAGES.map((p) => ({ k: 'service', t: p.name, d: p.description, p: p.price ? 'From ' + p.price : '', u: 'index.html#pricing', x: (p.includes || []).join(' ') + ' ' + p.category })),
         ...faqs
@@ -2744,6 +2877,7 @@ projects.forEach((p, i) => write('projects/' + p.id + '.html', projectPage(p, i,
 posts.forEach((p, i) => write('blog/' + p.slug + '.html', postPage(p, i, posts)));
 write('blog/index.html', blogIndex(posts));
 const EXCEL = loadExcelCourse();   // the free Excel course (content/excel/), also linked from the training page
+const PAID = loadPaidCourses();   // paid online courses (solidworks-configurations/, ...), also on the training page
 const TRAINING = loadTraining();
 write('training/index.html', trainingPage(TRAINING));
 // One page per course; pages for courses no longer in the sheet are removed
@@ -2758,6 +2892,8 @@ write('verify/index.html', verifyPage());
 write('library/index.html', libraryPage());
 // The members-only SolidWorks course: one page; its encrypted lessons come from the course repository
 write('solidworks/index.html', membersCoursePage());
+// Paid courses: a sales page that opens the course for buyers (after the course repository has built it)
+PAID.forEach((c) => write(c.dir + '/index.html', paidCoursePage(c)));
 
 // The free Excel course; pages for lessons no longer in content/excel/ are removed
 if (EXCEL) {

@@ -355,6 +355,12 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://nexuscadstudio.github.io/solidworks-configurations/</loc>
+        <lastmod>2026-12-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://nexuscadstudio.github.io/blog/building-a-bench-vise-in-solidworks.html</loc>
         <lastmod>2026-11-20</lastmod>
         <changefreq>yearly</changefreq>

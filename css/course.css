@@ -376,3 +376,85 @@ html:not(.js) .xl-grid .xl-code { display: block; }
     .sw-zoom, .sw-owner-note, #sw-app .xl-finish { display: none !important; }
     .sw-fig { break-inside: avoid; }
 }
+
+/* =========================================================================
+   Paid courses (solidworks-configurations/, ...): the sales page, the buy box,
+   free lessons and locked lessons (js/course-gate.js, data-paid="1")
+   ========================================================================= */
+.sw-sales-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: clamp(28px, 5vw, 64px); align-items: start; max-width: 1140px; }
+.sw-tagline { margin: 0 0 8px; font-size: clamp(1.25rem, 2.4vw, 1.55rem); font-weight: 600; line-height: 1.35; color: var(--heading); max-width: 34ch; }
+.sw-sales-main h2 { margin: 36px 0 14px; font-size: clamp(1.25rem, 2.2vw, 1.5rem); font-weight: 600; color: var(--heading); }
+.sw-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sw-ticks li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; }
+.sw-ticks svg { flex: none; width: 22px; height: 22px; padding: 4px; margin-top: 1px; border-radius: 50%; background: var(--xl-soft); color: var(--xl); }
+.sw-ticks.is-soft svg { background: var(--cream); color: var(--muted); }
+.sw-how { list-style: none; counter-reset: how; margin: 0; padding: 0; display: grid; gap: 14px; }
+.sw-how li { counter-increment: how; position: relative; padding-left: 46px; line-height: 1.5; color: var(--text-soft); }
+.sw-how li::before { content: counter(how); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; font-size: 0.9rem; }
+.sw-how strong { color: var(--heading); }
+
+.sw-buy { position: sticky; top: calc(var(--header-h) + 20px); padding: clamp(22px, 3vw, 30px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow-sm); scroll-margin-top: calc(var(--header-h) + 16px); }
+.sw-buy-kicker { margin: 0; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--xl); }
+.sw-price { margin: 6px 0 0; font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.1; color: var(--heading); }
+.sw-buy-sub { margin: 4px 0 16px; color: var(--muted); font-size: 0.92rem; }
+.sw-buy-list { list-style: none; margin: 0 0 18px; padding: 16px 0 0; border-top: 1px solid var(--line); display: grid; gap: 9px; font-size: 0.92rem; }
+.sw-buy-list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.45; }
+.sw-buy-list svg { flex: none; width: 18px; height: 18px; padding: 3px; border-radius: 50%; background: rgba(31, 174, 106, 0.14); color: var(--green); margin-top: 1px; }
+.sw-buy-box { display: grid; gap: 10px; }
+.sw-buy-box .btn svg { width: 18px; height: 18px; }
+.sw-buy-box .field { margin-bottom: 10px; }
+.sw-buy-box .form-error { margin: 0 0 10px; }
+.sw-buy-note { margin: 4px 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+.sw-buy-who { margin: 0 0 4px; font-size: 0.88rem; color: var(--text-soft); overflow-wrap: anywhere; }
+.sw-buy-who .link-btn { margin: 0; font-size: 0.85rem; }
+.sw-buy-help { margin: 12px 0 0; font-size: 0.88rem; }
+.sw-buy-help a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-soft); }
+.sw-buy-help svg { width: 16px; height: 16px; color: #25d366; }
+.sw-buy-alert { margin: 0 0 6px; padding: 10px 12px; border-radius: 10px; background: #fff6e0; color: #6b4a00; font-size: 0.9rem; line-height: 1.45; }
+[data-theme="dark"] .sw-buy-alert { background: #3a2f10; color: #ffe2a0; }
+.sw-buy-loading { justify-content: flex-start; margin: 6px 0; font-size: 0.92rem; }
+.sw-buy-needs { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+.sw-buy-needs svg { flex: none; width: 18px; height: 18px; margin-top: 1px; }
+.sw-manual { list-style: decimal; margin: 4px 0 8px; padding-left: 20px; display: grid; gap: 8px; font-size: 0.92rem; line-height: 1.5; }
+.sw-card .form-error { margin: 8px 0 0; }
+
+.sw-sec-head { max-width: 720px; margin: 0 auto clamp(24px, 4vw, 36px); text-align: center; }
+.sw-sec-head h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 600; color: var(--heading); }
+.sw-sec-head p { margin-top: 8px; color: var(--text-soft); }
+.sw-curriculum { background: var(--cream); }
+.sw-curriculum .container { max-width: 900px; }
+.sw-curriculum .xl-module h3 { margin-top: 4px; font-weight: 600; font-size: clamp(1.2rem, 2.2vw, 1.45rem); color: var(--heading); }
+.sw-free { flex: none; display: inline-block; padding: 2px 9px; border-radius: 999px; background: rgba(31, 174, 106, 0.14); color: var(--green); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.xl-lessons .sw-locked { display: flex; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 10px; }
+.sw-locked .xl-lesson-text strong { color: var(--text-soft); }
+.sw-lock { flex: none; display: inline-flex; color: var(--muted); }
+.sw-lock svg { width: 16px; height: 16px; }
+.sw-toc-locked { display: flex; gap: 10px; align-items: flex-start; padding: 7px 8px; font-size: 0.88rem; line-height: 1.35; color: var(--muted); cursor: default; }
+.sw-toc-locked > svg { flex: none; width: 13px; height: 13px; margin: 3px 0 0 auto; opacity: 0.7; }
+.sw-faq .faq-list { margin-top: 8px; }
+.sw-faq .faq-body p { margin: 0; }
+.sw-final { padding-top: 0; }
+.sw-final-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; max-width: 1000px; padding: clamp(26px, 4vw, 40px); border-radius: var(--radius); background: var(--navy); color: #fff; }
+.sw-final-cta h2 { margin: 0; color: #fff; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; }
+.sw-final-cta p { margin: 6px 0 0; color: rgba(255, 255, 255, 0.75); }
+.sw-final-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* A free lesson */
+.sw-preview-note { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 22px; padding: 12px 16px; border-radius: var(--radius-sm); background: var(--xl-soft); color: var(--text); font-size: 0.95rem; line-height: 1.5; }
+.sw-preview-note svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--xl); }
+.sw-preview-note a { font-weight: 700; color: var(--xl-dark); }
+.sw-unlock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; margin-top: 48px; padding: clamp(22px, 3vw, 30px); border-radius: var(--radius); background: var(--navy); color: #fff; }
+.sw-unlock h2 { margin: 0; color: #fff; font-size: 1.4rem; font-weight: 600; }
+.sw-unlock p { margin: 6px 0 0; max-width: 46ch; color: rgba(255, 255, 255, 0.78); }
+.sw-unlock-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.sw-unlock .btn svg { width: 16px; height: 16px; }
+
+/* Bought: the welcome note; the owner's list says how each buyer paid */
+.sw-welcome { border-style: solid; border-color: var(--green); background: rgba(31, 174, 106, 0.1); }
+.sw-welcome span { color: var(--green); }
+.sw-access-row-note { display: block; margin-top: 2px; color: var(--muted); font-size: 0.82rem; }
+
+@media (max-width: 960px) {
+    .sw-sales-grid { grid-template-columns: minmax(0, 1fr); }
+    .sw-buy { position: static; max-width: 560px; }
+}

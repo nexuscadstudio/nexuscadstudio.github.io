@@ -2585,6 +2585,7 @@ function onOpen() {
     .addItem('Connect the job-alerts Telegram bot', 'connectAlertsBot')
     .addItem('AI CV tailor: show the Worker secret', 'cvAiShowSecret')
     .addItem('Courses: set an unlock key', 'setCourseKey')
+    .addItem('Courses: set a price', 'setCoursePrice')
     .addSeparator()
     .addItem('Set up / repair (run after updating the script)', 'setup')
     .addToUi();
@@ -3061,6 +3062,8 @@ function mpesaPay_(q) {
   if (!c) return { ok: false, error: 'not-set-up' };
   const phone = mpesaPhone_(q.phone);
   if (!phone) return { ok: false, error: 'phone' };
+  const buyer = q.for === 'course' ? courseBuyer_(q) : null;   // login / already bought: said before any limit is used up
+  if (buyer && buyer.error) return buyer.error;
   const cache = CacheService.getScriptCache();
   const all = Number(cache.get('mp-count') || 0), mine = Number(cache.get('mp-' + phone) || 0);
   if (all >= 120 || mine >= 5) return { ok: false, error: 'busy' };
@@ -3086,6 +3089,10 @@ function mpesaPay_(q) {
     if (!acct) return { ok: false, error: 'login' };
     if (!pack) return { ok: false, error: 'invalid' };
     what = 'cv'; ref = pack; name = String(acct.r[1] || ''); email = acct.email; amount = CVAI_PACKS[pack].price; accountRef = 'CVTailor';
+    details = {};
+  } else if (q.for === 'course') {
+    const b = buyer;
+    what = 'course'; ref = b.id; name = String(b.acct.r[1] || ''); email = b.acct.email; amount = b.price; accountRef = 'Course';
     details = {};
   } else return { ok: false, error: 'invalid' };
 
@@ -3172,6 +3179,8 @@ function mpesaApply_(id, resultCode, resultDesc, receipt, paid) {
       Object.assign(details, { sheet: PRO, row: pRow, col: 7, key: String(done[8] || ''), expires: ymd_(done[9]) });
     } else if (r[1] === 'cv') {
       cvAiPaid_(String(r[4] || '').trim().toLowerCase(), String(r[2]), amount, code, String(r[3] || ''));   // credits added, receipt emailed
+    } else if (r[1] === 'course') {
+      coursePaid_(String(r[4] || '').trim().toLowerCase(), String(r[2]), amount, code, String(r[3] || ''), 'M-Pesa');   // access given, receipt emailed
     } else {
       const py = payments_();
       py.appendRow([now, r[2], r[3], code, amount, details.payer || String(r[5]), 'Confirmed', '', 'Paid by M-Pesa prompt']);
@@ -3184,8 +3193,8 @@ function mpesaApply_(id, resultCode, resultDesc, receipt, paid) {
     const me = Session.getEffectiveUser().getEmail();
     if (me) MailApp.sendEmail({ to: me, name: 'Nexus CAD Studio website', subject: '✅ Paid by M-Pesa: ' + kes_(amount) + ' · ' + (r[3] || r[2]),
       htmlBody: '<div style="font-family:Arial,sans-serif;max-width:560px;color:#0e1a3a"><p><b>' + html_(String(r[3] || '')) + '</b> paid <b>' + kes_(amount) + '</b> by M-Pesa prompt for <b>' +
-        html_(r[1] === 'pro' ? proName_(r[2]) : r[1] === 'cv' && CVAI_PACKS[r[2]] ? 'AI CV tailor: ' + CVAI_PACKS[r[2]].label : String(r[2])) + '</b>. Receipt: <b>' + html_(receipt || '(coming)') + '</b>.</p>' +
-        '<p>Nothing to do: it is confirmed and the ' + (r[1] === 'pro' ? 'key and receipt were' : 'receipt was') + ' emailed automatically (' + Utilities.formatDate(now, tz, 'd MMM, HH:mm') + ').</p></div>' });
+        html_(r[1] === 'pro' ? proName_(r[2]) : r[1] === 'cv' && CVAI_PACKS[r[2]] ? 'AI CV tailor: ' + CVAI_PACKS[r[2]].label : r[1] === 'course' && MEMBER_COURSES[r[2]] ? MEMBER_COURSES[r[2]].name : String(r[2])) + '</b>. Receipt: <b>' + html_(receipt || '(coming)') + '</b>.</p>' +
+        '<p>Nothing to do: it is confirmed and the ' + (r[1] === 'pro' ? 'key and receipt were' : r[1] === 'course' ? 'course is open for ' + html_(String(r[4] || '')) + '; the receipt was' : 'receipt was') + ' emailed automatically (' + Utilities.formatDate(now, tz, 'd MMM, HH:mm') + ').</p></div>' });
     return true;
   } finally { SpreadsheetApp.flush(); lock.releaseLock(); }
 }
@@ -3357,6 +3366,7 @@ function cardBack_(q) {
 function cardPay_(q) {
   const c = cardCfg_();
   if (!c) return { ok: false, error: 'not-set-up' };
+  if (q.course) return cardPayCourse_(c, q);
   const want = normRef_(q.ref), amount = Math.round(num_(q.amount));
   if (want.length < 6 || !(amount >= 10 && amount <= 1000000)) return { ok: false, error: 'invalid' };
   const cache = CacheService.getScriptCache();
@@ -3391,6 +3401,41 @@ function cardPay_(q) {
   lock.waitLock(10000);
   try {
     cardTab_().appendRow([new Date(), ref, clean_(who.name, 100), email, amount, fee, charged, 'Waiting', reference, '', '', '']);
+  } finally { SpreadsheetApp.flush(); lock.releaseLock(); }
+  return { ok: true, url: url, reference: reference, charged: charged, fee: fee };
+}
+
+// From a paid course's page: the buyer is logged in; the price comes from MEMBER_COURSES / the menu.
+// The row's Reference is COURSE:<id>, so cardApply_ gives access instead of recording a project payment.
+function cardPayCourse_(c, q) {
+  const b = courseBuyer_(q);
+  if (b.error) return b.error;
+  const cache = CacheService.getScriptCache();
+  const all = Number(cache.get('card-count') || 0), mine = Number(cache.get('card-' + b.acct.email) || 0);
+  if (all >= 60 || mine >= 6) return { ok: false, error: 'busy' };
+  cache.put('card-count', String(all + 1), 3600);
+  cache.put('card-' + b.acct.email, String(mine + 1), 900);
+  const amount = b.price, fee = cardFee_(c, amount), charged = amount + fee, name = MEMBER_COURSES[b.id].name;
+  const reference = 'NXC' + Utilities.getUuid().replace(/-/g, '').slice(0, 10).toUpperCase();
+  const back = cardBack_(q) + '?card=' + reference;
+  let r;
+  try {
+    r = paystack_(c, 'post', '/transaction/initialize', {
+      email: b.acct.email, amount: charged * 100, currency: 'KES', reference: reference, callback_url: back, channels: ['card'],
+      metadata: { course: b.id, amount: amount, card_fee: fee, custom_fields: [{ display_name: 'Course', variable_name: 'course', value: name }] } });
+  } catch (err) {
+    console.error('Paystack start (course): ' + err);
+    return { ok: false, error: 'card', message: 'Card payments are not reachable right now. Please try again, or pay by M-Pesa.' };
+  }
+  const url = r.body && r.body.data && r.body.data.authorization_url;
+  if (!r.body.status || !/^https:\/\/[\w.-]*paystack\.(com|co)\//.test(String(url || ''))) {
+    console.error('Paystack refused (course): ' + JSON.stringify(r.body));
+    return { ok: false, error: 'card', message: 'Card payment could not start. Please try again, or pay by M-Pesa.' };
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    cardTab_().appendRow([new Date(), 'COURSE:' + b.id, clean_(String(b.acct.r[1] || ''), 100), b.acct.email, amount, fee, charged, 'Waiting', reference, '', '', '']);
   } finally { SpreadsheetApp.flush(); lock.releaseLock(); }
   return { ok: true, url: url, reference: reference, charged: charged, fee: fee };
 }
@@ -3445,13 +3490,18 @@ function cardApply_(reference, d) {
     sh.getRange(row, 11).setValue(card);
     sh.getRange(row, 12).setValue(paidAt);
     const amount = Number(r[4]), fee = Number(r[5]);
-    const py = payments_();
-    py.appendRow([new Date(), r[1], r[2], reference, amount, card || 'Card', 'Confirmed', '', 'Paid by card (Paystack)' + (fee ? ' · card fee ' + kes_(fee) + ' not counted' : '')]);
-    paymentChanged_(py, py.getLastRow());   // receipt emailed; a training seat is confirmed
+    const courseId = /^COURSE:/.test(String(r[1])) ? String(r[1]).slice(7) : '';
+    if (courseId) coursePaid_(String(r[3] || '').trim().toLowerCase(), courseId, amount, reference, String(r[2] || ''), 'card');   // access given, receipt emailed
+    else {
+      const py = payments_();
+      py.appendRow([new Date(), r[1], r[2], reference, amount, card || 'Card', 'Confirmed', '', 'Paid by card (Paystack)' + (fee ? ' · card fee ' + kes_(fee) + ' not counted' : '')]);
+      paymentChanged_(py, py.getLastRow());   // receipt emailed; a training seat is confirmed
+    }
+    const what = courseId && MEMBER_COURSES[courseId] ? MEMBER_COURSES[courseId].name : String(r[1]);
     const me = Session.getEffectiveUser().getEmail();
-    if (me) MailApp.sendEmail({ to: me, name: 'Nexus CAD Studio website', subject: '✅ Paid by card: ' + kes_(amount) + ' · ' + (r[2] || r[1]),
-      htmlBody: '<div style="font-family:Arial,sans-serif;max-width:560px;color:#0e1a3a"><p><b>' + html_(String(r[2] || '')) + '</b> paid <b>' + kes_(amount) + '</b> by card (' + html_(card || 'card') + ') for <b>' + html_(String(r[1])) + '</b>.' +
-        (fee ? ' Card fee charged on top: ' + kes_(fee) + '.' : '') + '</p><p>Nothing to do: it is confirmed and the receipt was emailed automatically. Paystack pays the money out to you (see your Paystack dashboard).</p></div>' });
+    if (me) MailApp.sendEmail({ to: me, name: 'Nexus CAD Studio website', subject: '✅ Paid by card: ' + kes_(amount) + ' · ' + (r[2] || what),
+      htmlBody: '<div style="font-family:Arial,sans-serif;max-width:560px;color:#0e1a3a"><p><b>' + html_(String(r[2] || '')) + '</b> paid <b>' + kes_(amount) + '</b> by card (' + html_(card || 'card') + ') for <b>' + html_(what) + '</b>.' +
+        (fee ? ' Card fee charged on top: ' + kes_(fee) + '.' : '') + '</p><p>Nothing to do: it is confirmed' + (courseId ? ', the course is open for ' + html_(String(r[3] || '')) : '') + ' and the receipt was emailed automatically. Paystack pays the money out to you (see your Paystack dashboard).</p></div>' });
     return true;
   } finally { SpreadsheetApp.flush(); lock.releaseLock(); }
 }
@@ -4289,16 +4339,70 @@ function cvAiPaid_(email, pack, amount, code, name) {
     body: kes_(amount) + ' received (' + code + '). ' + p.credits + ' AI tailor credit(s) added; you now have ' + left + '. ' + SITE_URL + 'cv-tailor/' });
 }
 
-/* ---------- Members-only courses (the SolidWorks course at /solidworks/) ----------
+/* ---------- Members-only courses (the SolidWorks course at /solidworks/, and paid courses) ----------
    The lessons sit on the website encrypted. This script hands out the unlock key only to
    COURSE_OWNER and to the emails in the "Course access" tab, after they log in with the
    emailed 6-digit code. The owner gives and removes access on the course page itself
    ("Manage access"), or straight in the tab: type the email, the course (solidworks) and
    Status Active; Removed switches it off (they lose access at their next login).
-   SET-UP (once): update the script, run setup, deploy a new version, then menu Website →
-   "Courses: set an unlock key" and paste the key from the course repository (course.key). */
+   PAID COURSES have a price (KES): the course page sells them. The buyer logs in, pays by
+   M-Pesa prompt (or card, once Paystack is set up), and gets access at once, with a receipt
+   and the link by email. The row in "Course access" says how they paid. Change the price with
+   the menu Website → "Courses: set a price" (no need to edit the script).
+   SET-UP (once per course): update the script, run setup, deploy a new version, then menu
+   Website → "Courses: set an unlock key", choose the course and paste the key from the course
+   repository (course.key for solidworks, courses/configurations/course.key for configurations).
+   A paid course is only sold once its key is set. */
 const COURSE_OWNER = 'edisonochieng24@gmail.com';
-const MEMBER_COURSES = { solidworks: { name: 'SolidWorks course', path: 'solidworks/' } };
+const MEMBER_COURSES = {
+  solidworks: { name: 'SolidWorks course', path: 'solidworks/' },
+  configurations: { name: 'SolidWorks Configurations Masterclass', path: 'solidworks-configurations/', price: 2500 }
+};
+// The price charged for a paid course (KES): the menu's price if set, else the one above. 0 = not for sale.
+function coursePrice_(id) {
+  const c = MEMBER_COURSES[id];
+  if (!c || !c.price) return 0;
+  const set = Math.round(num_(PropertiesService.getScriptProperties().getProperty('COURSE_PRICE_' + id.toUpperCase())));
+  return set >= 10 && set <= 1000000 ? set : c.price;
+}
+// Public: what the sales page shows (name, price, how to pay). No personal data.
+function courseInfo_(q) {
+  const id = String(q.course || '').toLowerCase(), c = MEMBER_COURSES[id];
+  if (!c) return { ok: false, error: 'invalid' };
+  const price = coursePrice_(id), card = cardCfg_();
+  return { ok: true, id: id, name: c.name, price: price, currency: 'KES', sale: price > 0 && !!courseKey_(id), mpesa: !!mpesaCfg_(), card: !!card, cardFee: card ? card.feePct : 0 };
+}
+// Checks a logged-in buyer before a payment starts. Returns { acct, price } or an error to send back.
+function courseBuyer_(q) {
+  const acct = acctFromToken_(q.t), id = String(q.course || '').toLowerCase(), price = coursePrice_(id);
+  if (!acct) return { error: { ok: false, error: 'login' } };
+  if (!price || !courseKey_(id)) return { error: { ok: false, error: 'invalid' } };
+  if (courseAllowed_(acct.email, id)) return { error: { ok: false, error: 'owned', message: 'This account already has the course. Reload the page to open it.' } };
+  return { acct: acct, id: id, price: price };
+}
+// After a paid course is paid (M-Pesa prompt or card): access at once, and one email with the receipt
+// and the link. Called while mpesaApply_ / cardApply_ hold the script lock, so it takes none itself.
+function coursePaid_(email, id, amount, code, name, how) {
+  const c = MEMBER_COURSES[id];
+  if (!c || !validEmail_(email)) return;
+  const sh = courseAccessTab_(), rows = sh.getDataRange().getValues(), i = courseRow_(rows, email, id);
+  const note = 'Paid ' + kes_(amount) + ' by ' + how + ' (' + code + ')';
+  if (i > 0) { sh.getRange(i + 1, 3, 1, 3).setValues([['Active', new Date(), 'Bought (' + how + ')']]); sh.getRange(i + 1, 7).setValue(note); }
+  else sh.appendRow([email, id, 'Active', new Date(), 'Bought (' + how + ')', '', note]);
+  const link = SITE_URL + c.path;
+  try {
+    MailApp.sendEmail({ to: email, name: SENDER, subject: 'Receipt: ' + c.name + ' (you now have access)',
+      htmlBody: '<div style="font-family:Arial,sans-serif;max-width:520px;margin:auto;color:#0c0f2e">' +
+        '<p style="font-size:13px;letter-spacing:.08em;color:#2e3192;font-weight:bold;margin:0 0 6px">NEXUS CAD STUDIO · RECEIPT</p>' +
+        '<p>Hi ' + html_(name || '') + ',</p><p>Thank you: <b>' + kes_(amount) + '</b> received by ' + html_(how) + ' (' + html_(code) + ') for the <b>' + html_(c.name) + '</b>.</p>' +
+        '<p>Your access is open now, for as long as the course exists, with every update.</p>' +
+        '<p><a href="' + link + '" style="display:inline-block;background:#2e3192;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Open the course</a></p>' +
+        '<p>Log in with this email address (<strong>' + html_(email) + '</strong>). You get a 6-digit code by email: there is no password.</p>' +
+        '<p>Questions? Reply to this email or WhatsApp +' + WHATSAPP + '.</p>' +
+        '<p>Edison Ochieng<br><span style="color:#555;font-size:13px">Nexus CAD Studio</span></p></div>',
+      body: kes_(amount) + ' received by ' + how + ' (' + code + ') for the ' + c.name + '. Open ' + link + ' and log in with ' + email + ' (you get a 6-digit code by email).' });
+  } catch (err) { console.error('course receipt: ' + err); }
+}
 const MCACCESS = 'Course access';
 const MCHEAD = ['Email', 'Course', 'Status (Active / Removed)', 'Given', 'Given by', 'Last opened (automatic)', 'Notes'];
 function courseAccessTab_() {
@@ -4311,10 +4415,14 @@ function courseAccessTab_() {
   sh.getRange(1, 1, 1, MCHEAD.length).setFontWeight('bold').setWrap(true);
   sh.getRange('D2:D3000').setNumberFormat('d mmm yyyy, HH:mm');
   sh.getRange('F2:F3000').setNumberFormat('d mmm yyyy, HH:mm');
-  sh.getRange('B2:B3000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(Object.keys(MEMBER_COURSES), true).build());
+  courseAccessRules_(sh);
   sh.getRange('C2:C3000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['Active', 'Removed'], true).build());
   [220, 110, 130, 140, 200, 150, 260].forEach((w, i) => sh.setColumnWidth(i + 1, w));
   return sh;
+}
+// The Course column's list of courses (again whenever a key is set, so a new course is in the list)
+function courseAccessRules_(sh) {
+  sh.getRange('B2:B3000').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(Object.keys(MEMBER_COURSES), true).build());
 }
 const courseIsOwner_ = (email) => String(email || '').trim().toLowerCase() === COURSE_OWNER;
 // Row index (0-based, in getValues()) of an email's access to a course, or -1
@@ -4408,14 +4516,30 @@ function setCourseKey() {
   try { ok = Utilities.base64Decode(key).length === 32; } catch (err) { ok = false; }
   if (!ok) { ui.alert('That is not a valid key', 'The key is 44 characters long and ends with "=". Copy it again and retry.', ui.ButtonSet.OK); return; }
   PropertiesService.getScriptProperties().setProperty('COURSE_KEY_' + id.toUpperCase(), key);
-  courseAccessTab_();
-  ui.alert('Key saved', 'The ' + MEMBER_COURSES[id].name + ' is unlocked for you and the people in the "' + MCACCESS + '" tab. Open ' + SITE_URL + MEMBER_COURSES[id].path + ' and log in to check.', ui.ButtonSet.OK);
+  courseAccessRules_(courseAccessTab_());
+  ui.alert('Key saved', 'The ' + MEMBER_COURSES[id].name + ' is unlocked for you and the people in the "' + MCACCESS + '" tab' +
+    (MEMBER_COURSES[id].price ? ', and it is on sale on its page for ' + kes_(coursePrice_(id)) : '') + '. Open ' + SITE_URL + MEMBER_COURSES[id].path + ' and log in to check.', ui.ButtonSet.OK);
+}
+// Menu: change a paid course's price (KES). Empty = back to the price in the script.
+function setCoursePrice() {
+  const ui = SpreadsheetApp.getUi(), ids = Object.keys(MEMBER_COURSES).filter((x) => MEMBER_COURSES[x].price);
+  if (!ids.length) { ui.alert('No paid course', 'None of the courses has a price in MEMBER_COURSES.', ui.ButtonSet.OK); return; }
+  const id = ids.length === 1 ? ids[0] : String(ui.prompt('Which course?', ids.join(', '), ui.ButtonSet.OK_CANCEL).getResponseText()).trim().toLowerCase();
+  if (!MEMBER_COURSES[id] || !MEMBER_COURSES[id].price) return;
+  const r = ui.prompt(MEMBER_COURSES[id].name + ': price in KES', 'Now ' + kes_(coursePrice_(id)) + '. Type the new price (whole shillings, e.g. 2500), or leave it empty for ' + kes_(MEMBER_COURSES[id].price) + '.', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const t = r.getResponseText().replace(/[^\d]/g, ''), p = PropertiesService.getScriptProperties();
+  if (!t) p.deleteProperty('COURSE_PRICE_' + id.toUpperCase());
+  else if (Number(t) >= 10 && Number(t) <= 1000000) p.setProperty('COURSE_PRICE_' + id.toUpperCase(), t);
+  else { ui.alert('That price is not possible', 'Use a whole number of shillings between 10 and 1,000,000.', ui.ButtonSet.OK); return; }
+  ui.alert('Price saved', 'The ' + MEMBER_COURSES[id].name + ' now costs ' + kes_(coursePrice_(id)) + ' on ' + SITE_URL + MEMBER_COURSES[id].path + '. People who already bought it keep their access.', ui.ButtonSet.OK);
 }
 
 function doGet(e) {
   const q = (e && e.parameter) || {};
   if (q.action === 'course') return out_(courseGet_(q));
   if (q.action === 'course-admin') return out_(courseAdmin_(q));
+  if (q.action === 'course-info') return out_(courseInfo_(q));
   if (q.action === 'track') return out_(track_(q.ref));
   if (q.action === 'site') return out_({ reviews: reviews_(), settings: readSettings_(), campaign: campaignSafe_() });   // homepage: one request
   if (q.action === 'settings') return out_(readSettings_());

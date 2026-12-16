@@ -484,6 +484,13 @@ window.SEARCH_INDEX = [
   "x": "excel In this lesson The most useful Excel shortcuts in one place A 30-day plan to practise and remember Certifications that prove your Excel skills Where to go next, especially as an engineer The shortcuts worth learning Don't learn them all at once. Pick two a week, use them on purpose until they're automatic, then pick two more. On a Mac, use ⌘ for most Ctrl shortcuts. Moving and selecting Keys Action Ctrl + Arrow Jump to the edge of the data Ctrl + Shift + Arrow Select to the edge of the data Ctrl + Home / Ctrl + End Go to A1 / the last used cell Ctrl + Space / Shift + Space Select the column / the row Ctrl + A Select the current region (press again: the whole sheet) Ctrl + Page Up / Page Down Previous / next sheet F5 or Ctrl + G Go To (and Go To Special) Editing Keys Action F2 Edit the active cell Ctrl + Enter Enter the same value in every selected cell Alt + Enter New line inside a cell "
  },
  {
+  "k": "page",
+  "t": "SolidWorks Configurations Masterclass (online course)",
+  "d": "Build product families the way manufacturers do: one file, every size, every option. 21 lessons, KES 2,500.",
+  "u": "solidworks-configurations/index.html",
+  "x": "solidworks course online paid buy masterclass premium configurations configuration design table excel family sizes variants derived configurations display states equations global variables assembly configurations speedpak tabulated drawing bom part numbers cswp Welcome to the masterclass Thinking in configurations The ConfigurationManager in depth Configuring dimensions Configuring features Properties and part numbers per configuration Materials, appearances and display states Derived configurations Equations and global variables with configurations Design tables 1: a family in Excel Design tables 2: $ parameters, formulas and linked files Families without Excel Assembly configurations Positions, exploded views and options Assembly design tables Simplified configurations for big assemblies Drawings of configured models Bills of materials with configurations Performance and file management Troubleshooting configured models Capstone: a bearing housing family"
+ },
+ {
   "k": "article",
   "t": "Building a bench vise in SolidWorks: inside our end-of-course project",
   "d": "Why trainees finish the SolidWorks course by designing a working bench vise: lead screw, guide rods, serrated jaws, a sheet-metal base plate, a screw mate and a full drawing set.",
