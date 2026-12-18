@@ -108,5 +108,13 @@ window.SITE_CONFIG = {
     // Services and pricing are not affected.
     hiddenProjectCategories: ['graphic'],
 
+    // Digital badges shown as featured cards above Certifications & honours, each linking to its
+    // public page (Credly). image: the badge picture saved in images/certificates/badges/.
+    badges: [
+        { title: 'Certified SOLIDWORKS Associate (CSWA): Design', issuer: 'Dassault Systèmes',
+          image: 'images/certificates/badges/cswa-design.png',
+          url: 'https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12' }
+    ],
+
     modelViewerSrc: 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'
 };
