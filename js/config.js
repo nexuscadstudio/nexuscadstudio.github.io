@@ -116,7 +116,7 @@ window.SITE_CONFIG = {
           url: 'https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12' },
         { title: 'SOLIDWORKS Additive Manufacturing Associate', issuer: 'Dassault Systèmes',
           image: 'images/certificates/badges/additive-manufacturing.png',
-          url: '' }   // add the Credly badge link here to show "Verify on Credly"
+          url: 'https://www.credly.com/badges/284722b2-e31e-4c05-a237-6596cc3588fc' }
     ],
 
     // Certificates from the Google Sheet to leave out everywhere (home page, online CV, PDF portfolio,

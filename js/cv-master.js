@@ -548,7 +548,7 @@ window.CV_MASTER = {
    "title": "SOLIDWORKS Additive Manufacturing Associate",
    "issuer": "Dassault Systèmes",
    "kind": "certification",
-   "verify": ""
+   "verify": "https://www.credly.com/badges/284722b2-e31e-4c05-a237-6596cc3588fc"
   },
   {
    "id": "cert-autodesk-inventor-desi-797cbd",
