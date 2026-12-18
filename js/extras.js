@@ -114,7 +114,7 @@
     }
 
     const certGrid = $('#certs-grid');
-    const certs = Array.isArray(window.CERTIFICATES) ? window.CERTIFICATES : [];
+    const certs = (Array.isArray(window.CERTIFICATES) ? window.CERTIFICATES : []).filter((c) => !(CONFIG.hiddenCertificates || []).includes(c.title));
     if (certGrid && certs.length) {
         certGrid.innerHTML = certs.map((c, i) =>
             '<article class="cert-card">' +

@@ -29,7 +29,7 @@ const vm = require('vm');
 const C = require('../js/cv-tailor-core.js');   // the same normalizer the page uses for clients' own CVs
 
 const SITE = 'https://nexuscadstudio.github.io/';
-const SOURCES = ['content/cv.js', 'js/projects.js', 'js/sheet-works.js', 'js/certificates.js', 'js/sheet-data.js'];
+const SOURCES = ['js/config.js', 'content/cv.js', 'js/projects.js', 'js/sheet-works.js', 'js/certificates.js', 'js/sheet-data.js'];
 
 function load(root) {
     const ctx = { window: {} };
@@ -46,7 +46,9 @@ function siteRaw(root) {
     const cv = w.CV;
     if (!cv) throw new Error('content/cv.js did not define window.CV');
     const allProjects = w.PROJECTS || [];
-    const allCerts = w.CERTIFICATES || [];
+    const cfg = w.SITE_CONFIG || {};
+    const allCerts = (cfg.badges || []).map((b) => ({ title: b.title, issuer: b.issuer, verify: b.url }))
+        .concat((w.CERTIFICATES || []).filter((c) => !(cfg.hiddenCertificates || []).includes(c.title)));
     const projects = allProjects.filter((p) => p && p.portfolio !== false);
     const certs = allCerts.filter((c) => c && c.portfolio !== false);
     // CV project blurbs can point at a full project with  id: '<project id>'  (content/cv.js)

@@ -1413,7 +1413,9 @@ function loadCV() {
     vm.runInNewContext(read('content/cv.js'), ctx);
     vm.runInNewContext(read('js/certificates.js'), ctx);
     vm.runInNewContext(read('js/sheet-data.js'), ctx);   // Certificates tab of the Google Sheet
-    return { cv: ctx.window.CV, certs: ctx.window.CERTIFICATES || [] };
+    // Badges first, then the certificates not hidden in js/config.js
+    const badges = (CFG.badges || []).map((b) => ({ title: b.title, issuer: b.issuer, verify: b.url }));
+    return { cv: ctx.window.CV, certs: badges.concat((ctx.window.CERTIFICATES || []).filter((c) => !(CFG.hiddenCertificates || []).includes(c.title))) };
 }
 
 function cvPage({ cv, certs }) {

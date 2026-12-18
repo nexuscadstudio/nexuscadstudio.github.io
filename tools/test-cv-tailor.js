@@ -143,13 +143,17 @@ test('requirement levels from headings and wording', () => {
 
 console.log('Fact check of AI text');
 test('flags invented numbers, employers, tools and certification claims', () => {
-    const flags = C.factCheck('Led a team of 12 engineers at Bosch, cutting costs by 30%. CSWA certified, expert in ANSYS. [exp-made-up-123]', master);
+    const flags = C.factCheck('Led a team of 12 engineers at Bosch, cutting costs by 30%. CSWP certified, expert in ANSYS. [exp-made-up-123]', master);
     const has = (kind, re) => flags.some((f) => f.kind === kind && re.test(f.text));
     assert.ok(has('number', /^12 engineers/), '12 engineers not flagged');
     assert.ok(has('number', /^30%/), '30% not flagged');
     assert.ok(has('name', /Bosch/), 'Bosch not flagged');
     assert.ok(has('term', /ANSYS/), 'ANSYS not flagged');
-    assert.ok(has('cert', /CSWA/), 'CSWA claim not flagged');
+    assert.ok(flags.some((f) => /CSWP/.test(f.text)), 'CSWP claim not flagged');
+    const prep = JSON.parse(JSON.stringify(master));
+    prep.certificates.push({ id: 'cert-cswp-prep', kind: 'course', title: 'CSWP Exam Preparation (SOLIDWORKS)', issuer: 'Udemy' });
+    assert.ok(C.factCheck('CSWP certified.', prep).some((f) => f.kind === 'cert' && /CSWP/.test(f.text)), 'a claim backed only by a prep course not flagged');
+    assert.ok(!C.factCheck('I hold the SOLIDWORKS Design Associate (CSWA).', master).some((f) => f.kind === 'cert'), 'the real CSWA certification was flagged');
     assert.ok(has('id', /exp-made-up-123/), 'fake source id not flagged');
 });
 test('your own lines pass without number / tool / id flags', () => {
@@ -221,11 +225,19 @@ test('no recipient / role / company: clean defaults', () => {
     const E = C.applicationEmail(r.cv, a, master, { jd: JDS.fea }, '');
     assert.ok(L.plain.includes('Dear Hiring Team,') && L.plain.includes('the advertised position') && !/undefined|null/.test(L.plain + E.body + E.subjects.join()));
 });
-test('a CSWA prep course is never named in a letter (true, but easy to misread)', () => {
+test('a prep course that names a certification is never named in a letter (true, but easy to misread)', () => {
+    const m = JSON.parse(JSON.stringify(master));
+    m.certificates = m.certificates.filter((c) => c.kind === 'course').concat({ id: 'cert-cswp-prep', kind: 'course', title: 'CSWP Exam Preparation (SOLIDWORKS)', issuer: 'Udemy' });
+    const a = C.analyse(JDS.sheetmetal, m, 'cad', {});
+    const r = C.compose(m, a, { length: 2 }, {});
+    const L = C.coverLetter(r.cv, a, m, { jd: JDS.sheetmetal }, '');
+    assert.ok(!/CSWP|Certified SOLIDWORKS Professional/i.test(L.plain));
+});
+test('the CSWA certification itself is named in a letter', () => {
     const a = C.analyse(JDS.sheetmetal, master, 'cad', {});
     const r = C.compose(master, a, { length: 2 }, {});
     const L = C.coverLetter(r.cv, a, master, { jd: JDS.sheetmetal }, '');
-    assert.ok(!/CSWA|Certified SOLIDWORKS Associate/i.test(L.plain));
+    assert.ok(/SOLIDWORKS Design Associate \(CSWA\)/.test(L.plain), L.plain);
 });
 test('job reference and email address from the advert', () => {
     assert.strictEqual(C.jobRef('Requirements:\n- x\nRef: MDE-2026-04'), 'MDE-2026-04');

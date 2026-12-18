@@ -111,10 +111,14 @@ window.SITE_CONFIG = {
     // Digital badges shown as featured cards above Certifications & honours, each linking to its
     // public page (Credly). image: the badge picture saved in images/certificates/badges/.
     badges: [
-        { title: 'Certified SOLIDWORKS Associate (CSWA): Design', issuer: 'Dassault Systèmes',
+        { title: 'SOLIDWORKS Design Associate (CSWA)', issuer: 'Dassault Systèmes',
           image: 'images/certificates/badges/cswa-design.png',
           url: 'https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12' }
     ],
+
+    // Certificates from the Google Sheet to leave out everywhere (home page, online CV, PDF portfolio,
+    // CV tailor), by their exact title. The badges above are added to the CV lists in their place.
+    hiddenCertificates: ['Certified SOLIDWORKS Associate (CSWA) Cert Prep', 'CSWA Exam Preparation (SOLIDWORKS)'],
 
     modelViewerSrc: 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js'
 };
