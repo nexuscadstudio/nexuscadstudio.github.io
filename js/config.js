@@ -113,7 +113,10 @@ window.SITE_CONFIG = {
     badges: [
         { title: 'SOLIDWORKS Design Associate (CSWA)', issuer: 'Dassault Systèmes',
           image: 'images/certificates/badges/cswa-design.png',
-          url: 'https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12' }
+          url: 'https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12' },
+        { title: 'SOLIDWORKS Additive Manufacturing Associate', issuer: 'Dassault Systèmes',
+          image: 'images/certificates/badges/additive-manufacturing.png',
+          url: '' }   // add the Credly badge link here to show "Verify on Credly"
     ],
 
     // Certificates from the Google Sheet to leave out everywhere (home page, online CV, PDF portfolio,

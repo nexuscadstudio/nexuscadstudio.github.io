@@ -544,6 +544,13 @@ window.CV_MASTER = {
    "verify": "https://www.credly.com/badges/193d73c7-6bb7-4826-a5a5-3d6ace13dd12"
   },
   {
+   "id": "cert-solidworks-additive-ma-daebeb",
+   "title": "SOLIDWORKS Additive Manufacturing Associate",
+   "issuer": "Dassault Systèmes",
+   "kind": "certification",
+   "verify": ""
+  },
+  {
    "id": "cert-autodesk-inventor-desi-797cbd",
    "title": "Autodesk Inventor Design Certification",
    "issuer": "LinkedIn Learning",

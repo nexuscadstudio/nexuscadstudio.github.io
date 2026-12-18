@@ -103,13 +103,14 @@
     const badgeRow = $('#badge-row');
     const badges = Array.isArray(CONFIG.badges) ? CONFIG.badges : [];
     if (badgeRow && badges.length) {
+        // A badge without a url yet shows as a plain card, without the Verify button
         badgeRow.innerHTML = badges.map((b) =>
-            '<a class="badge-card" href="' + esc(b.url) + '" target="_blank" rel="noopener">' +
+            (b.url ? '<a class="badge-card" href="' + esc(b.url) + '" target="_blank" rel="noopener">' : '<div class="badge-card">') +
                 '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + ' badge" width="112" height="112" loading="lazy" decoding="async">' +
-                '<span class="badge-body"><span class="badge-kicker">Verified badge</span>' +
+                '<span class="badge-body"><span class="badge-kicker">' + (b.url ? 'Verified badge' : 'Certification') + '</span>' +
                 '<strong>' + esc(b.title) + '</strong><span class="badge-issuer">' + esc(b.issuer || '') + '</span>' +
-                '<span class="cert-link cert-credential">Verify on Credly <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>' +
-            '</a>').join('');
+                (b.url ? '<span class="cert-link cert-credential">Verify on Credly <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '') + '</span>' +
+            (b.url ? '</a>' : '</div>')).join('');
         badgeRow.hidden = false;
     }
 
