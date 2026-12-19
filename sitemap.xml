@@ -451,6 +451,18 @@
         <priority>0.7</priority>
     </url>
     <url>
+        <loc>https://nexuscadstudio.github.io/projects/imara-hatch-60.html</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
+        <loc>https://nexuscadstudio.github.io/projects/imara-coop-30.html</loc>
+        <lastmod>2026-12-19</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    <url>
         <loc>https://nexuscadstudio.github.io/projects/coffee-machine.html</loc>
         <lastmod>2026-12-19</lastmod>
         <changefreq>yearly</changefreq>
