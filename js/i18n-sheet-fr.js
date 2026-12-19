@@ -1038,6 +1038,7 @@ window.I18N_FR_SHEET = {
   "Rows, columns and worksheets": "Lignes, colonnes et feuilles de calcul",
   "SOLIDWORKS 2024 Essential Training": "Formation essentielle SOLIDWORKS 2024",
   "SOLIDWORKS Design Associate (CSWA)": "Associé en conception SOLIDWORKS (CSWA)",
+  "SOLIDWORKS Electrical Design Associate": "Concepteur électrique associé SOLIDWORKS",
   "STEP / IGES": "ÉTAPE / IGES",
   "STEP or IGES": "STEP ou IGES",
   "Save As": "Enregistrer sous",

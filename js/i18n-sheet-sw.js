@@ -1063,6 +1063,8 @@ window.I18N_SW_SHEET = {
   "SOLIDWORKS 2024 Essential Training": "Mafunzo Muhimu ya SOLIDWORKS 2024",
   "SOLIDWORKS Additive Manufacturing Associate": "Mshirika wa Utengenezaji wa Viungo vya SOLIDWORKS",
   "SOLIDWORKS Design Associate (CSWA)": "Mshirika wa Ubunifu wa SOLIDWORKS (CSWA)",
+  "SOLIDWORKS Electrical Design Associate": "Mshirika wa Ubunifu wa Umeme wa SOLIDWORKS",
+  "SOLIDWORKS PDM Associate": "Mshirika wa SOLIDWORKS PDM",
   "STEP / IGES": "HATUA / IGES",
   "STEP or IGES": "HATUA au IGES",
   "STEP · DWG · PDF": "HATUA · DWG · PDF",
