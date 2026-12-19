@@ -551,6 +551,20 @@ window.CV_MASTER = {
    "verify": "https://www.credly.com/badges/284722b2-e31e-4c05-a237-6596cc3588fc"
   },
   {
+   "id": "cert-solidworks-electrical-037141",
+   "title": "SOLIDWORKS Electrical Design Associate",
+   "issuer": "Dassault Systèmes",
+   "kind": "certification",
+   "verify": ""
+  },
+  {
+   "id": "cert-solidworks-pdm-associa-bb3b0f",
+   "title": "SOLIDWORKS PDM Associate",
+   "issuer": "Dassault Systèmes",
+   "kind": "certification",
+   "verify": ""
+  },
+  {
    "id": "cert-autodesk-inventor-desi-797cbd",
    "title": "Autodesk Inventor Design Certification",
    "issuer": "LinkedIn Learning",
