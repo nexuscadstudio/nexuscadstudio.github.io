@@ -1506,15 +1506,21 @@ model-viewer .ar-btn svg { width: 18px; height: 18px; }
 .cert-credential { padding: 5px 12px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent); }
 .cert-credential:hover { background: rgba(47, 107, 255, 0.08); }
 [data-theme="dark"] .cert-link { color: #8fb0ff; }
-.badge-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; margin-bottom: 16px; }
-.badge-card { display: flex; gap: 20px; align-items: center; padding: 18px 22px; border-radius: 18px; background: var(--paper); box-shadow: var(--shadow-sm); border: 1px solid color-mix(in srgb, var(--blue) 25%, transparent); color: inherit; text-decoration: none; transition: transform 0.4s var(--ease-out), box-shadow 0.4s; }
-.badge-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.badge-card img { width: 112px; height: 112px; flex-shrink: 0; object-fit: contain; }
-.badge-body { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.badge-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
-.badge-body strong { font-weight: 700; color: var(--heading); line-height: 1.35; font-size: 1.05rem; }
-.badge-issuer { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
-@media (max-width: 420px) { .badge-card { flex-direction: column; text-align: center; } .badge-body { align-items: center; } }
+.badge-row { margin-bottom: 20px; padding: clamp(18px, 3vw, 28px); border-radius: 22px; background: var(--paper); box-shadow: var(--shadow-sm); border: 1px solid color-mix(in srgb, var(--blue) 22%, transparent); }
+.bw-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-bottom: 18px; }
+.bw-head h4 { font-weight: 700; font-size: 1.15rem; color: var(--heading); }
+.bw-count { padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); }
+.bw-head p { flex-basis: 100%; font-size: 0.85rem; color: var(--muted); }
+.bw-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; }
+.bw-tile { height: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 8px 12px; border-radius: 16px; text-align: center; color: inherit; text-decoration: none; transition: transform 0.35s var(--ease-out), background 0.35s; }
+a.bw-tile:hover, a.bw-tile:focus-visible { transform: translateY(-4px); background: color-mix(in srgb, var(--blue) 7%, transparent); }
+.bw-tile img { width: 104px; height: 104px; object-fit: contain; transition: transform 0.35s var(--ease-out); }
+a.bw-tile:hover img { transform: scale(1.05); }
+.bw-name { font-size: 0.84rem; font-weight: 700; line-height: 1.3; color: var(--heading); }
+.bw-verify { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; font-size: 0.75rem; font-weight: 700; color: var(--blue-text); }
+.bw-verify svg { width: 12px; height: 12px; }
+[data-theme="dark"] .bw-verify { color: #8fb0ff; }
+@media (max-width: 420px) { .bw-grid { grid-template-columns: repeat(2, 1fr); } .bw-tile img { width: 88px; height: 88px; } }
 
 /* ---------- Payments ---------- */
 .pay-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; border-radius: 14px; background: var(--cream); margin-bottom: 18px; }

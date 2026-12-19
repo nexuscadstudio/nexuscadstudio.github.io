@@ -99,18 +99,26 @@
     /* ======================================================================
        CERTIFICATES GALLERY
        ====================================================================== */
-    // Digital badges (js/config.js → badges): picture + link to the public credential page
+    // Badge wall (js/config.js → badges, badgesTitle): one tile per badge, linking to its Credly page.
+    // A badge without a url yet shows as a plain tile. The tile label drops the "SOLIDWORKS " prefix
+    // the panel title already says (or set short: '...' on a badge).
     const badgeRow = $('#badge-row');
     const badges = Array.isArray(CONFIG.badges) ? CONFIG.badges : [];
     if (badgeRow && badges.length) {
-        // A badge without a url yet shows as a plain card, without the Verify button
-        badgeRow.innerHTML = badges.map((b) =>
-            (b.url ? '<a class="badge-card" href="' + esc(b.url) + '" target="_blank" rel="noopener">' : '<div class="badge-card">') +
-                '<img src="' + esc(b.image) + '" alt="' + esc(b.title) + ' badge" width="112" height="112" loading="lazy" decoding="async">' +
-                '<span class="badge-body"><span class="badge-kicker">' + (b.url ? 'Verified badge' : 'Certification') + '</span>' +
-                '<strong>' + esc(b.title) + '</strong><span class="badge-issuer">' + esc(b.issuer || '') + '</span>' +
-                (b.url ? '<span class="cert-link cert-credential">Verify on Credly <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : '') + '</span>' +
-            (b.url ? '</a>' : '</div>')).join('');
+        const issuers = [...new Set(badges.map((b) => b.issuer).filter(Boolean))];
+        const ext = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6 M20 4l-9 9 M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        badgeRow.innerHTML =
+            '<div class="bw-head"><h4>' + esc(CONFIG.badgesTitle || 'Digital badges') + '</h4>' +
+                '<span class="bw-count">' + badges.length + ' earned</span>' +
+                '<p>' + (issuers.length ? 'Issued by ' + esc(issuers.join(', ')) + '. ' : '') + 'Tap a badge to verify it on Credly.</p></div>' +
+            '<ul class="bw-grid">' + badges.map((b) => {
+                const label = b.short || String(b.title).replace(/^(Certified )?SOLIDWORKS /i, '');
+                const inner = '<img src="' + esc(b.image) + '" alt="" width="104" height="104" loading="lazy" decoding="async">' +
+                    '<span class="bw-name">' + esc(label) + '</span>' + (b.url ? '<span class="bw-verify">Verify ' + ext + '</span>' : '');
+                return '<li>' + (b.url
+                    ? '<a class="bw-tile" href="' + esc(b.url) + '" target="_blank" rel="noopener" aria-label="' + esc(b.title) + ': verify on Credly">' + inner + '</a>'
+                    : '<div class="bw-tile" aria-label="' + esc(b.title) + '">' + inner + '</div>') + '</li>';
+            }).join('') + '</ul>';
         badgeRow.hidden = false;
     }
 

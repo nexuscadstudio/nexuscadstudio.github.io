@@ -108,8 +108,9 @@ window.SITE_CONFIG = {
     // Services and pricing are not affected.
     hiddenProjectCategories: ['graphic'],
 
-    // Digital badges shown as featured cards above Certifications & honours, each linking to its
-    // public page (Credly). image: the badge picture saved in images/certificates/badges/.
+    // Badge wall above Certifications & honours: one tile per badge, linking to its public page
+    // (Credly). image: the badge picture saved in images/certificates/badges/. url: '' until you have it.
+    badgesTitle: 'SOLIDWORKS certifications',   // heading of the badge wall
     badges: [
         { title: 'SOLIDWORKS Design Associate (CSWA)', issuer: 'Dassault Systèmes',
           image: 'images/certificates/badges/cswa-design.png',
