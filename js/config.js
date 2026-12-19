@@ -119,10 +119,10 @@ window.SITE_CONFIG = {
           url: 'https://www.credly.com/badges/284722b2-e31e-4c05-a237-6596cc3588fc' },
         { title: 'SOLIDWORKS Electrical Design Associate', issuer: 'Dassault Systèmes',
           image: 'images/certificates/badges/electrical-design.png',
-          url: '' },   // Credly badge link, when you have it
+          url: 'https://www.credly.com/badges/00321c53-a4e2-4fdd-a174-3c3989e010e7' },
         { title: 'SOLIDWORKS PDM Associate', issuer: 'Dassault Systèmes',
           image: 'images/certificates/badges/pdm.png',
-          url: '' }    // Credly badge link, when you have it
+          url: 'https://www.credly.com/badges/e33676df-04fd-477d-b183-bbaf58955a1d' }
     ],
 
     // Certificates from the Google Sheet to leave out everywhere (home page, online CV, PDF portfolio,

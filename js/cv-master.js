@@ -555,14 +555,14 @@ window.CV_MASTER = {
    "title": "SOLIDWORKS Electrical Design Associate",
    "issuer": "Dassault Systèmes",
    "kind": "certification",
-   "verify": ""
+   "verify": "https://www.credly.com/badges/00321c53-a4e2-4fdd-a174-3c3989e010e7"
   },
   {
    "id": "cert-solidworks-pdm-associa-bb3b0f",
    "title": "SOLIDWORKS PDM Associate",
    "issuer": "Dassault Systèmes",
    "kind": "certification",
-   "verify": ""
+   "verify": "https://www.credly.com/badges/e33676df-04fd-477d-b183-bbaf58955a1d"
   },
   {
    "id": "cert-autodesk-inventor-desi-797cbd",
