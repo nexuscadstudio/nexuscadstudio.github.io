@@ -1,7 +1,7 @@
 /* =========================================================================
-   Cost estimator, quote cart, booking calendar and Instagram feed.
-   Settings: js/rates.js (estimator prices) and js/config.js (booking link,
-   Instagram feed). Quote requests are emailed through Web3Forms.
+   Cost estimator, quote cart and booking calendar.
+   Settings: js/rates.js (estimator prices) and js/config.js (booking link).
+   Quote requests are emailed through Web3Forms.
    ========================================================================= */
 (function () {
     'use strict';
@@ -477,57 +477,5 @@
             else if (e.target.closest('[data-booking-close]')) closeBooking();
         });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBooking(); });
-    }
-
-    /* ======================================================================
-       INSTAGRAM FEED (Behold.so JSON feed)
-       ====================================================================== */
-    const igGrid = $('#insta-grid');
-    const handle = CONFIG.instagramHandle || 'e_d_i_s_o_n_engineer';
-    const profile = 'https://www.instagram.com/' + handle + '/';
-
-    function followCard() {
-        igGrid.classList.add('is-follow');
-        igGrid.innerHTML =
-            '<a class="insta-follow" href="' + profile + '" target="_blank" rel="noopener">' +
-                '<span class="insta-follow-icon">' + icon('instagram') + '</span>' +
-                '<span class="insta-follow-copy"><strong>Follow @' + esc(handle) + '</strong>' +
-                '<span>Behind-the-scenes CAD work, new designs and webinar updates.</span></span>' +
-                '<span class="btn btn-sun">Follow on Instagram ' + icon('arrow') + '</span>' +
-            '</a>';
-    }
-
-    function renderPosts(list) {
-        const posts = (list || []).slice(0, 6);
-        if (!posts.length) return false;
-        igGrid.classList.remove('is-follow');
-        igGrid.innerHTML = posts.map((p) => {
-            const img = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
-            const caption = (p.prunedCaption || p.caption || '').slice(0, 120);
-            const video = p.mediaType === 'VIDEO' || p.isReel;
-            return '<a class="insta-post" href="' + esc(p.permalink || profile) + '" target="_blank" rel="noopener">' +
-                '<img src="' + esc(img) + '" alt="' + esc(caption ? '' : (p.altText || 'Instagram post')) + '" loading="lazy">' +
-                (video ? '<span class="insta-badge">' + icon('play') + '</span>' : '') +
-                '<span class="insta-overlay">' + icon('instagram') + (caption ? '<span>' + esc(caption) + '</span>' : '') + '</span>' +
-            '</a>';
-        }).join('');
-        return true;
-    }
-    const fallback = () => { if (!renderPosts(window.INSTAGRAM_SNAPSHOT)) followCard(); };
-
-    if (igGrid) {
-        const feed = (CONFIG.instagramFeedUrl || '').trim();
-        if (!feed) {
-            fallback();
-        } else {
-            const ctrl = 'AbortController' in window ? new AbortController() : null;
-            const timer = setTimeout(() => ctrl && ctrl.abort(), 8000);
-            fetch(feed, ctrl ? { signal: ctrl.signal } : {})
-                .then((r) => r.json())
-                .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-                .then((data) => { if (!renderPosts(Array.isArray(data) ? data : data.posts)) fallback(); })
-                .catch(fallback)
-                .finally(() => clearTimeout(timer));
-        }
     }
 })();

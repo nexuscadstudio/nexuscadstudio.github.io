@@ -93,17 +93,10 @@ window.SEARCH_INDEX = [
  },
  {
   "k": "page",
-  "t": "Instagram",
-  "d": "Latest posts from Instagram.",
-  "u": "work.html#instagram",
-  "x": "social media posts photos"
- },
- {
-  "k": "page",
   "t": "Contact",
-  "d": "WhatsApp, email, LinkedIn and Instagram.",
+  "d": "WhatsApp, email and LinkedIn.",
   "u": "index.html#contact",
-  "x": "whatsapp email phone call message linkedin instagram facebook"
+  "x": "whatsapp email phone call message linkedin"
  },
  {
   "k": "project",

@@ -420,7 +420,6 @@ function footer(extraScripts = '') {
             <div class="footer-col footer-social">
                 <h2>Connect</h2>
                 <a href="https://www.linkedin.com/in/edison-ochieng-870a37229/" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://www.instagram.com/e_d_i_s_o_n_engineer/" target="_blank" rel="noopener">Instagram</a>
                 <a href="https://maps.app.goo.gl/zQxnkEdhVsguUnKh7" target="_blank" rel="noopener">Google Maps</a>
                 <a href="https://edisonengineer.github.io/" target="_blank" rel="noopener" class="footer-recruit">Job portfolio</a>
             </div>
@@ -444,7 +443,7 @@ function footer(extraScripts = '') {
 
     <a class="fab-wa" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('whatsapp')}</a>
 
-${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=43" data-sw="../js/i18n-sw.js?v=40" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
+${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=44" data-sw="../js/i18n-sw.js?v=41" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
     <script defer src="../js/pages.js?v=21"></script>
     <script defer src="../js/account.js?v=6" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
     <script defer src="../js/search.js?v=2"></script>
@@ -2812,8 +2811,7 @@ const SECTIONS = [
     ['Reports', 'Technical reports and documents to read online.', '#reports', 'pdf reports documents read cv'],
     ['Start a project', 'Send a project brief in about two minutes.', '#brief', 'brief form quote hire order request'],
     ['FAQ', 'Answers to common questions.', '#faq', 'questions help answers'],
-    ['Instagram', 'Latest posts from Instagram.', '#instagram', 'social media posts photos'],
-    ['Contact', 'WhatsApp, email, LinkedIn and Instagram.', '#contact', 'whatsapp email phone call message linkedin instagram facebook']
+    ['Contact', 'WhatsApp, email and LinkedIn.', '#contact', 'whatsapp email phone call message linkedin']
 ];
 
 function searchIndex(projects, posts) {

@@ -36,12 +36,6 @@ window.SITE_CONFIG = {
     // or a Google Calendar appointment page link. Leave '' to hide the "Book a call" buttons.
     bookingUrl: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ3DPp3v2YcJ-2Jg-kt-_l8oWDqY2_2h1RZg0k0hgOih-VRzaBZTL6fiqArzJz3wKnNnUc2gD_Jx?gv=true',
 
-    // Instagram feed: create a free feed at https://behold.so, connect your Instagram,
-    // choose "JSON" and paste the feed URL here (e.g. 'https://feeds.behold.so/AbC123').
-    // Leave '' to show a "Follow on Instagram" card instead.
-    instagramFeedUrl: 'https://feeds.behold.so/fHxS9fvbggyjvBUKiQMn',
-    instagramHandle: 'e_d_i_s_o_n_engineer',
-
     // Deposit payments. Fill in ONE of the M-Pesa options to show "Pay a deposit".
     payments: {
         mpesaTill: '8438334',     // Buy Goods till number, e.g. '1234567'

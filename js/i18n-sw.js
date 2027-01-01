@@ -725,8 +725,6 @@ window.I18N_SW = {
     "Fresh from the": "Mapya kutoka",
     "studio": "studio",
     "Behind-the-scenes CAD work, new designs and webinar updates.": "Kazi za CAD nyuma ya pazia, miundo mipya na habari za semina.",
-    "Follow on Instagram": "Nifuate Instagram",
-    "Instagram post": "Chapisho la Instagram",
     "Starting price": "Bei ya kuanzia",
     "Assembly & drawings": "Muunganiko na michoro",
     "Simulation study": "Utafiti wa uigaji",
@@ -836,8 +834,7 @@ window.I18N_SW = {
     "Technical reports and documents to read online.": "Ripoti za kiufundi na nyaraka za kusoma mtandaoni.",
     "Send a project brief in about two minutes.": "Tuma maelezo ya mradi kwa takriban dakika mbili.",
     "Answers to common questions.": "Majibu ya maswali yanayoulizwa mara kwa mara.",
-    "Latest posts from Instagram.": "Machapisho ya hivi karibuni kutoka Instagram.",
-    "WhatsApp, email, LinkedIn and Instagram.": "WhatsApp, barua pepe, LinkedIn na Instagram.",
+    "WhatsApp, email and LinkedIn.": "WhatsApp, barua pepe na LinkedIn.",
     "Pay a deposit by M-Pesa.": "Lipa malipo ya awali kwa M-Pesa.",
     "All articles on CAD software, DFM and working with a designer.": "Makala zote kuhusu programu za CAD, DFM na kufanya kazi na msanifu.",
     /* KES/USD switch, pay buttons, CAD training page */

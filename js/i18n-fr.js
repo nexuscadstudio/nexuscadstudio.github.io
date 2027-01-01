@@ -725,8 +725,6 @@ window.I18N_FR = {
     "Fresh from the": "Tout frais du",
     "studio": "studio",
     "Behind-the-scenes CAD work, new designs and webinar updates.": "Les coulisses de mes projets CAO, mes nouvelles créations et l'actualité des webinaires.",
-    "Follow on Instagram": "Suivre sur Instagram",
-    "Instagram post": "Publication Instagram",
     "Starting price": "Prix de départ",
     "Assembly & drawings": "Assemblage et plans",
     "Simulation study": "Étude de simulation",
@@ -836,8 +834,7 @@ window.I18N_FR = {
     "Technical reports and documents to read online.": "Rapports techniques et documents à lire en ligne.",
     "Send a project brief in about two minutes.": "Envoyez une demande de projet en deux minutes environ.",
     "Answers to common questions.": "Réponses aux questions fréquentes.",
-    "Latest posts from Instagram.": "Dernières publications Instagram.",
-    "WhatsApp, email, LinkedIn and Instagram.": "WhatsApp, e-mail, LinkedIn et Instagram.",
+    "WhatsApp, email and LinkedIn.": "WhatsApp, e-mail et LinkedIn.",
     "Pay a deposit by M-Pesa.": "Payez un acompte par M-Pesa.",
     "All articles on CAD software, DFM and working with a designer.": "Tous les articles sur les logiciels de CAO, la DFM et la collaboration avec un concepteur.",
     /* KES/USD switch, pay buttons, CAD training page */

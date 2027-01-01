@@ -234,11 +234,6 @@ inside the site instead, open your booking page in Google Calendar, choose
 Share → Website embed, copy the link inside `src="..."` (it ends in
 `?gv=true`) and paste that as `bookingUrl`.
 
-## Instagram feed
-Create a free feed at https://behold.so, connect your Instagram, choose the
-JSON format and paste the feed URL into `js/config.js` → `instagramFeedUrl`.
-Until then the section shows a "Follow on Instagram" card.
-
 ## Quote cart
 Works on its own: visitors add packages and estimates, then send one quote
 request to your email (Web3Forms) or WhatsApp.
