@@ -1385,6 +1385,7 @@ window.I18N_FR = {
     "Length:": "Durée :",
     "Details": "Détails",
     "Syllabus": "Programme",
+    "Reserve": "Réserver",
     "Not sure?": "Vous hésitez ?",
     "Tell me your goals": "Dites-moi vos objectifs",
     "and I'll suggest the right course.": "et je vous conseillerai le bon cours.",

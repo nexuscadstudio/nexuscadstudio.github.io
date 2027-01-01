@@ -37,6 +37,7 @@
     <link rel="preload" href="../fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../css/style.css?v=55">
+    <link rel="stylesheet" href="../css/inner.css?v=1" media="screen">
     <script>
         document.documentElement.classList.add('js');
         (function () {
@@ -446,7 +447,6 @@
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">CAD training</span>
                 </nav>
-                <p class="page-kicker">CAD training</p>
                 <h1 class="page-title">Learn CAD with a practising engineer.</h1>
                 <p class="page-lede">Practical, project-based training in AutoCAD, SolidWorks, Autodesk Inventor and Fusion 360. Over 100 people trained so far.</p>
                 <div class="hero-actions page-actions">
@@ -483,7 +483,7 @@
             <div class="container">
                 <header class="section-head center">
                     <p class="kicker">Compare</p>
-                    <h2 class="section-title">Which course is <em>right for you</em>?</h2>
+                    <h2 class="section-title" id="courses">Which course is <em>right for you</em>?</h2>
                     <p class="section-lede">Every course at a glance. Open a course for its full syllabus, session by session.</p>
                 </header>
                 <div class="compare-wrap">
@@ -491,95 +491,95 @@
                         <thead><tr><th scope="col">Course</th><th scope="col">Best for</th><th scope="col">Level</th><th scope="col">Length</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead>
                         <tbody>
                             <tr>
-                                <th scope="row"><a href="autocad.html" class="cmp-name"><span class="cmp-icon theme-coral"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span>AutoCAD</span></a></th>
+                                <th scope="row"><a href="autocad.html" class="cmp-name"><span>AutoCAD</span></a><p class="course-seats" data-seats="AutoCAD" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> 2D drafting and technical drawings</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to intermediate</td>
                                 <td><span class="cmp-label">Length:</span> Set to your goals</td>
-                                <td class="cmp-go"><a href="autocad.html">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="autocad.html">Details</a> <a href="#reserve" data-course="AutoCAD">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="solidworks.html" class="cmp-name"><span class="cmp-icon theme-blue"><svg aria-hidden="true"><use href="#i-cube"/></svg></span><span>SolidWorks</span></a></th>
+                                <th scope="row"><a href="solidworks.html" class="cmp-name"><span>SolidWorks</span></a><p class="course-seats" data-seats="SolidWorks" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> 3D parts, assemblies and drawings</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to advanced</td>
                                 <td><span class="cmp-label">Length:</span> 17 sessions · 54 hours</td>
-                                <td class="cmp-go"><a href="solidworks.html#syllabus">Syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="solidworks.html#syllabus">Syllabus</a> <a href="#reserve" data-course="SolidWorks">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="autodesk-inventor.html" class="cmp-name"><span class="cmp-icon theme-violet"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span>Autodesk Inventor</span></a></th>
+                                <th scope="row"><a href="autodesk-inventor.html" class="cmp-name"><span>Autodesk Inventor</span></a><p class="course-seats" data-seats="Autodesk Inventor" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Mechanical design for machines and products</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to advanced</td>
                                 <td><span class="cmp-label">Length:</span> 18 sessions · 58 hours</td>
-                                <td class="cmp-go"><a href="autodesk-inventor.html#syllabus">Syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="autodesk-inventor.html#syllabus">Syllabus</a> <a href="#reserve" data-course="Autodesk Inventor">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="fusion-360.html" class="cmp-name"><span class="cmp-icon theme-teal"><svg aria-hidden="true"><use href="#i-hub"/></svg></span><span>Fusion 360</span></a></th>
+                                <th scope="row"><a href="fusion-360.html" class="cmp-name"><span>Fusion 360</span></a><p class="course-seats" data-seats="Fusion 360" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Design, render and make, all in one</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to intermediate</td>
                                 <td><span class="cmp-label">Length:</span> 21 sessions · 60–76 hours</td>
-                                <td class="cmp-go"><a href="fusion-360.html#syllabus">Syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="fusion-360.html#syllabus">Syllabus</a> <a href="#reserve" data-course="Fusion 360">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="adobe-illustrator.html" class="cmp-name"><span class="cmp-icon theme-rose"><svg aria-hidden="true"><use href="#i-brush"/></svg></span><span>Adobe Illustrator</span></a></th>
+                                <th scope="row"><a href="adobe-illustrator.html" class="cmp-name"><span>Adobe Illustrator</span></a><p class="course-seats" data-seats="Adobe Illustrator" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Vector graphics, logos, and illustration for print and digital</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to intermediate</td>
                                 <td><span class="cmp-label">Length:</span> Set to your goals</td>
-                                <td class="cmp-go"><a href="adobe-illustrator.html">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="adobe-illustrator.html">Details</a> <a href="#reserve" data-course="Adobe Illustrator">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="adobe-photoshop.html" class="cmp-name"><span class="cmp-icon theme-rose"><svg aria-hidden="true"><use href="#i-brush"/></svg></span><span>Adobe Photoshop</span></a></th>
+                                <th scope="row"><a href="adobe-photoshop.html" class="cmp-name"><span>Adobe Photoshop</span></a><p class="course-seats" data-seats="Adobe Photoshop" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Image editing, photo retouching, graphic design, and digital compositing</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to intermediate</td>
                                 <td><span class="cmp-label">Length:</span> Set to your goals</td>
-                                <td class="cmp-go"><a href="adobe-photoshop.html">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="adobe-photoshop.html">Details</a> <a href="#reserve" data-course="Adobe Photoshop">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="adobe-indesign.html" class="cmp-name"><span class="cmp-icon theme-rose"><svg aria-hidden="true"><use href="#i-brush"/></svg></span><span>Adobe InDesign</span></a></th>
+                                <th scope="row"><a href="adobe-indesign.html" class="cmp-name"><span>Adobe InDesign</span></a><p class="course-seats" data-seats="Adobe InDesign" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Page layout, editorial design, multi-page document formatting, and publishing</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to intermediate</td>
                                 <td><span class="cmp-label">Length:</span> Set to your goals</td>
-                                <td class="cmp-go"><a href="adobe-indesign.html">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="adobe-indesign.html">Details</a> <a href="#reserve" data-course="Adobe InDesign">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="autodesk-revit.html" class="cmp-name"><span class="cmp-icon theme-green"><svg aria-hidden="true"><use href="#i-layout"/></svg></span><span>Autodesk Revit</span></a></th>
+                                <th scope="row"><a href="autodesk-revit.html" class="cmp-name"><span>Autodesk Revit</span></a><p class="course-seats" data-seats="Autodesk Revit" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Building Information Modeling (BIM), 3D floor plans, architectural design, and structural detailing</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to intermediate</td>
                                 <td><span class="cmp-label">Length:</span> 16 sessions · 52 hours</td>
-                                <td class="cmp-go"><a href="autodesk-revit.html#syllabus">Syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="autodesk-revit.html#syllabus">Syllabus</a> <a href="#reserve" data-course="Autodesk Revit">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="adobe-premiere-pro-after-effects.html" class="cmp-name"><span class="cmp-icon theme-violet"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span>Adobe Premiere Pro &amp; After Effects</span></a></th>
+                                <th scope="row"><a href="adobe-premiere-pro-after-effects.html" class="cmp-name"><span>Adobe Premiere Pro &amp; After Effects</span></a><p class="course-seats" data-seats="Adobe Premiere Pro &amp; After Effects" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Video editing, motion graphics, 2D animation, and promotional video production</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to intermediate</td>
                                 <td><span class="cmp-label">Length:</span> Set to your goals</td>
-                                <td class="cmp-go"><a href="adobe-premiere-pro-after-effects.html">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="adobe-premiere-pro-after-effects.html">Details</a> <a href="#reserve" data-course="Adobe Premiere Pro &amp; After Effects">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="software-installation-setup.html" class="cmp-name"><span class="cmp-icon theme-teal"><svg aria-hidden="true"><use href="#i-hub"/></svg></span><span>Software Installation &amp; Setup</span></a></th>
+                                <th scope="row"><a href="software-installation-setup.html" class="cmp-name"><span>Software Installation &amp; Setup</span></a><p class="course-seats" data-seats="Software Installation &amp; Setup" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Engineering &amp; design software installation, licensing setup, and environment configuration</td>
                                 <td><span class="cmp-label">Level:</span> All levels</td>
                                 <td><span class="cmp-label">Length:</span> Set to your goals</td>
-                                <td class="cmp-go"><a href="software-installation-setup.html">Details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="software-installation-setup.html">Details</a> <a href="#reserve" data-course="Software Installation &amp; Setup">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="creo-parametric.html" class="cmp-name"><span class="cmp-icon theme-green"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span>Creo Parametric</span></a></th>
+                                <th scope="row"><a href="creo-parametric.html" class="cmp-name"><span>Creo Parametric</span></a><p class="course-seats" data-seats="Creo Parametric" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> Parametric 3D design, assemblies, sheet metal and drawings</td>
                                 <td><span class="cmp-label">Level:</span> Beginner to advanced</td>
                                 <td><span class="cmp-label">Length:</span> 14 sessions · 44 hours</td>
-                                <td class="cmp-go"><a href="creo-parametric.html#syllabus">Syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="creo-parametric.html#syllabus">Syllabus</a> <a href="#reserve" data-course="Creo Parametric">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="solidworks-flow-simulation.html" class="cmp-name"><span class="cmp-icon theme-teal"><svg aria-hidden="true"><use href="#i-hub"/></svg></span><span>SolidWorks Flow Simulation</span></a></th>
+                                <th scope="row"><a href="solidworks-flow-simulation.html" class="cmp-name"><span>SolidWorks Flow Simulation</span></a><p class="course-seats" data-seats="SolidWorks Flow Simulation" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> CFD in SolidWorks: fluid flow, pressure and heat transfer</td>
                                 <td><span class="cmp-label">Level:</span> Intermediate (SolidWorks basics needed)</td>
                                 <td><span class="cmp-label">Length:</span> 4 sessions · 14 hours</td>
-                                <td class="cmp-go"><a href="solidworks-flow-simulation.html#syllabus">Syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="solidworks-flow-simulation.html#syllabus">Syllabus</a> <a href="#reserve" data-course="SolidWorks Flow Simulation">Reserve</a></td>
                             </tr>
                             <tr>
-                                <th scope="row"><a href="solidworks-simulation.html" class="cmp-name"><span class="cmp-icon theme-violet"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span>SolidWorks Simulation</span></a></th>
+                                <th scope="row"><a href="solidworks-simulation.html" class="cmp-name"><span>SolidWorks Simulation</span></a><p class="course-seats" data-seats="SolidWorks Simulation" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> FEA in SolidWorks: static, thermal, buckling, fatigue and more</td>
                                 <td><span class="cmp-label">Level:</span> Intermediate (SolidWorks basics needed)</td>
                                 <td><span class="cmp-label">Length:</span> 14 sessions · 24 hours</td>
-                                <td class="cmp-go"><a href="solidworks-simulation.html#syllabus">Syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></td>
+                                <td class="cmp-go"><a href="solidworks-simulation.html#syllabus">Syllabus</a> <a href="#reserve" data-course="SolidWorks Simulation">Reserve</a></td>
                             </tr>
                         </tbody>
                     </table>
@@ -588,315 +588,6 @@
             </div>
         </section>
 
-        <section class="section training-courses" id="courses">
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker">Courses</p>
-                    <h2 class="section-title">Pick your <em>software</em>.</h2>
-                    <p class="section-lede">Every course mixes short demonstrations with hands-on exercises, and you keep all the practice files.</p>
-                </header>
-                <div class="course-grid">
-                    <article class="course-card theme-coral" id="course-autocad">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-layout"/></svg></span>
-                            <div><h3>AutoCAD</h3><p>2D drafting and technical drawings</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to intermediate</span></p>
-                        
-                        <p class="course-seats" data-seats="AutoCAD" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Interface, command aliases and drafting settings</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Drawing and editing tools with precision (object snaps, ortho, polar)</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Layers, linetypes and drawing organisation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Dimensions, text and annotation styles</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Blocks and reusable details</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Layouts, viewports, scales and plotting to PDF</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Introduction to 3D modelling</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="AutoCAD">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="autocad.html">Course details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-blue" id="course-solidworks">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-cube"/></svg></span>
-                            <div><h3>SolidWorks</h3><p>3D parts, assemblies and drawings</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to advanced</span></p>
-                        <p class="course-length"><svg aria-hidden="true"><use href="#i-clock"/></svg> <span>17 sessions · 54 hours</span></p>
-                        <p class="course-seats" data-seats="SolidWorks" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Sketching with relations and dimensions</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Part modelling features and design intent</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Assemblies, mates and motion checks</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Manufacturing drawings with dimensions and BOMs</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Sheet metal parts and flat patterns</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Intro to simulation (FEA) studies</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>CSWA exam preparation and practice</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="SolidWorks">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="solidworks.html#syllabus">Full syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-violet" id="course-autodesk-inventor">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></span>
-                            <div><h3>Autodesk Inventor</h3><p>Mechanical design for machines and products</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to advanced</span></p>
-                        <p class="course-length"><svg aria-hidden="true"><use href="#i-clock"/></svg> <span>18 sessions · 58 hours</span></p>
-                        <p class="course-seats" data-seats="Autodesk Inventor" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Parametric sketches and part features</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Assemblies, constraints and joints</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Drawings, parts lists and annotation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Sheet metal design</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Frame Generator for structures</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Exploded views and presentations</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Working with AutoCAD DWG files</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Autodesk Inventor">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="autodesk-inventor.html#syllabus">Full syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-teal" id="course-fusion-360">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-hub"/></svg></span>
-                            <div><h3>Fusion 360</h3><p>Design, render and make, all in one</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to intermediate</span></p>
-                        <p class="course-length"><svg aria-hidden="true"><use href="#i-clock"/></svg> <span>21 sessions · 60–76 hours</span></p>
-                        <p class="course-seats" data-seats="Fusion 360" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Sketching and solid modelling</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Components, joints and assemblies</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Rendering and product visuals</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Preparing parts for 3D printing</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Introduction to CAM and CNC toolpaths</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Introduction to simulation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Cloud collaboration and sharing designs</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Fusion 360">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="fusion-360.html#syllabus">Full syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-rose" id="course-adobe-illustrator">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-brush"/></svg></span>
-                            <div><h3>Adobe Illustrator</h3><p>Vector graphics, logos, and illustration for print and digital</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to intermediate</span></p>
-                        
-                        <p class="course-seats" data-seats="Adobe Illustrator" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Workspace, artboards, and essential vector tools</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Pen tool mastery and vector path editing</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Shape builder, pathfinder, and vector transformation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Color palettes, gradients, and global swatches</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Typography, character styling, and text effects</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Creating logos, brand assets, and custom icons</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Preparing vector art for print, web, and laser cutting (SVG/DXF)</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Exporting assets for UI, print production, and social media</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Adobe Illustrator">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="adobe-illustrator.html">Course details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-rose" id="course-adobe-photoshop">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-brush"/></svg></span>
-                            <div><h3>Adobe Photoshop</h3><p>Image editing, photo retouching, graphic design, and digital compositing</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to intermediate</span></p>
-                        
-                        <p class="course-seats" data-seats="Adobe Photoshop" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Workspace, layers, masks, and non-destructive editing workflows</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Selection tools, subject masking, and precision cutouts</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Color adjustment layers, tone curve correction, and grading</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Photo retouching, spot healing, clone stamp, and skin enhancement</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Blending modes, smart objects, and creative filters</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Creating social media graphics, posters, and web banners</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Preparing high-resolution raster assets for print and web export</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Adobe Photoshop">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="adobe-photoshop.html">Course details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-rose" id="course-adobe-indesign">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-brush"/></svg></span>
-                            <div><h3>Adobe InDesign</h3><p>Page layout, editorial design, multi-page document formatting, and publishing</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to intermediate</span></p>
-                        
-                        <p class="course-seats" data-seats="Adobe InDesign" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Workspace, document setup, margins, bleed, and column grids</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Master pages, page numbering, and parent layout management</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Typography, paragraph styles, character styles, and hierarchy</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Placing and fitting vector art, graphics, and images seamlessly</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Creating multi-page booklets, journals, brochures, and reports</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Auto-generating table of contents, headers, and footers</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Exporting print-ready PDF/X files and interactive digital PDFs</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Adobe InDesign">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="adobe-indesign.html">Course details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-green" id="course-autodesk-revit">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-layout"/></svg></span>
-                            <div><h3>Autodesk Revit</h3><p>Building Information Modeling (BIM), 3D floor plans, architectural design, and structural detailing</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to intermediate</span></p>
-                        <p class="course-length"><svg aria-hidden="true"><use href="#i-clock"/></svg> <span>16 sessions · 52 hours</span></p>
-                        <p class="course-seats" data-seats="Autodesk Revit" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>User interface, levels, grids, and project setup</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Wall modeling, doors, windows, and custom parametric families</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Floors, roofs, ceilings, and stair creation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Generating elevations, sections, and 3D architectural views</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Creating schedules, material take-offs, and room documentation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Introduction to Revit Structure and MEP coordination</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Exporting sheets to PDF and DWG formats</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Autodesk Revit">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="autodesk-revit.html#syllabus">Full syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-violet" id="course-adobe-premiere-pro-after-effects">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></span>
-                            <div><h3>Adobe Premiere Pro &amp; After Effects</h3><p>Video editing, motion graphics, 2D animation, and promotional video production</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to intermediate</span></p>
-                        
-                        <p class="course-seats" data-seats="Adobe Premiere Pro &amp; After Effects" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Premiere Pro timeline, cutting, trimming, and multi-track editing</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Color grading, audio cleaning, and transition effects</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>After Effects keyframing, motion graphics, and typography animation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Lower thirds, title cards, and logo reveal animations</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Chroma keying (green screen), masking, and video compositing</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Rendering and exporting optimized video formats for web and broadcast</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Adobe Premiere Pro &amp; After Effects">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="adobe-premiere-pro-after-effects.html">Course details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-teal" id="course-software-installation-setup">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-hub"/></svg></span>
-                            <div><h3>Software Installation &amp; Setup</h3><p>Engineering &amp; design software installation, licensing setup, and environment configuration</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>All levels</span></p>
-                        
-                        <p class="course-seats" data-seats="Software Installation &amp; Setup" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Clean installation of CAD, CAE, and Adobe design software suite</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>System requirement check, graphics driver optimization, and compatibility setup</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Student, educational, and commercial licensing activation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Library setup: structural profiles, material databases, and standard hardware</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Toolbars, workspace customization, and performance tuning</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Troubleshooting software crashes, missing DLLs, and startup errors</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Backup and migration of custom settings, templates, and keybindings</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Software Installation &amp; Setup">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="software-installation-setup.html">Course details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-green" id="course-creo-parametric">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></span>
-                            <div><h3>Creo Parametric</h3><p>Parametric 3D design, assemblies, sheet metal and drawings</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Beginner to advanced</span></p>
-                        <p class="course-length"><svg aria-hidden="true"><use href="#i-clock"/></svg> <span>14 sessions · 44 hours</span></p>
-                        <p class="course-seats" data-seats="Creo Parametric" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Starting with Creo Parametric</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Sketching</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Advanced Sketching</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>3D Modeling Basics</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>3D Modeling Advanced</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>3D Modeling Advanced-II</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Assembly</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Advanced Assembly and Introduction to Mechanism</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="Creo Parametric">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="creo-parametric.html#syllabus">Full syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-teal" id="course-solidworks-flow-simulation">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-hub"/></svg></span>
-                            <div><h3>SolidWorks Flow Simulation</h3><p>CFD in SolidWorks: fluid flow, pressure and heat transfer</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Intermediate (SolidWorks basics needed)</span></p>
-                        <p class="course-length"><svg aria-hidden="true"><use href="#i-clock"/></svg> <span>4 sessions · 14 hours</span></p>
-                        <p class="course-seats" data-seats="SolidWorks Flow Simulation" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Starting with Computational Fluid Dynamics</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Creating and Managing Flow Simulation Project</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Analyzing and Generating Results of Analysis</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Advanced Boundary Conditions</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="SolidWorks Flow Simulation">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="solidworks-flow-simulation.html#syllabus">Full syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                    <article class="course-card theme-violet" id="course-solidworks-simulation">
-                        <div class="course-top">
-                            <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-chart"/></svg></span>
-                            <div><h3>SolidWorks Simulation</h3><p>FEA in SolidWorks: static, thermal, buckling, fatigue and more</p></div>
-                        </div>
-                        <p class="course-level"><svg aria-hidden="true"><use href="#i-award"/></svg> <span>Intermediate (SolidWorks basics needed)</span></p>
-                        <p class="course-length"><svg aria-hidden="true"><use href="#i-clock"/></svg> <span>14 sessions · 24 hours</span></p>
-                        <p class="course-seats" data-seats="SolidWorks Simulation" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Introduction to Simulation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Basics of Analyses in SolidWorks Simulation</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Preparing Model for Analysis</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Static Analysis</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Non-Linear Static Analysis</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Non-Linear Dynamic Analysis</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Frequency Analysis</span></li>
-                            <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Linear Dynamic Analysis</span></li>
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="SolidWorks Simulation">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                            <a class="course-more" href="solidworks-simulation.html#syllabus">Full syllabus <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
 
         <section class="section training-reserve" id="reserve">
             <div class="container reserve-grid">
@@ -1207,7 +898,7 @@
     <script defer src="../js/currency.js?v=1"></script>
     <script defer src="../js/training.js?v=2"></script>
     <script defer src="../js/discount.js?v=1"></script>
-    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=42" data-sw="../js/i18n-sw.js?v=39" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
+    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=43" data-sw="../js/i18n-sw.js?v=40" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
     <script defer src="../js/pages.js?v=21"></script>
     <script defer src="../js/account.js?v=6" data-api="https://script.google.com/macros/s/AKfycbzhZ6fb-p7uUTFm7GCl3dvCEaiIM1p___NvuTYyAhejrTvfyUEGOq5fXxVbpROj9ok0/exec"></script>
     <script defer src="../js/analytics.js?v=3" data-code="necuscad"></script>

@@ -26,6 +26,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://nexuscadstudio.github.io/';
 const WHATSAPP = '254708639473';
 const CSS_V = 'css/style.css?v=55';
+const INNER_CSS = 'css/inner.css?v=1';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const written = {};   // every page built in this run, for the translation list at the end
@@ -307,6 +308,7 @@ function head({ title, description, url, image, type, jsonld, article }) {
     <link rel="preload" href="../fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../${CSS_V}">
+    <link rel="stylesheet" href="../${INNER_CSS}" media="screen">
     <script>
         document.documentElement.classList.add('js');
         (function () {
@@ -442,7 +444,7 @@ function footer(extraScripts = '') {
 
     <a class="fab-wa" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('whatsapp')}</a>
 
-${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=42" data-sw="../js/i18n-sw.js?v=39" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
+${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=43" data-sw="../js/i18n-sw.js?v=40" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
     <script defer src="../js/pages.js?v=21"></script>
     <script defer src="../js/account.js?v=6" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
     <script defer src="../js/search.js?v=2"></script>
@@ -712,7 +714,6 @@ function blogIndex(posts) {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">CAD Tips</span>
                 </nav>
-                <p class="page-kicker">Blog</p>
                 <h1 class="page-title">CAD Tips</h1>
                 <p class="page-lede">Practical advice on CAD software, design for manufacturing and getting your projects made, from my training sessions and client work.</p>
             </div>
@@ -1043,7 +1044,6 @@ function trainingPage(T) {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">CAD training</span>
                 </nav>
-                <p class="page-kicker">CAD training</p>
                 <h1 class="page-title">Learn CAD with a practising engineer.</h1>
                 <p class="page-lede">Practical, project-based training in AutoCAD, SolidWorks, Autodesk Inventor and Fusion 360. Over 100 people trained so far.</p>
                 <div class="hero-actions page-actions">
@@ -1078,7 +1078,7 @@ ${T.formats.map((f) => `                    <article class="train-format"><span 
             <div class="container">
                 <header class="section-head center">
                     <p class="kicker">Compare</p>
-                    <h2 class="section-title">Which course is <em>right for you</em>?</h2>
+                    <h2 class="section-title" id="courses">Which course is <em>right for you</em>?</h2>
                     <p class="section-lede">Every course at a glance. Open a course for its full syllabus, session by session.</p>
                 </header>
                 <div class="compare-wrap">
@@ -1086,11 +1086,11 @@ ${T.formats.map((f) => `                    <article class="train-format"><span 
                         <thead><tr><th scope="col">Course</th><th scope="col">Best for</th><th scope="col">Level</th><th scope="col">Length</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead>
                         <tbody>
 ${T.courses.map((c) => `                            <tr>
-                                <th scope="row"><a href="${esc(c.id)}.html" class="cmp-name"><span class="cmp-icon theme-${esc(c.theme)}">${icon(c.icon)}</span><span>${esc(c.name)}</span></a></th>
+                                <th scope="row"><a href="${esc(c.id)}.html" class="cmp-name"><span>${esc(c.name)}</span></a><p class="course-seats" data-seats="${esc(c.name)}" hidden></p></th>
                                 <td><span class="cmp-label">Best for:</span> ${esc(c.tagline)}</td>
                                 <td><span class="cmp-label">Level:</span> ${esc(c.levels)}</td>
                                 <td><span class="cmp-label">Length:</span> ${c.syllabusSummary ? esc(c.syllabusSummary) : c.sessions ? esc(c.sessions) : 'Set to your goals'}</td>
-                                <td class="cmp-go"><a href="${esc(c.id)}.html${c.syllabus ? '#syllabus' : ''}">${c.syllabus ? 'Syllabus' : 'Details'} ${icon('arrow')}</a></td>
+                                <td class="cmp-go"><a href="${esc(c.id)}.html${c.syllabus ? '#syllabus' : ''}">${c.syllabus ? 'Syllabus' : 'Details'}</a> <a href="#reserve" data-course="${esc(c.name)}">Reserve</a></td>
                             </tr>`).join('\n')}
                         </tbody>
                     </table>
@@ -1099,34 +1099,6 @@ ${T.courses.map((c) => `                            <tr>
             </div>
         </section>
 
-        <section class="section training-courses" id="courses">
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker">Courses</p>
-                    <h2 class="section-title">Pick your <em>software</em>.</h2>
-                    <p class="section-lede">Every course mixes short demonstrations with hands-on exercises, and you keep all the practice files.</p>
-                </header>
-                <div class="course-grid">
-${T.courses.map((c) => `                    <article class="course-card theme-${esc(c.theme)}" id="course-${esc(c.id)}">
-                        <div class="course-top">
-                            <span class="pc-cover-icon">${icon(c.icon)}</span>
-                            <div><h3>${esc(c.name)}</h3><p>${esc(c.tagline)}</p></div>
-                        </div>
-                        <p class="course-level">${icon('award')} <span>${esc(c.levels)}</span></p>
-                        ${c.syllabusSummary ? `<p class="course-length">${icon('clock')} <span>${esc(c.syllabusSummary)}</span></p>` : ''}
-                        <p class="course-seats" data-seats="${esc(c.name)}" hidden></p>
-                        <h4>What you'll learn</h4>
-                        <ul class="pm-points">
-${c.topics.map((t) => `                            <li>${icon('check')}<span>${esc(t)}</span></li>`).join('\n')}
-                        </ul>
-                        <div class="course-ctas">
-                            <a class="btn btn-outline course-cta" href="#reserve" data-course="${esc(c.name)}">Reserve a seat ${icon('arrow')}</a>
-                            <a class="course-more" href="${esc(c.id)}.html${c.syllabus ? '#syllabus' : ''}">${c.syllabus ? 'Full syllabus' : 'Course details' + (courseProjects(c).length ? ' & projects' : '')} ${icon('arrow')}</a>
-                        </div>
-                    </article>`).join('\n')}
-                </div>
-            </div>
-        </section>
 ${studentSection(T.students, '../', T, 'Made by my <em>trainees</em>.')}
         <section class="section training-reserve" id="reserve">
             <div class="container reserve-grid">
@@ -1252,7 +1224,6 @@ function calculatorsPage() {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Free tools</span>
                 </nav>
-                <p class="page-kicker">Free tools</p>
                 <h1 class="page-title">Handy calculators for makers and designers.</h1>
                 <p class="page-lede">Quick answers for sheet-metal parts, print files and engineering units. Free, no sign-up, and everything runs in your browser.</p>
                 <nav class="tool-nav" aria-label="Tools">
@@ -2072,7 +2043,6 @@ function trackPage() {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Track your project</span>
                 </nav>
-                <p class="page-kicker">Clients</p>
                 <h1 class="page-title">Track your project.</h1>
                 <p class="page-lede">Enter the project reference I sent you to see where your project is, what's next and anything that's due.</p>
             </div>
@@ -2138,7 +2108,6 @@ function startPage() {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Start here</span>
                 </nav>
-                <p class="page-kicker">Start here</p>
                 <h1 class="page-title">What brings you here today?</h1>
                 <p class="page-lede">Pick the path that fits. Each one takes you straight to what you need.</p>
             </div>
@@ -2171,7 +2140,6 @@ function payPage() {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Make a payment</span>
                 </nav>
-                <p class="page-kicker">Secure payment</p>
                 <h1 class="page-title">Make a payment.</h1>
                 <p class="page-lede">Pay a deposit, an instalment or your full balance, whenever suits you. Choose a suggested amount or type your own.</p>
             </div>
@@ -2198,7 +2166,6 @@ function accountPage() {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">My account</span>
                 </nav>
-                <p class="page-kicker">My account</p>
                 <h1 class="page-title">One account for <em>everything</em>.</h1>
                 <p class="page-lede">Projects, quotes, M-Pesa payments, files, training, your exam pass and Quote Pro, on any phone or computer. No password: you log in with a code sent to your email. Sent a project brief? Your account is already made with that email.</p>
             </div>
@@ -2228,7 +2195,6 @@ function verifyPage() {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../training/index.html">CAD training</a><span aria-hidden="true">/</span><span aria-current="page">Verify a certificate</span>
                 </nav>
-                <p class="page-kicker">Certificates</p>
                 <h1 class="page-title">Verify a certificate.</h1>
                 <p class="page-lede">Every Nexus CAD Studio training certificate carries a unique code. Enter it below to confirm the certificate is genuine.</p>
             </div>
@@ -2263,7 +2229,6 @@ function libraryPage() {
                 <nav class="crumbs" aria-label="Breadcrumb">
                     <a href="../index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Library</span>
                 </nav>
-                <p class="page-kicker">Library</p>
                 <h1 class="page-title">Flip through reports, guides and <em>profiles</em>.</h1>
                 <p class="page-lede">Read every document as a real book, right in your browser, with nothing to download first.</p>
             </div>

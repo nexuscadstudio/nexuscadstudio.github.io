@@ -1385,6 +1385,7 @@ window.I18N_SW = {
     "Length:": "Muda:",
     "Details": "Maelezo",
     "Syllabus": "Mtaala",
+    "Reserve": "Hifadhi",
     "Not sure?": "Huna uhakika?",
     "Tell me your goals": "Niambie malengo yako",
     "and I'll suggest the right course.": "nami nitakupendekezea kozi inayofaa.",

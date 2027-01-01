@@ -1,0 +1,209 @@
+/* =========================================================================
+   Inner pages (body.subpage): training, courses, blog, tools, projects,
+   account, CV. Same calm look as the homepage: white page, dark text, one
+   indigo accent, hairline borders. Loaded after css/style.css, screen only,
+   so printing and the CV PDF keep their own rules.
+   ========================================================================= */
+
+body.subpage {
+    --section: clamp(52px, 6.5vw, 88px); --radius: 8px; --radius-sm: 8px;
+    --shadow-sm: none; --shadow-md: none;
+}
+body.subpage [data-reveal] { opacity: 1; transform: none; transition: none; }
+body.subpage :is(.theme-teal, .theme-blue, .theme-violet, .theme-green, .theme-rose, .theme-sun, .theme-coral) { --cover: var(--navy-2); }
+
+/* ---------- Page header: plain, on white ---------- */
+body.subpage .page-hero {
+    background: var(--paper); color: var(--text); border-bottom: 1px solid var(--line);
+    padding: calc(var(--header-h) + clamp(28px, 3.5vw, 48px)) 0 clamp(32px, 4vw, 52px);
+}
+body.subpage .page-hero::before, body.subpage .page-hero::after { display: none; }
+body.subpage .page-title { font-size: clamp(2.1rem, 4vw, 3.2rem); line-height: 1.1; color: var(--heading); text-wrap: balance; }
+body.subpage .page-lede { color: var(--text-soft); }
+body.subpage .page-byline, body.subpage .cvt-truth, body.subpage .course-seats-hero, body.subpage .xl-stats { color: var(--text-soft); }
+body.subpage .course-seats-hero strong, body.subpage .xl-stats strong { color: var(--heading); }
+body.subpage .crumbs { font-family: var(--sans); font-size: 0.88rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+body.subpage .crumbs a:hover { color: var(--indigo); text-decoration: underline; text-underline-offset: 4px; }
+body.subpage .crumbs [aria-current] { color: var(--text); }
+body.subpage .crumbs + .page-title, body.subpage .page-kicker { margin-top: 22px; }
+body.subpage .page-kicker { font-family: var(--sans); font-size: 0.95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); }
+body.subpage .page-kicker + .page-title { margin-top: 8px; }
+body.subpage .page-hero :is(.btn-outline-light, .btn-glass, .btn-navy),
+body.subpage :is(.article-cta, .sw-final-cta, .sw-unlock) :is(.btn-outline-light, .btn-glass) {
+    background: var(--paper); color: var(--heading); border-color: var(--line-strong); -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.subpage .page-hero :is(.btn-outline-light, .btn-glass, .btn-navy):hover,
+body.subpage :is(.article-cta, .sw-final-cta, .sw-unlock) :is(.btn-outline-light, .btn-glass):hover { border-color: var(--heading); }
+body.subpage .btn:hover { transform: none; box-shadow: none; }
+body.subpage .nq-plan { min-height: 46px; border-radius: 10px; background: var(--cream); border-color: var(--line); color: var(--text); }
+body.subpage .nq-plan.is-pro { background: var(--cyan-soft); color: var(--cyan-text); border-color: transparent; }
+body.subpage .tool-nav { gap: 4px 24px; }
+body.subpage .tool-nav a { padding: 8px 0; background: none; border: 0; border-radius: 0; color: var(--indigo); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+body.subpage .tool-nav a:hover { text-decoration-thickness: 2px; }
+body.subpage .tool-nav svg, body.subpage .cvt-truth svg { color: var(--indigo); }
+body.subpage .tool-nav svg { display: none; }
+body.subpage .cv-photo { border: 0; border-radius: 8px; box-shadow: none; }
+body.subpage .cv-tagline { color: var(--muted); }
+
+/* ---------- Sections: one heading style, left aligned ---------- */
+body.subpage .section .kicker { display: none; }
+body.subpage .section-title, body.subpage .tool-title, body.subpage .sw-sec-head h2 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
+body.subpage .section-head { margin-bottom: clamp(24px, 3vw, 40px); }
+body.subpage .section-head.center, body.subpage .sw-sec-head { max-width: none; margin-left: 0; margin-right: 0; text-align: left; }
+body.subpage .section-lede, body.subpage .section-head.center .section-lede { margin: 10px 0 0; max-width: 60ch; }
+body.subpage :is(.compare-note, .dl-note, .dl-more) { text-align: left; }
+body.subpage .dl-grid { max-width: none; margin: 0; }
+body.subpage .downloads-band + .verify-band { padding-top: clamp(40px, 5vw, 64px); }
+body.subpage :is(.more-posts, .downloads-band, .lead-band) + .newsletter-band { background: var(--paper); padding-top: clamp(40px, 5vw, 64px); }
+
+/* ---------- Dark panels become light ones ---------- */
+body.subpage :is(.newsletter, .article-cta, .syl-get, .sw-final-cta, .sw-unlock, .lead-card) {
+    background: var(--cream); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: none;
+}
+body.subpage .tool-alt :is(.newsletter, .lead-card), body.subpage .ex-app .lead-card { background: var(--paper); }
+body.subpage :is(.newsletter, .article-cta, .syl-get, .sw-final-cta, .sw-unlock, .lead-card) :is(h2, h3) { color: var(--heading); }
+body.subpage :is(.newsletter-copy, .article-cta, .syl-get, .sw-final-cta, .sw-unlock, .lead-copy) p { color: var(--text-soft); }
+body.subpage .newsletter-form .form-error { color: #b3341c; }
+body.subpage .newsletter-done { color: #137a49; }
+body.subpage .newsletter-form .field input { background: var(--paper); color: var(--text); border-color: var(--line-strong); }
+body.subpage .syl-form input:is([type="text"], [type="email"]) { background: var(--paper); color: var(--text); border-color: var(--line-strong); border-radius: 10px; }
+body.subpage .syl-form input::placeholder { color: var(--muted); }
+body.subpage .syl-get :is(.form-error, .syl-done) { color: var(--heading); }
+body.subpage .lead-badge { padding: 0; background: none; color: var(--muted); font-weight: 500; letter-spacing: 0; font-size: 0.92rem; }
+body.subpage .lead-title { font-weight: 600; letter-spacing: -0.02em; }
+body.subpage .lead-title em { font-style: normal; color: inherit; }
+body.subpage .lead-points li { color: var(--text); }
+body.subpage .lead-points svg { background: none; color: var(--indigo); }
+body.subpage .lead-box { border: 1px solid var(--line); border-radius: var(--radius); }
+body.subpage .ex-app .lead-box { background: var(--cream); }
+body.subpage .lead-thumb { transform: none; box-shadow: none; border-radius: 2px; }
+body.subpage :is(.newsletter-icon, .syl-get-icon, .lead-badge svg) { display: none; }
+
+/* ---------- Decoration that said nothing: icon tiles, colour bars, letters ---------- */
+body.subpage :is(.tfm-icon, .dl-icon, .path-top, .xl-module-icon, .verify-cta-icon) { display: none; }
+body.subpage :is(.train-format, .dl-card) h3 { margin-top: 0; }
+body.subpage .path-card { padding-top: 24px; }
+body.subpage .path-card:hover { transform: none; box-shadow: none; }
+body.subpage .path-kicker { display: none; }
+body.subpage .path-help { border-radius: var(--radius); justify-content: flex-start; text-align: left; }
+body.subpage .xl-module-kicker, body.subpage .tf-label, body.subpage .sw-buy-kicker, body.subpage .pm-meta dt,
+body.subpage .syl-group h3, body.subpage .pager-link small, body.subpage .tool-out dt, body.subpage .nq-drawings figcaption {
+    font-family: var(--sans); font-size: 0.86rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted);
+}
+body.subpage .tool-out .is-main dt { color: rgba(255, 255, 255, 0.8); }
+
+/* ---------- Training ---------- */
+body.subpage .train-facts { gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+body.subpage .train-facts > div { padding: 20px 24px; background: none; border-radius: 0; border-left: 1px solid var(--line); }
+body.subpage .train-facts > div:first-child { padding-left: 0; border-left: 0; }
+body.subpage .train-facts strong, body.subpage .train-facts strong.tf-text { font-size: 1.2rem; }
+body.subpage .train-formats { gap: clamp(20px, 3vw, 40px); }
+body.subpage .train-format { padding: 18px 0 0; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; }
+body.subpage .compare-table thead th { background: var(--cream); color: var(--muted); font-size: 0.86rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+body.subpage .compare-table tbody tr:nth-child(even) { background: none; }
+body.subpage .compare-table tbody tr:hover { background: var(--cream); }
+body.subpage .syl-num { padding: 0; background: none; color: var(--muted); font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 0.82rem; }
+body.subpage .syl-list { gap: 0; border-top: 1px solid var(--line); }
+body.subpage .syl-session, body.subpage .syl-session[open] { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+body.subpage .syl-session summary { padding-left: 4px; padding-right: 8px; }
+body.subpage .syl-body { padding-left: 4px; }
+body.subpage .syl-group li::before { background: var(--line-strong); }
+body.subpage .syl-stats { gap: 8px 48px; display: flex; flex-wrap: wrap; }
+body.subpage .syl-stats li { padding: 0; border: 0; background: none; }
+body.subpage .syl-stats strong { font-size: 1.2rem; }
+body.subpage .course-level svg { color: var(--muted); }
+body.subpage .student-card blockquote { border-left-color: var(--line-strong); }
+body.subpage .faq-item, body.subpage .faq-item[open] { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; }
+body.subpage .faq-list { gap: 0; border-top: 1px solid var(--line); }
+body.subpage .faq-item summary, body.subpage .faq-body { padding-left: 0; padding-right: 0; }
+body.subpage .faq-item summary::after, body.subpage .faq-item[open] summary::after { background-color: transparent; box-shadow: none; }
+
+body.subpage .cmp-go { white-space: nowrap; }
+body.subpage .cmp-go a { display: inline-block; padding: 6px 0; margin-right: 16px; color: var(--indigo); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+body.subpage #courses { scroll-margin-top: calc(var(--header-h) + 32px); }
+
+/* ---------- Notes that link to another page ---------- */
+body.subpage .container:is(.newsletter, .verify-cta) { width: auto; max-width: calc(var(--container) - 2 * var(--gutter)); margin-left: auto; margin-right: auto; }
+@media (max-width: 1200px) { body.subpage .container:is(.newsletter, .verify-cta) { margin-left: var(--gutter); margin-right: var(--gutter); } }
+body.subpage .verify-cta { border-radius: var(--radius); background: var(--cream); border: 1px solid var(--line); box-shadow: none; }
+body.subpage .verify-cta .btn-navy { background: var(--paper); color: var(--heading); border-color: var(--line-strong); }
+body.subpage .verify-cta .btn-navy:hover { border-color: var(--heading); }
+
+/* ---------- Courses ---------- */
+body.subpage .pm-points svg { background: none; color: var(--indigo); }
+body.subpage .sw-buy-list svg { background: none; color: var(--indigo); }
+body.subpage .sw-gate-icon { display: none; }
+body.subpage .sw-ticks svg, body.subpage .sw-ticks.is-soft svg { background: none; color: var(--indigo); }
+body.subpage .sw-how li { padding-left: 32px; }
+body.subpage .sw-how li::before { top: 0.25em; width: auto; height: auto; background: none; color: var(--indigo); font: 600 1rem/1 var(--mono); }
+body.subpage .xl-hero, body.subpage .sw-sales-grid { max-width: var(--container); }
+body.subpage .xl-how-grid { gap: clamp(20px, 3vw, 36px); }
+body.subpage .xl-how-grid li { padding: 18px 0 0; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: none; }
+body.subpage .xl-how-n { width: auto; height: auto; display: block; background: none; color: var(--indigo); font: 600 0.95rem/1 var(--mono); }
+body.subpage .xl-modules .container, body.subpage .sw-curriculum .container { max-width: var(--container); }
+
+/* ---------- Blog and projects ---------- */
+body.subpage .post-card, body.subpage .post-card:hover { border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+body.subpage .post-card:hover h3, body.subpage .post-card:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+body.subpage .post-cover { aspect-ratio: 16 / 9; border-radius: 4px; background: var(--cream-2); color: var(--indigo); align-items: center; justify-content: center; }
+body.subpage .post-cover::after { display: none; }
+body.subpage .post-cover .pc-cover-icon { background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.subpage .post-cover .pc-cover-icon svg { width: 36px; height: 36px; }
+body.subpage .post-body { padding: 16px 0 0; }
+body.subpage .post-grid { gap: clamp(32px, 4vw, 52px) clamp(20px, 2.5vw, 36px); }
+body.subpage .article :is(figure img) { border-radius: 4px; }
+body.subpage .article th { background: var(--cream); color: var(--heading); border-bottom: 1px solid var(--line-strong); }
+body.subpage .article:not(.xl-article) tbody tr:nth-child(even) td { background: none; }
+body.subpage .article a:not(.btn) { color: var(--indigo); }
+body.subpage :is(.case-shot, .case-shot:first-child, .case-cover) { border-radius: 4px; }
+body.subpage .case-shot:hover img { transform: none; }
+body.subpage .story-card { padding: 18px 0 0; border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: none; box-shadow: none; }
+body.subpage :is(.pager-link:hover, .course-build:hover, .student-card:hover, .pdf-card:hover) { transform: none; box-shadow: none; }
+body.subpage .pager-link.all { border-radius: var(--radius); }
+
+body.subpage .story-step, body.subpage .story-card .story-step { display: block; width: auto; height: auto; background: none; color: var(--indigo); font: 600 0.95rem/1 var(--mono); }
+body.subpage .pm-meta { gap: 0 32px; }
+body.subpage .pm-meta > div { padding: 12px 0; border-radius: 0; background: none; border-top: 1px solid var(--line); }
+
+/* ---------- Tools ---------- */
+body.subpage :is(.nq-step, .cvt-n) { width: auto; height: auto; flex: none; border-radius: 0; background: none; color: var(--indigo); font: 600 1rem/1 var(--mono); }
+body.subpage :is(.nq-presets button, .k-presets button) { border-radius: 6px; }
+body.subpage :is(.tool-out div, .nq-flange, .nq-drawings figure, .units-out li, .nq-lock, .img-result) { border-radius: 8px; }
+body.subpage .nq-lock { background: var(--cyan-soft); }
+body.subpage .nq-lock svg { color: var(--cyan-text); }
+body.subpage .ex-card .ex-tag, body.subpage .ex-card.is-free .ex-tag { padding: 0; border: 0; background: none; color: var(--muted); font-size: 0.86rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+body.subpage :is(.ex-card, .nq-plan-card), body.subpage .nq-plan-card.is-pro, body.subpage .ex-card.ex-gen { border: 1px solid var(--line); }
+body.subpage .nq-plan-card.is-pro, body.subpage .ex-card.ex-gen { border-color: var(--indigo); }
+body.subpage .ex-card:not(.ex-gen) .btn-navy { background: var(--paper); color: var(--heading); border-color: var(--line-strong); }
+body.subpage .ex-card:not(.ex-gen) .btn-navy:hover { border-color: var(--heading); }
+body.subpage .ex-pass-card { border: 1px solid var(--indigo); }
+body.subpage .ex-pass-card li svg { color: var(--indigo); }
+body.subpage main > .section:first-child { padding-top: calc(var(--header-h) + clamp(32px, 5vw, 64px)); }
+body.subpage .tool-cta { justify-content: flex-start; text-align: left; }
+body.subpage .tool-cta .btn-navy { background: var(--paper); color: var(--heading); border-color: var(--line-strong); }
+
+/* ---------- Account, CV, CV tailor ---------- */
+body.subpage :is(.acct-avatar, .acct-initials) { background: var(--indigo); color: #fff; }
+[data-theme="dark"] body.subpage :is(.acct-avatar, .acct-initials) { background: #4a4fd1; }
+body.subpage :is(.acct-bar span, .track-bar span, .cvt-meter span) { background: var(--indigo); }
+body.subpage .acct-install-icon { border-radius: 8px; }
+body.subpage :is(.cv-block h2, .cv-card h2) { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none; color: var(--heading); border-bottom-width: 1px; }
+body.subpage .cv-card { padding: 0; background: none; }
+body.subpage .cv-side { gap: 32px; }
+body.subpage .cv-contact svg { color: var(--muted); }
+body.subpage .cvt-mycv { border-color: var(--line-strong); box-shadow: none; }
+body.subpage .cvt-mycv.is-empty { background: var(--paper); }
+body.subpage .cvt-ai { border-color: var(--line-strong); background: var(--paper); }
+body.subpage .cvt-ai .cvt-n { background: none; color: var(--indigo); }
+
+[data-theme="dark"] body.subpage .newsletter-form .form-error { color: #ff9a85; }
+[data-theme="dark"] body.subpage .newsletter-done { color: #6ee7a8; }
+
+@media (max-width: 960px) {
+    body.subpage .train-facts > div { padding-left: 0; border-left: 0; }
+    body.subpage .train-facts { gap: 0 24px; }
+}
+
+/* White on the brand green is hard to read at this size: a darker green */
+body.subpage .btn-green { background: #167a41; }
+body.subpage .btn-green:hover { background: #126536; }
