@@ -43,7 +43,8 @@
     <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="css/style.css?v=54">
+    <link rel="stylesheet" href="css/style.css?v=55">
+    <link rel="stylesheet" href="css/home.css?v=1">
     <script>
         document.documentElement.classList.add('js');
         (function () {
@@ -53,6 +54,16 @@
             document.documentElement.setAttribute('data-theme', t);
         })();
     </script>
+
+    <!-- MOVED:START (old links such as /#pricing go to the page that section is on now; list written by tools/build-pages.js) -->
+    <script>
+        window.SECTION_PAGES = {"instagram":"work.html","insta-grid":"work.html","pricing":"pricing.html","package-grid":"pricing.html","estimator":"pricing.html","est-cats":"pricing.html","est-complexity":"pricing.html","est-urgency":"pricing.html","process":"pricing.html","faq":"pricing.html","tools":"resources.html","webinar":"resources.html","countdown":"resources.html","webinar-recordings":"resources.html","recordings-grid":"resources.html","freebie":"resources.html","reports":"resources.html","pdf-grid":"resources.html","cad-tips":"resources.html","experience":"about.html","certifications":"about.html","badge-row":"about.html","certs-grid":"about.html"};
+        (function () {
+            var p = window.SECTION_PAGES[location.hash.slice(1)];
+            if (p) location.replace(p + location.search + location.hash);
+        })();
+    </script>
+    <!-- MOVED:END -->
 
     <!-- Google Search Console: paste your verification tag on the next line (see images/README.md) -->
 
@@ -208,13 +219,8 @@
         ]
     }
     </script>
-    <!-- FAQ-SCHEMA:START -->
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What services do you offer?","acceptedAnswer":{"@type":"Answer","text":"Two kinds of work through Nexus CAD Studio. Engineering design: 3D CAD modelling, 2D manufacturing drawings, FEA/CFD simulation, sheet metal and fabrication design, product renders and CAD training. Graphic design: posters, branding, certificates, social media graphics, print layouts and motion graphics."}},{"@type":"Question","name":"Which software do you work with?","acceptedAnswer":{"@type":"Answer","text":"For engineering: SolidWorks (including CSWA exam preparation), Autodesk Inventor, AutoCAD, Fusion 360, Revit and Abaqus. For graphics: Adobe Illustrator, Photoshop, InDesign and Premiere Pro. If you need files in a specific program, just tell me in the project brief."}},{"@type":"Question","name":"How do I start a project?","acceptedAnswer":{"@type":"Answer","text":"Fill in the project brief above. It takes about two minutes and covers everything I need to understand your project. You can also message me directly on WhatsApp."}},{"@type":"Question","name":"How much will my project cost?","acceptedAnswer":{"@type":"Answer","text":"Pricing depends on complexity, the files you need and how soon you need them. Once I have your brief, I'll send a clear quote before any work starts, so there are no surprises."}},{"@type":"Question","name":"How long does a project take?","acceptedAnswer":{"@type":"Answer","text":"It depends on the scope. A single poster is much quicker than a full assembly with simulation. We agree on a timeline together when I send your quote, and I'll keep you updated along the way."}},{"@type":"Question","name":"Can you work from my sketches, photos or existing files?","acceptedAnswer":{"@type":"Answer","text":"Yes. Hand sketches with dimensions, photos, physical samples or existing CAD files are all great starting points. The more detail you share, the faster and more accurate the result."}},{"@type":"Question","name":"What files will I receive?","acceptedAnswer":{"@type":"Answer","text":"Whatever suits your project. For engineering: native CAD files, STEP/IGES, STL for 3D printing, DWG/DXF and PDF drawings. For graphics: print-ready PDFs and high-resolution PNG/JPG, with source files available on request."}},{"@type":"Question","name":"Do you include revisions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Revisions are agreed as part of your quote, so we can refine the design until it's right for you."}},{"@type":"Question","name":"How do I pay?","acceptedAnswer":{"@type":"Answer","text":"Once you accept your quote, you pay the deposit shown on it to confirm your project, by M-Pesa to Buy Goods Till 8438334 (EDISON OCHIENG). Tap Pay a deposit for the till number and QR code. International clients can pay by card or bank transfer: just ask me on WhatsApp."}},{"@type":"Question","name":"Can I see your work in 3D before I hire you?","acceptedAnswer":{"@type":"Answer","text":"Yes. Projects with a 3D badge have interactive models you can rotate and zoom in your browser (use the 3D models filter in my work). On a phone, tap View in your room to place the model in your own space at its real size."}},{"@type":"Question","name":"Do you offer CAD training?","acceptedAnswer":{"@type":"Answer","text":"Yes. I teach AutoCAD, SolidWorks (including CSWA exam preparation), Inventor and Fusion 360, one-on-one, in small groups or for company teams, online or in person in Nairobi. See the training page to reserve a seat."}},{"@type":"Question","name":"Do you work with clients outside Nairobi?","acceptedAnswer":{"@type":"Answer","text":"Yes. I work with clients remotely: briefs, files and reviews are shared online, and training can be delivered online or in person in Nairobi."}},{"@type":"Question","name":"How do I join the free AutoCAD webinar?","acceptedAnswer":{"@type":"Answer","text":"Tap Reserve a seat, fill in the short form, and I'll send you the details for the next weekly session."}}]}
-    </script>
-    <!-- FAQ-SCHEMA:END -->
 </head>
-<body>
+<body class="nx">
 
     <!-- Icon sprite: referenced with <svg><use href="#i-name"/></svg> -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -264,33 +270,26 @@
             </a>
 
             <nav class="site-nav" id="site-nav" aria-label="Primary">
+                <a href="work.html">Work</a>
                 <a href="#services">Services</a>
-                <a href="#work">Work</a>
                 <a href="training/index.html">Training</a>
-                <a href="library/index.html">Library</a>
-                <a href="calculators/index.html">Free tools</a>
-                <a href="blog/index.html">CAD Tips</a>
-                <a href="#pricing">Pricing</a>
+                <a href="resources.html">Resources</a>
                 <button type="button" class="nav-search" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Search</button>
                 <a href="#brief" class="btn btn-sun nav-cta">Start a project</a>
+                <div class="lang-switch nav-lang" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
+                </div>
             </nav>
 
             <div class="header-tools">
                 <button type="button" class="search-btn" data-search-open aria-label="Search the site" aria-keyshortcuts="Control+K /">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                 </button>
-                <div class="lang-switch" role="group" aria-label="Language">
-                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
-                </div>
                 <button type="button" class="cart-btn" id="cart-btn" aria-label="Open your quote" aria-controls="cart">
                     <svg><use href="#i-cart"/></svg>
                     <span class="cart-count" id="cart-count" hidden>0</span>
-                </button>
-                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-                    <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-                    <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                 </button>
             </div>
 
@@ -307,721 +306,99 @@
             <div class="container nx-hero-grid">
                 <div class="nx-hero-copy">
                     <a class="announce" id="announce" href="#contact" hidden><span class="announce-icon" aria-hidden="true"><svg><use href="#i-award"/></svg></span><span class="announce-text"></span><svg class="announce-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                    <p class="pill" id="availability"><span class="dot"></span> <span class="pill-text">Taking on new CAD projects &amp; trainees</span></p>
-                    <h1 id="hero-title">Engineering precision, from <span class="accent">sketch</span> to shop floor.</h1>
-                    <p class="nx-lede">Nexus CAD Studio turns your ideas into <strong>manufacturing-ready 3D models, drawings and FEA simulations</strong>, and trains engineers in SolidWorks, AutoCAD, Inventor and Fusion 360. Based in Nairobi, working worldwide.</p>
+                    <h1 id="hero-title">CAD models and drawings, ready to manufacture.</h1>
+                    <p class="nx-lede">Send a sketch, a sample or an idea. Get back 3D models, drawings and simulation your workshop can build from.</p>
                     <div class="nx-cta">
-                        <a href="#brief" class="btn btn-sun btn-lg" data-track="hero-start-project">Start a project <svg><use href="#i-arrow"/></svg></a>
-                        <a href="#get-started" class="btn btn-outline btn-lg" data-track="hero-create-account"><svg><use href="#i-user"/></svg> Create free account</a>
+                        <a href="#brief" class="btn btn-sun btn-lg" data-track="hero-start-project">Start a project</a>
                     </div>
-                    <p class="nx-note"><svg aria-hidden="true"><use href="#i-check"/></svg> <span>Sending a brief sets up your account automatically. <a href="#get-started">How it works</a></span></p>
-                    <a class="hero-rating" id="hero-rating" href="#reviews" hidden>
-                        <span class="hr-stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
-                        <strong class="hr-score"></strong>
-                        <span class="hr-count"></span>
-                    </a>
+                    <p class="nx-avail" id="availability"><span class="dot"></span> <span class="pill-text">Taking on new CAD projects &amp; trainees</span></p>
                 </div>
 
-                <div class="nx-visual">
-                    <div class="nx-dim nx-dim-h" aria-hidden="true"><i></i><span>420.00</span><i></i></div>
-                    <div class="nx-dim nx-dim-v" aria-hidden="true"><i></i><span>297.00</span><i></i></div>
-                    <div class="nx-sheet">
-                        <div class="nx-sheet-inner">
-                            <div class="nx-sheet-img"><img src="images/engineering/bench-vise/bench-vise-01-800.jpg" alt="Exploded 3D CAD assembly of a parallel-guide bench vise" width="800" height="568" fetchpriority="high"></div>
-                            <div class="nx-zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-                            <div class="nx-title-block">
-                                <div><small>Title</small><b>Bench vise assembly</b></div>
-                                <div><small>Software</small><b>SolidWorks</b></div>
-                                <div><small>Scale</small><b>1:2</b></div>
-                                <div><small>Sheet</small><b>A3 · 1/4</b></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="nx-float nx-float-a"><span class="ico"><svg><use href="#i-award"/></svg></span><span><strong>Honorable Mention</strong>Autodesk Designathon 2025</span></div>
-                    <div class="nx-float nx-float-b"><span class="ico"><svg><use href="#i-doc"/></svg></span><span><strong>Manufacturing-ready</strong><span class="mono">STEP · DWG · PDF</span></span></div>
-                </div>
-            </div>
-            <div class="container">
-                <ul class="nx-stats">
-                    <li><strong><span data-count="100">100</span>+</strong><span>Professionals trained in CAD</span></li>
-                    <li><strong><span data-count="3">3</span>+ yrs</strong><span>Hands-on CAD &amp; fabrication</span></li>
-                    <li><strong>2025</strong><span>Autodesk Designathon honoree</span></li>
-                    <li><strong>Weekly</strong><span>Free AutoCAD webinars</span></li>
-                </ul>
+                <!-- The drawing sheet: every value in the title block is real -->
+                <a class="nx-sheet" href="projects/bench-vise.html">
+                    <span class="nx-sheet-inner">
+                        <img src="images/engineering/bench-vise/bench-vise-01.jpg" srcset="images/engineering/bench-vise/bench-vise-01-800.jpg 800w, images/engineering/bench-vise/bench-vise-01.jpg 1200w" sizes="(max-width: 900px) 92vw, 680px" alt="Exploded 3D CAD assembly of a parallel-guide bench vise" width="1200" height="848" fetchpriority="high">
+                        <span class="nx-title-block">
+                            <span><small>Title</small><b>Parallel-guide bench vise</b></span>
+                            <span><small>Software</small><b>SolidWorks</b></span>
+                            <span><small>Drawn by</small><b>Edison Ochieng</b></span>
+                        </span>
+                    </span>
+                </a>
             </div>
         </section>
 
-        <!-- ===================== TOOLS MARQUEE ===================== -->
-        <section class="marquee" aria-label="Software I use">
-            <div class="marquee-track">
-                <ul>
-                    <li>SolidWorks</li><li>AutoCAD Mechanical</li><li>Autodesk Inventor</li><li>Fusion 360</li><li>Revit</li><li>Abaqus</li><li>SolidWorks Simulation</li><li>DFM</li><li>CNC Machining</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Premiere Pro</li>
-                </ul>
-                <ul aria-hidden="true">
-                    <li>SolidWorks</li><li>AutoCAD Mechanical</li><li>Autodesk Inventor</li><li>Fusion 360</li><li>Revit</li><li>Abaqus</li><li>SolidWorks Simulation</li><li>DFM</li><li>CNC Machining</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Premiere Pro</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- ===================== ORGANISATIONS ===================== -->
-        <section class="orgs" aria-labelledby="orgs-title">
+        <!-- ===================== WORK: four projects (ids from js/projects.js); the rest are on work.html ===================== -->
+        <section class="section work" id="work" aria-labelledby="work-title">
             <div class="container">
-                <p class="orgs-title" id="orgs-title" data-reveal>Experience with</p>
-                <ul class="orgs-list" data-reveal style="--d: 80ms">
-                    <li><strong>KIRDI</strong><span>Industrial attachment</span></li>
-                    <li><strong>University of Nairobi</strong><span>BSc Mechanical Engineering</span></li>
-                    <li><strong>KnowledgePoint Ltd</strong><span>Autodesk Fusion design</span></li>
-                    <li><strong>Autodesk Designathon</strong><span>2025 Honorable Mention · 2026 entry</span></li>
-                    <li><strong>UNSA</strong><span>Academic committee</span></li>
-                </ul>
+                <header class="nx-head">
+                    <h2 class="section-title" id="work-title">Selected work</h2>
+                    <a class="nx-more" href="work.html">See all projects</a>
+                </header>
+                <div class="project-grid nx-projects" id="project-grid" data-only="designathon-hub,imara-coop-30,coffee-machine,kirdi-fabrication"></div>
             </div>
         </section>
 
         <!-- ===================== SERVICES ===================== -->
-        <!-- PATHS:START -->
-        <section class="section paths" id="paths" aria-labelledby="paths-title">
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker">Choose your path</p>
-                    <h2 class="section-title" id="paths-title">Where would you like to <em>start</em>?</h2>
-                    <p class="section-lede">Pick what you need and go straight there.</p>
-                </header>
-                <div class="path-grid">
-                    <article class="path-card theme-blue" id="path-hire">
-                        <div class="path-top"><span class="path-icon"><svg aria-hidden="true"><use href="#i-gear"/></svg></span><span class="path-letter" aria-hidden="true">A</span></div>
-                        <p class="path-kicker">For clients</p>
-                        <h3 class="path-title">Hire me for CAD &amp; FEA</h3>
-                        <p class="path-text">3D models, manufacturing drawings and FEA simulation for your product, machine or fabrication job.</p>
-                        <ul class="path-links">
-                            <li><a href="index.html#services">Services <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="index.html#estimator">Instant cost estimate <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="index.html#pricing">Packages &amp; prices <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="index.html#work">Past projects <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                        </ul>
-                        <a class="btn btn-sun btn-block" href="index.html#brief" data-track="path-hire">Send a project brief <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                    </article>
-                    <article class="path-card theme-teal" id="path-train">
-                        <div class="path-top"><span class="path-icon"><svg aria-hidden="true"><use href="#i-cap"/></svg></span><span class="path-letter" aria-hidden="true">B</span></div>
-                        <p class="path-kicker">For learners</p>
-                        <h3 class="path-title">Join CAD training</h3>
-                        <p class="path-text">SolidWorks, AutoCAD, Inventor, Fusion 360 and more: one-on-one, in small groups or for teams, online or in Nairobi.</p>
-                        <ul class="path-links">
-                            <li><a href="training/index.html#compare">Compare the courses <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="training/index.html#courses">Next classes &amp; seats <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="training/solidworks.html#syllabus">Full syllabus (free PDF) <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="training/index.html#downloads">Free cheat sheets <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                        </ul>
-                        <a class="btn btn-sun btn-block" href="training/index.html#reserve" data-track="path-train">Reserve a seat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                    </article>
-                    <article class="path-card theme-violet" id="path-exam">
-                        <div class="path-top"><span class="path-icon"><svg aria-hidden="true"><use href="#i-award"/></svg></span><span class="path-letter" aria-hidden="true">C</span></div>
-                        <p class="path-kicker">For certification</p>
-                        <h3 class="path-title">Pass your SolidWorks exam</h3>
-                        <p class="path-text">Timed CSWA and CSWP-style practice: parts to model, centre of mass, and an exam generator that never runs out.</p>
-                        <ul class="path-links">
-                            <li><a href="exams/index.html#ex-demo-card">Free CSWP-style demo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="exams/index.html#ex-gen-card">Exam generator <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="exams/index.html#cswp-sheet">Free CSWP cheat sheet <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                            <li><a href="training/solidworks.html">SolidWorks course <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-                        </ul>
-                        <a class="btn btn-sun btn-block" href="exams/index.html" data-track="path-exam">Try a free practice test <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                    </article>
-                </div>
-            </div>
-        </section>
-        <!-- PATHS:END -->
-
         <section class="section services" id="services" aria-labelledby="services-title">
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker" data-reveal>What I do</p>
-                    <h2 class="section-title" id="services-title" data-reveal style="--d: 80ms">Two crafts, <em>one standard</em> of quality.</h2>
-                    <p class="section-lede" data-reveal style="--d: 140ms">Through Nexus CAD Studio I take projects from idea to drawing, prototype and polished presentation.</p>
-                </header>
-
-                <div class="pillars">
-                    <article class="pillar pillar-eng" data-reveal>
-                        <div class="pillar-head">
-                            <span class="pillar-icon"><svg><use href="#i-gear"/></svg></span>
-                            <div>
-                                <p class="pillar-kicker">Engineering</p>
-                                <h3>Engineering Design</h3>
-                            </div>
-                        </div>
-                        <ul class="service-list">
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-cube"/></svg></span>
-                                <div><h4>3D CAD Modeling</h4><p>Parts, assemblies and manufacturing drawings in SolidWorks, Inventor, AutoCAD, Fusion 360 and Revit.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-chart"/></svg></span>
-                                <div><h4>FEA / CFD Simulation</h4><p>Structural and thermal analysis to validate designs before they are built.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-gear"/></svg></span>
-                                <div><h4>Prototyping &amp; Fabrication</h4><p>Sheet metal, CNC laser cutting and bending, welding and machining know-how.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-cap"/></svg></span>
-                                <div><h4>CAD Training</h4><p>Hands-on courses and a free weekly AutoCAD webinar. 100+ professionals trained so far.</p></div>
-                            </li>
-                        </ul>
-                        <div class="pillar-links">
-                            <a href="#brief" class="pillar-link" data-brief="Engineering Design">Start an engineering project <svg><use href="#i-arrow"/></svg></a>
-                            <a href="calculators/index.html#bend" class="pillar-link pillar-colour"><svg><use href="#i-gear"/></svg> Bend allowance calculator</a>
-                        </div>
-                    </article>
-
-                    <article class="pillar pillar-gfx" data-reveal style="--d: 120ms">
-                        <div class="pillar-head">
-                            <span class="pillar-icon"><svg><use href="#i-pen"/></svg></span>
-                            <div>
-                                <p class="pillar-kicker">Creative</p>
-                                <h3>Graphic Design</h3>
-                            </div>
-                        </div>
-                        <ul class="service-list">
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-brush"/></svg></span>
-                                <div><h4>Posters &amp; Campaigns</h4><p>Event posters, certificates and awareness campaigns that get noticed.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-layout"/></svg></span>
-                                <div><h4>Brand &amp; Print Layout</h4><p>Logos, brochures, magazines and company profiles in Illustrator and InDesign.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-play"/></svg></span>
-                                <div><h4>Motion Graphics &amp; Video</h4><p>Short videos and product animations edited in Premiere Pro.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-image"/></svg></span>
-                                <div><h4>Product Renders</h4><p>Clean, realistic renders that present engineering work beautifully.</p></div>
-                            </li>
-                        </ul>
-                        <div class="pillar-links">
-                            <a href="#brief" class="pillar-link" data-brief="Graphic Design">Start a design project <svg><use href="#i-arrow"/></svg></a>
-                            <button type="button" class="pillar-link pillar-colour" data-colour-open><span class="cf-dot" aria-hidden="true"></span> Try the colour picker</button>
-                            <a href="calculators/index.html#print" class="pillar-link pillar-colour"><svg><use href="#i-image"/></svg> Print size &amp; DPI calculator</a>
-                        </div>
-                    </article>
+            <div class="container nx-split">
+                <div>
+                    <h2 class="section-title" id="services-title">Services</h2>
+                    <p class="section-lede">You get a clear scope, price and timeline before any work starts.</p>
+                    <a class="nx-more" href="pricing.html">See prices and get an estimate</a>
                 </div>
+                <ul class="nx-links nx-services">
+                    <li><a href="#brief" data-brief="Engineering Design"><strong>3D CAD Modeling</strong><span>Parts, assemblies and manufacturing drawings in SolidWorks, Inventor, AutoCAD, Fusion 360 and Revit.</span></a></li>
+                    <li><a href="#brief" data-brief="Engineering Design"><strong>FEA / CFD Simulation</strong><span>Structural and thermal analysis to validate designs before they are built.</span></a></li>
+                    <li><a href="#brief" data-brief="Engineering Design"><strong>Prototyping &amp; Fabrication</strong><span>Sheet metal, CNC laser cutting and bending, welding and machining know-how.</span></a></li>
+                    <li><a href="#brief" data-brief="Graphic Design"><strong>Graphic Design</strong><span>Posters, branding, certificates, social media, print or motion graphics.</span></a></li>
+                </ul>
+            </div>
+        </section>
 
-                <!-- Digital Platforms & Tools -->
-                <div class="platforms" aria-labelledby="platforms-title">
-                    <p class="kicker platforms-kicker" id="platforms-title" data-reveal>Digital Platforms &amp; Tools</p>
-                    <article class="pillar pillar-platform" data-reveal style="--d: 80ms">
-                        <div class="platform-intro">
-                            <div class="pillar-head">
-                                <span class="pillar-icon"><svg><use href="#i-calendar"/></svg></span>
-                                <div>
-                                    <p class="pillar-kicker">Live platform</p>
-                                    <h3>GatePass: Event Ticketing &amp; M-Pesa Check-In</h3>
-                                </div>
-                            </div>
-                            <p class="platform-lede">Sell tickets for dinners, concerts, conferences and church events. Buyers pay by M-Pesa on their phone, get their QR pass by email straight away, and your door team scans them in with any phone.</p>
-                            <a class="btn btn-sun platform-cta" href="https://gatepass.edisonochieng24.workers.dev" target="_blank" rel="noopener" data-track="gatepass-open">Open GatePass <svg><use href="#i-arrow"/></svg></a>
-                            <p class="platform-note">Free for organisers to set up. Opens in a new tab.</p>
-                        </div>
-                        <ul class="service-list platform-list">
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-wallet"/></svg></span>
-                                <div><h4>M-Pesa STK Push sales</h4><p>The M-Pesa prompt pops up on the buyer's phone. Tickets are issued the moment the payment clears.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-mail"/></svg></span>
-                                <div><h4>Instant QR pass emails</h4><p>Every ticket arrives by email with its own QR code, ready to save, print or forward.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-chart"/></svg></span>
-                                <div><h4>Organiser payout dashboard</h4><p>Live sales, attendee lists, net earnings after fees and every payout received.</p></div>
-                            </li>
-                            <li>
-                                <span class="s-icon"><svg><use href="#i-check"/></svg></span>
-                                <div><h4>Mobile gate scanning</h4><p>Door staff scan with any phone and a PIN. Each ticket gets in once, even with several gates.</p></div>
-                            </li>
-                        </ul>
-                    </article>
+        <!-- ===================== TRAINING ===================== -->
+        <section class="section nx-training" id="training" aria-labelledby="training-title">
+            <div class="container nx-training-grid">
+                <figure>
+                    <img src="images/engineering/bench-vise/bench-vise-02.jpg" srcset="images/engineering/bench-vise/bench-vise-02-800.jpg 800w, images/engineering/bench-vise/bench-vise-02.jpg 1200w" sizes="(max-width: 900px) 92vw, 560px" alt="Assembled bench vise, seen from above" width="1200" height="848" loading="lazy">
+                    <figcaption>SolidWorks trainees design this vise part by part.</figcaption>
+                </figure>
+                <div>
+                    <h2 class="section-title" id="training-title">Learn CAD with a practising engineer.</h2>
+                    <p class="section-lede">Practical, project-based training in AutoCAD, SolidWorks, Autodesk Inventor and Fusion 360. Over 100 people trained so far.</p>
+                    <a class="btn btn-outline btn-lg" href="training/index.html">See the courses</a>
+                    <p class="nx-also"><a href="resources.html#webinar">Free weekly AutoCAD webinar</a><a href="exams/index.html">SolidWorks exam practice</a></p>
                 </div>
             </div>
         </section>
 
-        <!-- ===================== ACCOUNTS: two ways in ===================== -->
-        <section class="section nx-ways" id="get-started" aria-labelledby="ways-title">
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker">Get started</p>
-                    <h2 class="section-title" id="ways-title">Two ways in. <em>One account</em> for everything.</h2>
-                    <p class="section-lede">Use one email address for your projects, payments, training and tools. There's no password to remember: we email you a 6-digit code.</p>
-                </header>
-                <div class="nx-ways-wrap">
-                    <div class="nx-ways-grid">
-                        <div class="nx-way">
-                            <span class="nx-step"><b>1</b> Create an account</span>
-                            <h3>Set up your account first</h3>
-                            <p>Ideal if you want to explore the tools, join training or keep everything in one place before you hire.</p>
-                            <form class="nx-mini" action="account/index.html" method="get" data-track="home-create-account">
-                                <label for="nx-email">Email address</label>
-                                <div class="nx-mini-row">
-                                    <input id="nx-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
-                                    <button class="btn btn-sun" type="submit">Email me a code</button>
-                                </div>
-                                <small>The code works for 10 minutes. New here? Your account is created when you enter it.</small>
-                            </form>
-                        </div>
-                        <div class="nx-way">
-                            <span class="nx-step"><b>2</b> Start a project</span>
-                            <h3>Send a brief, get an account</h3>
-                            <p>Skip the sign-up. Your account is set up automatically with the email on your brief.</p>
-                            <ol class="nx-brief-steps">
-                                <li><span class="n">01</span><span><strong>Describe the job</strong>: type, files, deadline</span><span class="nx-tag">2 min</span></li>
-                                <li><span class="n">02</span><span><strong>Get your reference</strong> and a clear quote</span><span class="nx-tag">NX-4F2K9Q</span></li>
-                                <li><span class="n">03</span><span><strong>Sign in with the same email</strong> to track it</span><span class="nx-tag nx-tag-cyan">Account ready</span></li>
-                            </ol>
-                            <a class="btn btn-sun" href="#brief">Start a project brief <svg><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </div>
-                    <span class="nx-or" aria-hidden="true">OR</span>
-                </div>
-                <div class="nx-included">
-                    <div>
-                        <h3>Your account includes</h3>
-                        <p>One sign-in, on any phone or computer.</p>
-                        <p class="nx-secure"><svg aria-hidden="true"><use href="#i-lock"/></svg> You're signed out automatically after 3 hours without activity.</p>
-                    </div>
-                    <ul>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Projects, quotes &amp; progress</li>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg> M-Pesa payments &amp; receipts</li>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Final files, unlocked on payment</li>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Training &amp; certificates</li>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Exam pass &amp; scores</li>
-                        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Quote Pro &amp; saved CVs</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== PROCESS ===================== -->
-        <section class="section process" id="process" aria-labelledby="process-title">
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker" data-reveal>How I work</p>
-                    <h2 class="section-title" id="process-title" data-reveal style="--d: 80ms">From idea to <em>finished files</em>.</h2>
-                    <p class="section-lede" data-reveal style="--d: 140ms">A simple, transparent process, so you always know what happens next.</p>
-                </header>
-                <ol class="process-steps">
-                    <li class="p-step" data-reveal>
-                        <span class="p-num bg-sun">01</span>
-                        <span class="p-icon"><svg><use href="#i-doc"/></svg></span>
-                        <h3>Share your brief</h3>
-                        <p>Fill in the project form or message me on WhatsApp with what you need.</p>
-                    </li>
-                    <li class="p-step" data-reveal style="--d: 100ms">
-                        <span class="p-num bg-coral">02</span>
-                        <span class="p-icon"><svg><use href="#i-chart"/></svg></span>
-                        <h3>Get a clear quote</h3>
-                        <p>I review your needs and send the scope, price and timeline before any work starts.</p>
-                    </li>
-                    <li class="p-step" data-reveal style="--d: 200ms">
-                        <span class="p-num bg-violet">03</span>
-                        <span class="p-icon"><svg><use href="#i-pen"/></svg></span>
-                        <h3>Design &amp; refine</h3>
-                        <p>I keep you updated with progress and refine the work based on your feedback.</p>
-                    </li>
-                    <li class="p-step" data-reveal style="--d: 300ms">
-                        <span class="p-num bg-teal">04</span>
-                        <span class="p-icon"><svg><use href="#i-check"/></svg></span>
-                        <h3>Receive your files</h3>
-                        <p>Final files in the formats you need, ready to manufacture, print or share.</p>
-                    </li>
-                </ol>
-                <div class="process-cta" data-reveal>
-                    <a href="#brief" class="btn btn-sun btn-lg">Start with step 1 <svg><use href="#i-arrow"/></svg></a>
-                    <button type="button" class="btn btn-outline btn-lg" data-booking hidden><svg><use href="#i-calendar"/></svg> Book a free call</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== WORK ===================== -->
-        <section class="section work" id="work" aria-labelledby="work-title">
-            <div class="container">
-                <header class="section-head split">
-                    <div>
-                        <p class="kicker" data-reveal>Selected work</p>
-                        <h2 class="section-title" id="work-title" data-reveal style="--d: 80ms">Projects I'm <em>proud</em> of.</h2>
-                    </div>
-                    <div class="filters" role="group" aria-label="Filter projects" data-reveal style="--d: 140ms">
-                        <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-                        <button class="filter" data-filter="engineering" aria-pressed="false">Engineering</button>
-                        <button class="filter" data-filter="graphic" aria-pressed="false">Graphic Design</button>
-                        <button class="filter" data-filter="3d" aria-pressed="false"><svg aria-hidden="true"><use href="#i-cube"/></svg> 3D models</button>
-                    </div>
-                </header>
-
-                <!-- Cards are generated from js/projects.js -->
-                <div class="project-grid" id="project-grid"></div>
-            </div>
-        </section>
-
-        <!-- ===================== WEBINAR HUB (schedule + recordings in js/config.js) ===================== -->
-        <section class="webinar" id="webinar" aria-labelledby="webinar-title">
-            <div class="container">
-                <div class="webinar-top" data-reveal>
-                    <div class="webinar-copy">
-                        <p class="kicker kicker-dark">Free weekly webinar</p>
-                        <h2 id="webinar-title">Join my free weekly AutoCAD webinar</h2>
-                        <p>Master CAD workflows and productivity best practices, live, every week.</p>
-                        <div class="webinar-actions">
-                            <button class="btn btn-navy btn-lg" type="button" data-open-modal="webinar-modal">Reserve a seat <svg><use href="#i-arrow"/></svg></button>
-                            <a class="btn btn-ghost-navy btn-lg" href="#webinar-recordings" data-recordings-link hidden><svg><use href="#i-play"/></svg> Watch past sessions</a>
-                        </div>
-                    </div>
-                    <div class="countdown" id="countdown" hidden>
-                        <p class="countdown-label">Next session</p>
-                        <p class="countdown-when" id="countdown-when"></p>
-                        <div class="countdown-grid" role="timer" aria-live="off">
-                            <div><strong id="cd-days">0</strong><span>Days</span></div>
-                            <div><strong id="cd-hours">0</strong><span>Hours</span></div>
-                            <div><strong id="cd-mins">0</strong><span>Minutes</span></div>
-                            <div><strong id="cd-secs">0</strong><span>Seconds</span></div>
-                        </div>
-                        <p class="countdown-live" id="countdown-live" hidden>We're live now! Join the session.</p>
-                    </div>
-                </div>
-
-                <div class="recordings" id="webinar-recordings" hidden>
-                    <h3>Past sessions</h3>
-                    <div class="recordings-grid" id="recordings-grid"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== EXPERIENCE ===================== -->
-        <section class="section experience" id="experience" aria-labelledby="exp-title">
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker" data-reveal>Journey</p>
-                    <h2 class="section-title" id="exp-title" data-reveal style="--d: 80ms">Experience &amp; <em>education</em>.</h2>
-                    <div class="exp-cv">
-                        <a href="cv/index.html" class="btn btn-sun"><svg><use href="#i-users"/></svg> View online CV</a>
-                        <a href="pdfs/edison-ochieng-cv.pdf" class="btn btn-outline" data-needs-file download><svg><use href="#i-doc"/></svg> Download full CV</a>
-                        <a href="pdfs/edison-ochieng-portfolio.pdf" class="btn btn-outline" data-if-pdf hidden download><svg><use href="#i-image"/></svg> Portfolio (PDF)</a>
-                    </div>
-                    <a class="exp-recruit" href="https://edisonengineer.github.io/" target="_blank" rel="noopener" data-track="recruiter-portfolio">Recruiting? See my job-application portfolio <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                </header>
-
-                <div class="exp-grid">
-                    <ol class="timeline">
-                        <li class="t-item" data-reveal>
-                            <span class="t-dot bg-sun"></span>
-                            <p class="t-date">Dec 2024 &ndash; Present</p>
-                            <h3>Founder <span>&middot; Nexus CAD Studio</span></h3>
-                            <ul>
-                                <li>Founded a CAD and graphic design studio in Nairobi, Kenya.</li>
-                                <li>Delivering specialised services in Revit, Inventor Professional, Fusion 360, SolidWorks and AutoCAD.</li>
-                                <li>Built CAD training programmes that have upskilled over 100 professionals.</li>
-                            </ul>
-                        </li>
-                        <li class="t-item" data-reveal>
-                            <span class="t-dot bg-blue"></span>
-                            <p class="t-date">2025 &ndash; 2026</p>
-                            <h3>Leader, Workshop &amp; Exhibition Planning <span>&middot; WIESS 4.0</span></h3>
-                            <ul>
-                                <li>Led workshop and exhibition planning for the Women in Engineering Students Summit 4.0 at the University of Nairobi.</li>
-                        <li class="t-item" data-reveal>
-                            <span class="t-dot bg-teal"></span>
-                            <p class="t-date">Jun &ndash; Aug 2025</p>
-                            <h3>Industrial Attachment Trainee <span>&middot; KIRDI</span></h3>
-                            <ul>
-                                <li>Designed and fabricated jiko stove components from sheet metal, applying DFM principles and manufacturing tolerances.</li>
-                                <li>Contributed to the design and fabrication of a poultry de-feathering machine, from concept to final assembly.</li>
-                                <li>Created 3D models, assemblies and 2D technical drawings in SolidWorks, Inventor and Fusion 360.</li>
-                                <li>Operated CNC laser cutting and bending machines; arc and TIG welding, shaft milling and lathe work.</li>
-                            </ul>
-                        </li>
-                        <li class="t-item" data-reveal>
-                            <span class="t-dot bg-violet"></span>
-                            <p class="t-date">Jun &ndash; Jul 2025</p>
-                            <h3>Autodesk Fusion Design <span>&middot; KnowledgePoint Limited</span></h3>
-                            <ul>
-                                <li>Autodesk Designathon 2025, Honorable Mention: designed a solar-powered sustainable outdoor hub for a university campus.</li>
-                                <li>Validated the design through 3D modelling and structural simulation in Fusion 360.</li>
-                            </ul>
-                        </li>
-                            </ul>
-                        </li>
-                        <li class="t-item" data-reveal>
-                            <span class="t-dot bg-coral"></span>
-                            <p class="t-date">Apr &ndash; Nov 2024</p>
-                            <h3>Academic Secretary <span>&middot; UNSA</span></h3>
-                            <ul>
-                                <li>Secretary General of the UNSA academic committee, overseeing the academic environment and student academic affairs.</li>
-                            </ul>
-                        </li>
-                    </ol>
-
-                    <aside class="exp-side">
-                        <div class="side-card" data-reveal>
-                            <h3><span class="side-icon bg-blue"><svg><use href="#i-cap"/></svg></span> Education</h3>
-                            <div class="edu">
-                                <p class="t-date">2021 &ndash; 2026</p>
-                                <h4>BSc Mechanical Engineering</h4>
-                                <p>University of Nairobi</p>
-                                <ul class="chip-row edu-courses">
-                                    <li class="chip">Engineering Design</li>
-                                    <li class="chip">CAD/CAM</li>
-                                    <li class="chip">Manufacturing Processes</li>
-                                    <li class="chip">Strength of Materials</li>
-                                    <li class="chip">Thermodynamics</li>
-                                    <li class="chip">Fluid Mechanics</li>
-                                </ul>
-                                <p class="edu-note">Member, MESA &amp; ESA (2022 &ndash; 2026)</p>
-                            </div>
-                            <div class="edu">
-                                <p class="t-date">2017 &ndash; 2020</p>
-                                <h4>KCSE, Mean Grade A</h4>
-                                <p>Aoch Muga Secondary School, Homa Bay</p>
-                            </div>
-                        </div>
-
-                        <div class="side-card" data-reveal style="--d: 100ms">
-                            <h3><span class="side-icon bg-teal"><svg><use href="#i-globe"/></svg></span> Languages</h3>
-                            <div class="lang"><span>English</span><small>Full professional</small></div>
-                            <div class="lang"><span>French</span><small>Native / bilingual</small></div>
-                            <div class="lang"><span>Kiswahili</span><small>Fluent</small></div>
-                        </div>
-                    </aside>
-                </div>
-
-                <!-- Certificates (data in js/certificates.js) -->
-                <div class="certs" id="certifications" data-reveal>
-                    <h3 class="certs-title"><span class="side-icon bg-sun"><svg><use href="#i-award"/></svg></span> Certifications &amp; honours</h3>
-                    <div class="badge-row" id="badge-row" hidden></div>
-                    <div class="certs-grid" id="certs-grid"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== PRICING / PACKAGES ===================== -->
-        <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
-            <div class="container">
-                <header class="section-head split">
-                    <div>
-                        <p class="kicker" data-reveal>Packages</p>
-                        <h2 class="section-title" id="pricing-title" data-reveal style="--d: 80ms">Services &amp; <em>pricing</em>.</h2>
-                    </div>
-                    <div class="filters" role="group" aria-label="Filter packages" data-reveal style="--d: 140ms">
-                        <button class="filter is-active" data-pkg="all" aria-pressed="true">All</button>
-                        <button class="filter" data-pkg="engineering" aria-pressed="false">Engineering</button>
-                        <button class="filter" data-pkg="graphic" aria-pressed="false">Graphic</button>
-                        <button class="filter" data-pkg="training" aria-pressed="false">Training</button>
-                    </div>
-                    <div class="currency-switch" role="group" aria-label="Currency">
-                        <button type="button" data-currency="KES" aria-pressed="true">KES</button>
-                        <button type="button" data-currency="USD" aria-pressed="false">USD</button>
-                    </div>
-                </header>
-                <!-- Cards are generated from js/packages.js -->
-                <div class="package-grid" id="package-grid"></div>
-                <p class="pricing-note" data-reveal>Every project is different. Prices are a starting point and your final quote depends on scope and deadline.</p>
-                <p class="usd-note" data-usd-note hidden>Prices in US dollars are approximate and based on the current exchange rate. International clients can pay by card or bank transfer: ask me on WhatsApp.</p>
-                <div class="pricing-download" data-reveal>
-                    <a class="btn btn-green" href="pay/index.html" data-payment data-track="payment-opened" hidden><svg aria-hidden="true"><use href="#i-wallet"/></svg> Pay a deposit by M-Pesa</a>
-                    <a class="btn btn-outline" href="training/index.html"><svg aria-hidden="true"><use href="#i-cap"/></svg> CAD training courses</a>
-                    <a class="btn btn-outline" href="pdfs/nexus-cad-studio-rate-card.pdf" download data-if-pdf hidden><svg aria-hidden="true"><use href="#i-doc"/></svg> Download the rate card (PDF)</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== COST ESTIMATOR (rates in js/rates.js) ===================== -->
-        <section class="section estimator" id="estimator" aria-labelledby="est-title" hidden>
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker" data-reveal>Cost estimator</p>
-                    <h2 class="section-title" id="est-title" data-reveal style="--d: 80ms">Get an <em>instant</em> estimate.</h2>
-                    <p class="section-lede" data-reveal style="--d: 140ms">Pick what you need and see a starting price straight away. Add it to your quote when you're ready.</p>
-                    <div class="currency-switch" role="group" aria-label="Currency">
-                        <button type="button" data-currency="KES" aria-pressed="true">KES</button>
-                        <button type="button" data-currency="USD" aria-pressed="false">USD</button>
-                    </div>
-                </header>
-
-                <div class="est-wrap" data-reveal>
-                    <form class="est-form" id="est-form" onsubmit="return false">
-                        <div class="q">
-                            <p class="q-label">Type of work</p>
-                            <div class="opts" id="est-cats"></div>
-                        </div>
-                        <div class="field">
-                            <label for="est-service">Service</label>
-                            <select id="est-service"></select>
-                        </div>
-                        <div class="field">
-                            <label for="est-qty" id="est-qty-label">Quantity</label>
-                            <div class="stepper">
-                                <button type="button" class="stepper-btn" data-step="-1" aria-label="Decrease">−</button>
-                                <input id="est-qty" type="number" min="1" max="999" value="1" inputmode="numeric">
-                                <button type="button" class="stepper-btn" data-step="1" aria-label="Increase">+</button>
-                            </div>
-                        </div>
-                        <div class="q">
-                            <p class="q-label">Complexity</p>
-                            <div class="opts" id="est-complexity"></div>
-                        </div>
-                        <div class="q">
-                            <p class="q-label">Deadline</p>
-                            <div class="opts" id="est-urgency"></div>
-                        </div>
-                    </form>
-
-                    <aside class="est-result" aria-live="polite">
-                        <p class="est-label">Estimated cost</p>
-                        <p class="est-price" id="est-price">–</p>
-                        <dl class="est-breakdown" id="est-breakdown"></dl>
-                        <p class="est-note">This is an estimate only. Your final quote depends on the exact scope and files.</p>
-                        <div class="est-actions">
-                            <button type="button" class="btn btn-sun btn-block" id="est-add"><svg><use href="#i-cart"/></svg> Add to quote</button>
-                            <a href="#brief" class="btn btn-ghost-dark btn-block" id="est-brief">Request an exact quote <svg><use href="#i-arrow"/></svg></a>
-                        </div>
-                    </aside>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== REVIEWS ===================== -->
+        <!-- ===================== REVIEWS (js/reviews.js) + ABOUT ===================== -->
         <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
             <div class="container">
-                <header class="section-head center">
-                    <p class="kicker" data-reveal>Kind words</p>
-                    <h2 class="section-title" id="reviews-title" data-reveal style="--d: 80ms">What clients <em>say</em>.</h2>
-                    <p class="section-lede" data-reveal style="--d: 140ms">Feedback from clients, trainees and collaborators.</p>
+                <header class="nx-head">
+                    <h2 class="section-title" id="reviews-title">What clients say</h2>
+                    <button class="nx-more" id="open-review" type="button">Leave a review</button>
                 </header>
-
-                <!-- Reviews are generated from js/reviews.js -->
-                <div class="review-grid" id="review-grid"></div>
-
-                <div class="review-cta" data-reveal>
+                <div class="review-grid" id="review-grid" data-limit="3"></div>
+                <div class="nx-about">
+                    <img src="images/profile/edison-portrait.jpg" alt="Edison Ochieng" width="120" height="120" loading="lazy">
                     <div>
-                        <h3>Worked with me or joined a training?</h3>
-                        <p>I'd love to hear how it went. Your review helps others decide.</p>
-                    </div>
-                    <button class="btn btn-sun btn-lg" id="open-review" type="button"><svg><use href="#i-star"/></svg> Leave a review</button>
-                    <a class="btn btn-outline btn-lg" href="https://g.page/r/CXpn6IWY52T2EBI/review" target="_blank" rel="noopener"><svg><use href="#i-star"/></svg> Review on Google</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== FREE DOWNLOAD ===================== -->
-        <section class="freebie" id="freebie" aria-labelledby="freebie-title">
-            <div class="container freebie-inner" data-reveal>
-                <div class="freebie-art" aria-hidden="true">
-                    <img src="images/freebie/autocad-cheat-sheet-preview.jpg" alt="" width="600" height="849" loading="lazy">
-                </div>
-                <div class="freebie-copy">
-                    <p class="kicker kicker-light">Free download</p>
-                    <h2 id="freebie-title">AutoCAD Shortcuts <em>Cheat Sheet</em></h2>
-                    <p>The essential AutoCAD command aliases and keyboard shortcuts on one printable page. Work faster from day one.</p>
-                    <ul class="freebie-points">
-                        <li><svg><use href="#i-check"/></svg> 100+ command aliases &amp; shortcuts</li>
-                        <li><svg><use href="#i-check"/></svg> Drawing, editing, dimensions &amp; layers</li>
-                        <li><svg><use href="#i-check"/></svg> Printable A4 PDF</li>
-                    </ul>
-                    <button class="btn btn-sun btn-lg" type="button" data-open-modal="freebie-modal">Get the free cheat sheet <svg><use href="#i-arrow"/></svg></button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== LIBRARY (cards and flipbook from js/pdf-viewer.js) ===================== -->
-        <section class="section reports" id="reports" aria-labelledby="reports-title">
-            <div class="container">
-                <header class="section-head split">
-                    <div>
-                        <p class="kicker" data-reveal>Library</p>
-                        <h2 class="section-title" id="reports-title" data-reveal style="--d: 80ms">Flip through reports, guides &amp; <em>profiles</em>.</h2>
-                    </div>
-                    <p class="section-lede" data-reveal style="--d: 140ms">Read any document as a page-turning book: zoom in on drawings, go full screen, or share a link to a page. <a href="library/index.html">Open the library</a></p>
-                </header>
-                <div id="pdf-grid" data-limit="4"></div>
-            </div>
-        </section>
-
-        <!-- ===================== CAD TIPS (cards built by tools/build-pages.js) ===================== -->
-        <section class="section blog-home" id="cad-tips" aria-labelledby="tips-title">
-            <div class="container">
-                <header class="section-head split">
-                    <div>
-                        <p class="kicker">CAD Tips</p>
-                        <h2 class="section-title" id="tips-title">Learn something <em>new</em></h2>
-                    </div>
-                    <a class="btn btn-outline" href="blog/index.html">All articles <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-                </header>
-                <div class="post-grid">
-                    <!-- BLOG-CARDS:START -->
-                    <article class="post-card">
-                    <a href="blog/building-a-bench-vise-in-solidworks.html" class="post-link">
-                        <div class="post-cover has-photo" aria-hidden="true"><img src="images/engineering/bench-vise/bench-vise-02.jpg" alt="" loading="lazy" decoding="async"></div>
-                        <div class="post-body" data-no-i18n>
-                            <p class="post-meta"><time datetime="2026-11-20">20 November 2026</time> · 3 min read</p>
-                            <h3>Building a bench vise in SolidWorks: inside our end-of-course project</h3>
-                            <p>Why trainees finish the SolidWorks course by designing a working bench vise: lead screw, guide rods, serrated jaws, a sheet-metal base plate, a screw mate and a full drawing set.</p>
-                        </div>
-                    </a>
-                </article>
-                    <article class="post-card">
-                    <a href="blog/fea-or-cfd-which-simulation-does-your-design-need.html" class="post-link">
-                        <div class="post-cover has-photo" aria-hidden="true"><img src="images/engineering/designathon/designathon-hub-01.jpg" alt="" loading="lazy" decoding="async"></div>
-                        <div class="post-body" data-no-i18n>
-                            <p class="post-meta"><time datetime="2026-11-20">20 November 2026</time> · 3 min read</p>
-                            <h3>FEA or CFD? Which simulation does your design need?</h3>
-                            <p>A plain-language guide to finite element analysis and computational fluid dynamics: what each one answers, typical examples, what to prepare, and how to read the results.</p>
-                        </div>
-                    </a>
-                </article>
-                    <article class="post-card">
-                    <a href="blog/how-long-does-it-take-to-learn-cad.html" class="post-link">
-                        <div class="post-cover theme-violet" aria-hidden="true">
-                        <span class="pc-cover-icon"><svg aria-hidden="true"><use href="#i-cap"/></svg></span>
-                    </div>
-                        <div class="post-body" data-no-i18n>
-                            <p class="post-meta"><time datetime="2026-11-20">20 November 2026</time> · 3 min read</p>
-                            <h3>How long does it take to learn CAD? A realistic timeline</h3>
-                            <p>Real course hours for SolidWorks, Inventor, Fusion 360, Creo and Revit, how much practice you need on top, and what you can do after 2 weeks, 2 months and 6 months.</p>
-                        </div>
-                    </a>
-                </article>
-                    <!-- BLOG-CARDS:END -->
-                </div>
-                <div class="newsletter home-newsletter">
-                    <div class="newsletter-copy">
-                        <span class="newsletter-icon"><svg><use href="#i-mail"/></svg></span>
-                        <div>
-                            <h3>Get new CAD tips by email</h3>
-                            <p>Short, practical tips and webinar reminders. No spam, and you can unsubscribe any time.</p>
-                        </div>
-                    </div>
-                    <div class="newsletter-box">
-                        <form class="newsletter-form web3-form" data-subject="New CAD Tips subscriber" data-from="Portfolio: newsletter" data-track="newsletter-signup" novalidate>
-                            <input type="hidden" name="List" value="CAD Tips newsletter">
-                            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                            <div class="field"><label class="sr-only" for="nl-email-home">Email address</label><input id="nl-email-home" name="email" type="email" autocomplete="email" placeholder="Your email address" required></div>
-                            <button type="submit" class="btn btn-sun">Subscribe</button>
-                            <p class="form-error" role="alert" hidden></p>
-                        </form>
-                        <div class="form-done newsletter-done" hidden tabindex="-1"><svg><use href="#i-check"/></svg> <span>You're subscribed. Thank you!</span></div>
+                        <h3>Edison Ochieng</h3>
+                        <p>Mechanical engineering graduate of the University of Nairobi, with workshop experience at KIRDI and an Honorable Mention at the Autodesk Designathon 2025.</p>
+                        <a class="nx-more" href="about.html">Experience and certificates</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===================== PROJECT BRIEF (assessment) ===================== -->
         <section class="section brief" id="brief" aria-labelledby="brief-title">
             <div class="container">
-                <header class="section-head center">
-                    <p class="kicker" data-reveal>Start a project</p>
-                    <h2 class="section-title" id="brief-title" data-reveal style="--d: 80ms">Tell me about your <em>project</em>.</h2>
-                    <p class="section-lede" data-reveal style="--d: 140ms">Answer a few quick questions (about 2 minutes) so I understand exactly what you need. I'll come back with a tailored quote and timeline.</p>
+                <header class="section-head">
+                    <h2 class="section-title" id="brief-title">Start a project</h2>
+                    <p class="section-lede">Answer a few quick questions (about 2 minutes) so I understand exactly what you need. I'll come back with a tailored quote and timeline.</p>
                 </header>
 
-                <div class="wizard-wrap" data-reveal>
+                <div class="wizard-wrap">
                     <form class="wizard" id="brief-form" novalidate>
                         <!-- Spam trap: real visitors never see or tick this -->
                         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1406,182 +783,17 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- ===================== FAQ ===================== -->
-        <section class="section faq" id="faq" aria-labelledby="faq-title">
-            <div class="container faq-grid">
-                <div class="faq-intro">
-                    <p class="kicker" data-reveal>FAQ</p>
-                    <h2 class="section-title" id="faq-title" data-reveal style="--d: 80ms">Questions, <em>answered</em>.</h2>
-                    <p class="section-lede" data-reveal style="--d: 140ms">Can't find what you're looking for? Send me a message and I'll reply personally.</p>
-                    <div class="faq-actions" data-reveal style="--d: 200ms">
-                        <a class="btn btn-green" href="https://wa.me/254708639473?text=Hi%20Edison%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg> Ask on WhatsApp</a>
-                        <a class="btn btn-outline" href="#brief">Start a project</a>
-                        <button type="button" class="btn btn-outline" data-booking hidden><svg><use href="#i-calendar"/></svg> Book a call</button>
-                    </div>
-                </div>
-
-                <div class="faq-list" data-reveal style="--d: 120ms">
-                    <!-- FAQ:START -->
-                    <details class="faq-item" open>
-                        <summary>What services do you offer?</summary>
-                        <div class="faq-body"><p>Two kinds of work through Nexus CAD Studio. <strong>Engineering design:</strong> 3D CAD modelling, 2D manufacturing drawings, FEA/CFD simulation, sheet metal and fabrication design, product renders and CAD training. <strong>Graphic design:</strong> posters, branding, certificates, social media graphics, print layouts and motion graphics.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Which software do you work with?</summary>
-                        <div class="faq-body"><p>For engineering: SolidWorks (including CSWA exam preparation), Autodesk Inventor, AutoCAD, Fusion 360, Revit and Abaqus. For graphics: Adobe Illustrator, Photoshop, InDesign and Premiere Pro. If you need files in a specific program, just tell me in the project brief.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>How do I start a project?</summary>
-                        <div class="faq-body"><p>Fill in the <a href="#brief">project brief</a> above. It takes about two minutes and covers everything I need to understand your project. You can also message me directly on WhatsApp.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>How much will my project cost?</summary>
-                        <div class="faq-body"><p>Pricing depends on complexity, the files you need and how soon you need them. Once I have your brief, I&#39;ll send a clear quote before any work starts, so there are no surprises.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>How long does a project take?</summary>
-                        <div class="faq-body"><p>It depends on the scope. A single poster is much quicker than a full assembly with simulation. We agree on a timeline together when I send your quote, and I&#39;ll keep you updated along the way.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Can you work from my sketches, photos or existing files?</summary>
-                        <div class="faq-body"><p>Yes. Hand sketches with dimensions, photos, physical samples or existing CAD files are all great starting points. The more detail you share, the faster and more accurate the result.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>What files will I receive?</summary>
-                        <div class="faq-body"><p>Whatever suits your project. For engineering: native CAD files, STEP/IGES, STL for 3D printing, DWG/DXF and PDF drawings. For graphics: print-ready PDFs and high-resolution PNG/JPG, with source files available on request.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Do you include revisions?</summary>
-                        <div class="faq-body"><p>Yes. Revisions are agreed as part of your quote, so we can refine the design until it&#39;s right for you.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>How do I pay?</summary>
-                        <div class="faq-body"><p>Once you accept your quote, you pay the deposit shown on it to confirm your project, by M-Pesa to Buy Goods Till <strong>8438334</strong> (EDISON OCHIENG). Tap <a href="pay/index.html">Pay a deposit</a> for the till number and QR code. International clients can pay by card or bank transfer: just ask me on WhatsApp.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Can I see your work in 3D before I hire you?</summary>
-                        <div class="faq-body"><p>Yes. Projects with a 3D badge have interactive models you can rotate and zoom in your browser (use the <a href="#work">3D models</a> filter in my work). On a phone, tap <strong>View in your room</strong> to place the model in your own space at its real size.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Do you offer CAD training?</summary>
-                        <div class="faq-body"><p>Yes. I teach AutoCAD, SolidWorks (including CSWA exam preparation), Inventor and Fusion 360, one-on-one, in small groups or for company teams, online or in person in Nairobi. See the <a href="training/index.html">training page</a> to reserve a seat.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Do you work with clients outside Nairobi?</summary>
-                        <div class="faq-body"><p>Yes. I work with clients remotely: briefs, files and reviews are shared online, and training can be delivered online or in person in Nairobi.</p></div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>How do I join the free AutoCAD webinar?</summary>
-                        <div class="faq-body"><p>Tap <button type="button" class="inline-link" data-open-modal="webinar-modal">Reserve a seat</button>, fill in the short form, and I&#39;ll send you the details for the next weekly session.</p></div>
-                    </details>
-                    <!-- FAQ:END -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================== INSTAGRAM (feed URL in js/config.js) ===================== -->
-        <section class="section insta" id="instagram" aria-labelledby="insta-title">
-            <div class="container">
-                <header class="section-head split">
-                    <div>
-                        <p class="kicker" data-reveal>Instagram</p>
-                        <h2 class="section-title" id="insta-title" data-reveal style="--d: 80ms">Fresh from the <em>studio</em>.</h2>
-                    </div>
-                    <a class="btn btn-insta" href="https://www.instagram.com/e_d_i_s_o_n_engineer/" target="_blank" rel="noopener" data-reveal style="--d: 140ms"><svg><use href="#i-instagram"/></svg> @e_d_i_s_o_n_engineer</a>
-                </header>
-                <div class="insta-grid" id="insta-grid" data-reveal></div>
-            </div>
-        </section>
-
-        <!-- ===================== CONTACT ===================== -->
-        <section class="section contact" id="contact" aria-labelledby="contact-title">
-            <div class="contact-bg" aria-hidden="true">
-                <span class="blob blob-1"></span>
-                <span class="blob blob-3"></span>
-            </div>
-            <div class="container contact-grid">
-                <div class="contact-copy">
-                    <p class="kicker kicker-light" data-reveal>Let's talk</p>
-                    <h2 class="section-title light" id="contact-title" data-reveal style="--d: 80ms">Have a project in <em>mind?</em></h2>
-                    <p class="contact-lede" data-reveal style="--d: 140ms">Whether it's a CAD model, a prototype, a training session or a poster campaign, tell me about it and I'll get back to you quickly.</p>
-
-                    <ul class="contact-links" data-reveal style="--d: 200ms">
-                        <li>
-                            <a href="https://wa.me/254708639473" target="_blank" rel="noopener">
-                                <span class="c-icon bg-green"><svg><use href="#i-whatsapp"/></svg></span>
-                                <span><strong>WhatsApp</strong>Chat with me directly</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#contact" class="js-email" data-user="edisonochieng24" data-domain="gmail.com">
-                                <span class="c-icon bg-coral"><svg><use href="#i-mail"/></svg></span>
-                                <span><strong>Email</strong>Send me a message</span>
-                            </a>
-                        </li>
-                        <li data-payment hidden>
-                            <a href="pay/index.html" data-track="payment-opened">
-                                <span class="c-icon bg-green"><svg><use href="#i-wallet"/></svg></span>
-                                <span><strong>Pay by M-Pesa</strong>Buy Goods Till <b class="till-number" data-till-number></b></span>
-                            </a>
-                        </li>
-                        <li data-booking-item hidden>
-                            <a href="#contact" data-booking>
-                                <span class="c-icon bg-sun"><svg><use href="#i-calendar"/></svg></span>
-                                <span><strong>Book a call</strong>Pick a time that suits you</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.linkedin.com/in/edison-ochieng-870a37229/" target="_blank" rel="noopener">
-                                <span class="c-icon bg-blue"><svg><use href="#i-linkedin"/></svg></span>
-                                <span><strong>LinkedIn</strong>Connect professionally</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/e_d_i_s_o_n_engineer/" target="_blank" rel="noopener">
-                                <span class="c-icon bg-insta"><svg><use href="#i-instagram"/></svg></span>
-                                <span><strong>Instagram</strong>See my latest work</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://maps.app.goo.gl/zQxnkEdhVsguUnKh7" target="_blank" rel="noopener">
-                                <span class="c-icon bg-green"><svg><use href="#i-pin"/></svg></span>
-                                <span><strong>Google Maps</strong>Find Nexus CAD Studio on Google</span>
-                            </a>
-                        </li>
+                <div class="nx-contact" id="contact">
+                    <p>Prefer to talk first?</p>
+                    <ul>
+                        <li><a href="https://wa.me/254708639473" target="_blank" rel="noopener">WhatsApp</a></li>
+                        <li><a href="#contact" class="js-email" data-user="edisonochieng24" data-domain="gmail.com">Email</a></li>
+                        <li data-booking-item hidden><a href="#contact" data-booking>Book a call</a></li>
+                        <li><a href="https://www.linkedin.com/in/edison-ochieng-870a37229/" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li data-payment hidden><a href="pay/index.html" data-track="payment-opened">Pay by M-Pesa</a></li>
                     </ul>
                 </div>
-
-                <form class="contact-form" id="contact-form" novalidate data-reveal style="--d: 160ms">
-                    <h3>Send a quick message</h3>
-                    <div class="field">
-                        <label for="cf-name">Your name</label>
-                        <input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="e.g. Jane Wanjiku">
-                    </div>
-                    <div class="field">
-                        <label for="cf-service">I'm interested in</label>
-                        <select id="cf-service" name="service">
-                            <option value="Engineering Design">Engineering Design</option>
-                            <option value="3D CAD Modeling">3D CAD Modeling</option>
-                            <option value="FEA / CFD Simulation">FEA / CFD Simulation</option>
-                            <option value="CAD Training">CAD Training</option>
-                            <option value="Graphic Design">Graphic Design</option>
-                            <option value="Motion Graphics &amp; Video">Motion Graphics &amp; Video</option>
-                            <option value="Something else">Something else</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="cf-message">Project details</label>
-                        <textarea id="cf-message" name="message" rows="4" required placeholder="Tell me a little about what you need..."></textarea>
-                    </div>
-                    <p class="form-error" id="form-error" role="alert" hidden>Please add your name and a short message.</p>
-                    <div class="form-actions">
-                        <button type="submit" class="btn btn-green" data-via="whatsapp"><svg><use href="#i-whatsapp"/></svg> Send via WhatsApp</button>
-                        <button type="submit" class="btn btn-outline-light" data-via="email"><svg><use href="#i-mail"/></svg> Send via Email</button>
-                    </div>
-                </form>
             </div>
         </section>
     </main>
@@ -1600,10 +812,10 @@
             <nav class="footer-col" aria-label="Hire">
                 <h2>Hire</h2>
                 <a href="#services">Services</a>
-                <a href="#work">Projects</a>
-                <a href="#pricing">Pricing</a>
+                <a href="work.html">Projects</a>
+                <a href="pricing.html">Pricing</a>
                 <a href="#brief">Start a project</a>
-                <a href="#faq">FAQ</a>
+                <a href="pricing.html#faq">FAQ</a>
             </nav>
             <nav class="footer-col" aria-label="Learn">
                 <h2>Learn</h2>
@@ -1630,7 +842,7 @@
                 <a href="track/index.html">Track a project</a>
                 <a href="pay/index.html">Make a payment</a>
                 <a href="pay/index.html" data-payment hidden>Pay a deposit</a>
-                <a href="cv/index.html">About Edison</a>
+                <a href="about.html">About Edison</a>
             </nav>
             <div class="footer-col footer-social">
                 <h2>Connect</h2>
@@ -1643,6 +855,15 @@
         <div class="container footer-bottom">
             <p>&copy; <span id="year">2026</span> Nexus CAD Studio &middot; Edison Ochieng</p>
             <div class="footer-bottom-links">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
+                </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+                    <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
                 <button type="button" class="install-btn" id="install-app" hidden><svg><use href="#i-cube"/></svg> Install the app</button>
                 <a href="#home">Back to top &uarr;</a>
             </div>
@@ -1780,7 +1001,7 @@
                     <h3>Your quote is empty</h3>
                     <p>Add packages or estimates and send them all in one request.</p>
                     <div class="done-actions">
-                        <a href="#pricing" class="btn btn-outline" data-cart-close>Browse packages</a>
+                        <a href="pricing.html" class="btn btn-outline" data-cart-close>Browse packages</a>
                     </div>
                 </div>
                 <p class="cart-total" id="cart-total" hidden></p>
@@ -1968,12 +1189,12 @@
     <script defer src="js/certificates.js?v=5"></script>
     <script defer src="js/sheet-data.js"></script>
     <script defer src="js/rates.js?v=2"></script>
-    <script defer src="js/i18n.js?v=6" data-fr="js/i18n-fr.js?v=41" data-sw="js/i18n-sw.js?v=38" data-fr-sheet="js/i18n-sheet-fr.js" data-sw-sheet="js/i18n-sheet-sw.js"></script>
-    <script defer src="js/main.js?v=12"></script>
+    <script defer src="js/i18n.js?v=6" data-fr="js/i18n-fr.js?v=42" data-sw="js/i18n-sw.js?v=39" data-fr-sheet="js/i18n-sheet-fr.js" data-sw-sheet="js/i18n-sheet-sw.js"></script>
+    <script defer src="js/main.js?v=13"></script>
     <script defer src="js/discount.js?v=1"></script>
-    <script defer src="js/forms.js?v=14"></script>
+    <script defer src="js/forms.js?v=15"></script>
     <script defer src="js/instagram-snapshot.js?v=1"></script>
-    <script defer src="js/shop.js?v=5"></script>
+    <script defer src="js/shop.js?v=6"></script>
     <script defer src="js/extras.js?v=15"></script>
     <script defer src="js/account.js?v=6" data-api="https://script.google.com/macros/s/AKfycbzhZ6fb-p7uUTFm7GCl3dvCEaiIM1p___NvuTYyAhejrTvfyUEGOq5fXxVbpROj9ok0/exec"></script>
     <script defer src="js/analytics.js?v=3"></script>

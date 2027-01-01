@@ -63,7 +63,7 @@
         menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     }
     menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-    window.addEventListener('resize', () => { if (window.innerWidth > 1280) setMenu(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 900) setMenu(false); });
 
     /* ---------- Smooth scrolling for in-page links ---------- */
     document.addEventListener('click', (e) => {
@@ -71,7 +71,12 @@
         if (!link) return;
         const id = link.getAttribute('href');
         const target = id.length > 1 && document.getElementById(id.slice(1));
-        if (!target) return;
+        if (!target) {
+            // A section that is on another page (links written by scripts or in the Google Sheet)
+            const page = (window.SECTION_PAGES || {})[id.slice(1)];
+            if (page) { e.preventDefault(); location.href = page + id; }
+            return;
+        }
         e.preventDefault();
         setMenu(false);
         if (link.dataset.service) presetService(link.dataset.service);
@@ -146,7 +151,10 @@
     }
 
     if (grid) {
-        grid.innerHTML = PROJECTS.map(cardHTML).join('');
+        // data-only="id,id" on the grid: show just those projects, in that order (the homepage)
+        const only = (grid.dataset.only || '').split(',').filter(Boolean);
+        const picked = only.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean);
+        grid.innerHTML = (only.length ? picked.concat(PROJECTS.filter((p) => !only.includes(p.id))).slice(0, only.length) : PROJECTS).map(cardHTML).join('');
         $$('.project-card img', grid).forEach((img) => {
             const card = img.closest('.project-card');
             const ok = () => card.classList.add('has-image');
@@ -228,7 +236,7 @@
                 '<ul class="package-list">' + (k.includes || []).map((t) => '<li>' + icon('check') + '<span>' + esc(t) + '</span></li>').join('') + '</ul>' +
                 '<div class="package-actions">' +
                     '<button type="button" class="btn btn-sun package-add" data-add-pkg="' + i + '">' + icon('cart') + ' Add to quote</button>' +
-                    '<a href="#brief" class="btn btn-outline package-cta" data-brief="' + esc(k.brief || 'Engineering Design') + '">Get a quote ' + icon('arrow') + '</a>' +
+                    '<a href="' + (document.getElementById('brief') ? '#brief' : 'index.html?brief=' + encodeURIComponent(k.brief || 'Engineering Design') + '#brief') + '" class="btn btn-outline package-cta" data-brief="' + esc(k.brief || 'Engineering Design') + '">Get a quote ' + icon('arrow') + '</a>' +
                 '</div>' +
             '</article>'
         ).join('');

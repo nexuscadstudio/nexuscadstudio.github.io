@@ -1,0 +1,198 @@
+<!-- {"title": "Pricing and instant estimate | Nexus CAD Studio", "description": "Starting prices for CAD modelling, drawings, simulation, graphic design and CAD training in KES and USD, with an instant cost estimate and answers to common questions.", "faq": true} -->
+        <section class="nx-page-head">
+            <div class="container">
+                <h1>Pricing</h1>
+                <p>Starting prices for each kind of work. You get a fixed quote with scope and timeline before anything begins.</p>
+            </div>
+        </section>
+        <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+            <div class="container">
+                <header class="section-head split">
+                    <div>
+                        <h2 class="section-title" id="pricing-title">Packages</h2>
+                    </div>
+                    <div class="filters" role="group" aria-label="Filter packages">
+                        <button class="filter is-active" data-pkg="all" aria-pressed="true">All</button>
+                        <button class="filter" data-pkg="engineering" aria-pressed="false">Engineering</button>
+                        <button class="filter" data-pkg="graphic" aria-pressed="false">Graphic</button>
+                        <button class="filter" data-pkg="training" aria-pressed="false">Training</button>
+                    </div>
+                    <div class="currency-switch" role="group" aria-label="Currency">
+                        <button type="button" data-currency="KES" aria-pressed="true">KES</button>
+                        <button type="button" data-currency="USD" aria-pressed="false">USD</button>
+                    </div>
+                </header>
+                <!-- Cards are generated from js/packages.js -->
+                <div class="package-grid" id="package-grid"></div>
+                <p class="pricing-note">Every project is different. Prices are a starting point and your final quote depends on scope and deadline.</p>
+                <p class="usd-note" data-usd-note hidden>Prices in US dollars are approximate and based on the current exchange rate. International clients can pay by card or bank transfer: ask me on WhatsApp.</p>
+                <div class="pricing-download">
+                    <a class="btn btn-green" href="pay/index.html" data-payment data-track="payment-opened" hidden><svg aria-hidden="true"><use href="#i-wallet"/></svg> Pay a deposit by M-Pesa</a>
+                    <a class="btn btn-outline" href="training/index.html"><svg aria-hidden="true"><use href="#i-cap"/></svg> CAD training courses</a>
+                    <a class="btn btn-outline" href="pdfs/nexus-cad-studio-rate-card.pdf" download data-if-pdf hidden><svg aria-hidden="true"><use href="#i-doc"/></svg> Download the rate card (PDF)</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section estimator" id="estimator" aria-labelledby="est-title" hidden>
+            <div class="container">
+                <header class="section-head center">
+                    <h2 class="section-title" id="est-title">Instant estimate</h2>
+                    <p class="section-lede">Pick what you need and see a starting price straight away. Add it to your quote when you're ready.</p>
+                    <div class="currency-switch" role="group" aria-label="Currency">
+                        <button type="button" data-currency="KES" aria-pressed="true">KES</button>
+                        <button type="button" data-currency="USD" aria-pressed="false">USD</button>
+                    </div>
+                </header>
+
+                <div class="est-wrap">
+                    <form class="est-form" id="est-form" onsubmit="return false">
+                        <div class="q">
+                            <p class="q-label">Type of work</p>
+                            <div class="opts" id="est-cats"></div>
+                        </div>
+                        <div class="field">
+                            <label for="est-service">Service</label>
+                            <select id="est-service"></select>
+                        </div>
+                        <div class="field">
+                            <label for="est-qty" id="est-qty-label">Quantity</label>
+                            <div class="stepper">
+                                <button type="button" class="stepper-btn" data-step="-1" aria-label="Decrease">−</button>
+                                <input id="est-qty" type="number" min="1" max="999" value="1" inputmode="numeric">
+                                <button type="button" class="stepper-btn" data-step="1" aria-label="Increase">+</button>
+                            </div>
+                        </div>
+                        <div class="q">
+                            <p class="q-label">Complexity</p>
+                            <div class="opts" id="est-complexity"></div>
+                        </div>
+                        <div class="q">
+                            <p class="q-label">Deadline</p>
+                            <div class="opts" id="est-urgency"></div>
+                        </div>
+                    </form>
+
+                    <aside class="est-result" aria-live="polite">
+                        <p class="est-label">Estimated cost</p>
+                        <p class="est-price" id="est-price">–</p>
+                        <dl class="est-breakdown" id="est-breakdown"></dl>
+                        <p class="est-note">This is an estimate only. Your final quote depends on the exact scope and files.</p>
+                        <div class="est-actions">
+                            <button type="button" class="btn btn-sun btn-block" id="est-add"><svg><use href="#i-cart"/></svg> Add to quote</button>
+                            <a href="#brief" class="btn btn-ghost-dark btn-block" id="est-brief">Request an exact quote <svg><use href="#i-arrow"/></svg></a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="section process" id="process" aria-labelledby="process-title">
+            <div class="container">
+                <header class="section-head center">
+                    <h2 class="section-title" id="process-title">How a project runs</h2>
+                    <p class="section-lede">A simple, transparent process, so you always know what happens next.</p>
+                </header>
+                <ol class="process-steps">
+                    <li class="p-step">
+                        <span class="p-num bg-sun">01</span>
+                        <span class="p-icon"><svg><use href="#i-doc"/></svg></span>
+                        <h3>Share your brief</h3>
+                        <p>Fill in the project form or message me on WhatsApp with what you need.</p>
+                    </li>
+                    <li class="p-step">
+                        <span class="p-num bg-coral">02</span>
+                        <span class="p-icon"><svg><use href="#i-chart"/></svg></span>
+                        <h3>Get a clear quote</h3>
+                        <p>I review your needs and send the scope, price and timeline before any work starts.</p>
+                    </li>
+                    <li class="p-step">
+                        <span class="p-num bg-violet">03</span>
+                        <span class="p-icon"><svg><use href="#i-pen"/></svg></span>
+                        <h3>Design &amp; refine</h3>
+                        <p>I keep you updated with progress and refine the work based on your feedback.</p>
+                    </li>
+                    <li class="p-step">
+                        <span class="p-num bg-teal">04</span>
+                        <span class="p-icon"><svg><use href="#i-check"/></svg></span>
+                        <h3>Receive your files</h3>
+                        <p>Final files in the formats you need, ready to manufacture, print or share.</p>
+                    </li>
+                </ol>
+                <div class="process-cta">
+                    <a href="#brief" class="btn btn-sun btn-lg">Start with step 1 <svg><use href="#i-arrow"/></svg></a>
+                    <button type="button" class="btn btn-outline btn-lg" data-booking hidden><svg><use href="#i-calendar"/></svg> Book a free call</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section faq" id="faq" aria-labelledby="faq-title">
+            <div class="container faq-grid">
+                <div class="faq-intro">
+                    <h2 class="section-title" id="faq-title">Common questions</h2>
+                    <p class="section-lede">Can't find what you're looking for? Send me a message and I'll reply personally.</p>
+                    <div class="faq-actions">
+                        <a class="btn btn-green" href="https://wa.me/254708639473?text=Hi%20Edison%2C%20I%20have%20a%20question." target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg> Ask on WhatsApp</a>
+                        <a class="btn btn-outline" href="#brief">Start a project</a>
+                        <button type="button" class="btn btn-outline" data-booking hidden><svg><use href="#i-calendar"/></svg> Book a call</button>
+                    </div>
+                </div>
+
+                <div class="faq-list">
+                    <!-- FAQ:START -->
+                    <details class="faq-item" open>
+                        <summary>What services do you offer?</summary>
+                        <div class="faq-body"><p>Two kinds of work through Nexus CAD Studio. <strong>Engineering design:</strong> 3D CAD modelling, 2D manufacturing drawings, FEA/CFD simulation, sheet metal and fabrication design, product renders and CAD training. <strong>Graphic design:</strong> posters, branding, certificates, social media graphics, print layouts and motion graphics.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Which software do you work with?</summary>
+                        <div class="faq-body"><p>For engineering: SolidWorks (including CSWA exam preparation), Autodesk Inventor, AutoCAD, Fusion 360, Revit and Abaqus. For graphics: Adobe Illustrator, Photoshop, InDesign and Premiere Pro. If you need files in a specific program, just tell me in the project brief.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I start a project?</summary>
+                        <div class="faq-body"><p>Fill in the <a href="#brief">project brief</a> above. It takes about two minutes and covers everything I need to understand your project. You can also message me directly on WhatsApp.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How much will my project cost?</summary>
+                        <div class="faq-body"><p>Pricing depends on complexity, the files you need and how soon you need them. Once I have your brief, I&#39;ll send a clear quote before any work starts, so there are no surprises.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How long does a project take?</summary>
+                        <div class="faq-body"><p>It depends on the scope. A single poster is much quicker than a full assembly with simulation. We agree on a timeline together when I send your quote, and I&#39;ll keep you updated along the way.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can you work from my sketches, photos or existing files?</summary>
+                        <div class="faq-body"><p>Yes. Hand sketches with dimensions, photos, physical samples or existing CAD files are all great starting points. The more detail you share, the faster and more accurate the result.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What files will I receive?</summary>
+                        <div class="faq-body"><p>Whatever suits your project. For engineering: native CAD files, STEP/IGES, STL for 3D printing, DWG/DXF and PDF drawings. For graphics: print-ready PDFs and high-resolution PNG/JPG, with source files available on request.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Do you include revisions?</summary>
+                        <div class="faq-body"><p>Yes. Revisions are agreed as part of your quote, so we can refine the design until it&#39;s right for you.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I pay?</summary>
+                        <div class="faq-body"><p>Once you accept your quote, you pay the deposit shown on it to confirm your project, by M-Pesa to Buy Goods Till <strong>8438334</strong> (EDISON OCHIENG). Tap <a href="pay/index.html">Pay a deposit</a> for the till number and QR code. International clients can pay by card or bank transfer: just ask me on WhatsApp.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I see your work in 3D before I hire you?</summary>
+                        <div class="faq-body"><p>Yes. Projects with a 3D badge have interactive models you can rotate and zoom in your browser (use the <a href="#work">3D models</a> filter in my work). On a phone, tap <strong>View in your room</strong> to place the model in your own space at its real size.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Do you offer CAD training?</summary>
+                        <div class="faq-body"><p>Yes. I teach AutoCAD, SolidWorks (including CSWA exam preparation), Inventor and Fusion 360, one-on-one, in small groups or for company teams, online or in person in Nairobi. See the <a href="training/index.html">training page</a> to reserve a seat.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Do you work with clients outside Nairobi?</summary>
+                        <div class="faq-body"><p>Yes. I work with clients remotely: briefs, files and reviews are shared online, and training can be delivered online or in person in Nairobi.</p></div>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I join the free AutoCAD webinar?</summary>
+                        <div class="faq-body"><p>Tap <button type="button" class="inline-link" data-open-modal="webinar-modal">Reserve a seat</button>, fill in the short form, and I&#39;ll send you the details for the next weekly session.</p></div>
+                    </details>
+                    <!-- FAQ:END -->
+                </div>
+            </div>
+        </section>

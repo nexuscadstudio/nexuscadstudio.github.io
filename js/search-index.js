@@ -11,7 +11,7 @@ window.SEARCH_INDEX = [
   "k": "page",
   "t": "How I work",
   "d": "From brief to delivery: the steps of a project.",
-  "u": "index.html#process",
+  "u": "pricing.html#process",
   "x": "process steps brief delivery revisions"
  },
  {
@@ -25,35 +25,35 @@ window.SEARCH_INDEX = [
   "k": "page",
   "t": "Free weekly webinar",
   "d": "Learn AutoCAD and CAD skills live, plus past session recordings.",
-  "u": "index.html#webinar",
+  "u": "resources.html#webinar",
   "x": "webinar training youtube recordings autocad class"
  },
  {
   "k": "page",
   "t": "Experience",
   "d": "Nexus CAD Studio, KIRDI, WIESS, KnowledgePoint and UNSA. Education at the University of Nairobi.",
-  "u": "index.html#experience",
+  "u": "about.html#experience",
   "x": "cv resume career education university nairobi kirdi internship attachment languages"
  },
  {
   "k": "page",
   "t": "Certifications & honours",
   "d": "CSWA, Autodesk Inventor, Designathon and more.",
-  "u": "index.html#certifications",
+  "u": "about.html#certifications",
   "x": "certificates cswa solidworks inventor autodesk designathon linkedin learning"
  },
  {
   "k": "page",
   "t": "Services & pricing",
   "d": "Packages and starting prices in KES.",
-  "u": "index.html#pricing",
+  "u": "pricing.html#pricing",
   "x": "prices cost packages rates kes rate card pdf"
  },
  {
   "k": "page",
   "t": "Cost estimator",
   "d": "Get an instant starting price for your project.",
-  "u": "index.html#estimator",
+  "u": "pricing.html#estimator",
   "x": "estimate calculator price quote cost"
  },
  {
@@ -67,14 +67,14 @@ window.SEARCH_INDEX = [
   "k": "page",
   "t": "Free AutoCAD cheat sheet",
   "d": "Download the AutoCAD shortcuts cheat sheet.",
-  "u": "index.html#freebie",
+  "u": "resources.html#freebie",
   "x": "download free autocad shortcuts cheat sheet pdf"
  },
  {
   "k": "page",
   "t": "Reports",
   "d": "Technical reports and documents to read online.",
-  "u": "index.html#reports",
+  "u": "resources.html#reports",
   "x": "pdf reports documents read cv"
  },
  {
@@ -88,14 +88,14 @@ window.SEARCH_INDEX = [
   "k": "page",
   "t": "FAQ",
   "d": "Answers to common questions.",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "questions help answers"
  },
  {
   "k": "page",
   "t": "Instagram",
   "d": "Latest posts from Instagram.",
-  "u": "index.html#instagram",
+  "u": "work.html#instagram",
   "x": "social media posts photos"
  },
  {
@@ -600,7 +600,7 @@ window.SEARCH_INDEX = [
   "t": "3D Part Model",
   "d": "A single part modelled from your sketch, dimensions or physical sample.",
   "p": "From KES 1,000",
-  "u": "index.html#pricing",
+  "u": "pricing.html",
   "x": "Parametric 3D model Native CAD file + STEP Clean product renders engineering"
  },
  {
@@ -608,7 +608,7 @@ window.SEARCH_INDEX = [
   "t": "Assembly & Drawings",
   "d": "Multi-part assemblies with manufacturing-ready drawings.",
   "p": "From KES 4,500",
-  "u": "index.html#pricing",
+  "u": "pricing.html",
   "x": "Full 3D assembly Dimensioned 2D drawings (PDF / DWG) Bill of materials Exploded views engineering"
  },
  {
@@ -616,7 +616,7 @@ window.SEARCH_INDEX = [
   "t": "Simulation Study",
   "d": "FEA or thermal analysis to validate a design before it is built.",
   "p": "From KES 4,500",
-  "u": "index.html#pricing",
+  "u": "pricing.html",
   "x": "Model preparation & meshing Loads & boundary conditions Result plots Short technical report engineering"
  },
  {
@@ -624,7 +624,7 @@ window.SEARCH_INDEX = [
   "t": "Social Media Pack",
   "d": "A set of on-brand posts and stories for your campaign or event.",
   "p": "From KES 3,500",
-  "u": "index.html#pricing",
+  "u": "pricing.html",
   "x": "Designs sized for your platforms PNG / JPG exports Editable source on request graphic"
  },
  {
@@ -632,7 +632,7 @@ window.SEARCH_INDEX = [
   "t": "Poster & Print",
   "d": "Posters, flyers, certificates and banners that stand out.",
   "p": "From KES 500",
-  "u": "index.html#pricing",
+  "u": "pricing.html",
   "x": "Price per design Print-ready PDF Digital version for sharing Printing from KES 1,000 per m² graphic"
  },
  {
@@ -640,7 +640,7 @@ window.SEARCH_INDEX = [
   "t": "Brand Identity",
   "d": "A logo and visual identity that makes your business recognisable.",
   "p": "From KES 7,500",
-  "u": "index.html#pricing",
+  "u": "pricing.html",
   "x": "Logo concepts Colour palette & fonts Logo files for print & web Mini brand guide graphic"
  },
  {
@@ -648,98 +648,98 @@ window.SEARCH_INDEX = [
   "t": "CAD Training",
   "d": "One-on-one or group training, online or in person in Nairobi.",
   "p": "From KES 4,500",
-  "u": "index.html#pricing",
+  "u": "pricing.html",
   "x": "AutoCAD, SolidWorks, Inventor or Fusion 360 Beginner to advanced Practical, project-based exercises Practice files to keep training"
  },
  {
   "k": "faq",
   "t": "What services do you offer?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Two kinds of work through Nexus CAD Studio. Engineering design: 3D CAD modelling, 2D manufacturing drawings, FEA/CFD simulation, sheet metal and fabrication design, product renders and CAD training. Graphic design: posters, branding, certificates, social media graphics, print layouts and motion graphics."
  },
  {
   "k": "faq",
   "t": "Which software do you work with?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "For engineering: SolidWorks (including CSWA exam preparation), Autodesk Inventor, AutoCAD, Fusion 360, Revit and Abaqus. For graphics: Adobe Illustrator, Photoshop, InDesign and Premiere Pro. If you need files in a specific program, just tell me in the project brief."
  },
  {
   "k": "faq",
   "t": "How do I start a project?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Fill in the project brief above. It takes about two minutes and covers everything I need to understand your project. You can also message me directly on WhatsApp."
  },
  {
   "k": "faq",
   "t": "How much will my project cost?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Pricing depends on complexity, the files you need and how soon you need them. Once I have your brief, I'll send a clear quote before any work starts, so there are no surprises."
  },
  {
   "k": "faq",
   "t": "How long does a project take?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "It depends on the scope. A single poster is much quicker than a full assembly with simulation. We agree on a timeline together when I send your quote, and I'll keep you updated along the way."
  },
  {
   "k": "faq",
   "t": "Can you work from my sketches, photos or existing files?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Yes. Hand sketches with dimensions, photos, physical samples or existing CAD files are all great starting points. The more detail you share, the faster and more accurate the result."
  },
  {
   "k": "faq",
   "t": "What files will I receive?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Whatever suits your project. For engineering: native CAD files, STEP/IGES, STL for 3D printing, DWG/DXF and PDF drawings. For graphics: print-ready PDFs and high-resolution PNG/JPG, with source files available on request."
  },
  {
   "k": "faq",
   "t": "Do you include revisions?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Yes. Revisions are agreed as part of your quote, so we can refine the design until it's right for you."
  },
  {
   "k": "faq",
   "t": "How do I pay?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Once you accept your quote, you pay the deposit shown on it to confirm your project, by M-Pesa to Buy Goods Till 8438334 (EDISON OCHIENG). Tap Pay a deposit for the till number and QR code. International clients can pay by card or bank transfer: just ask me on WhatsApp."
  },
  {
   "k": "faq",
   "t": "Can I see your work in 3D before I hire you?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Yes. Projects with a 3D badge have interactive models you can rotate and zoom in your browser (use the 3D models filter in my work). On a phone, tap View in your room to place the model in your own space at its real size."
  },
  {
   "k": "faq",
   "t": "Do you offer CAD training?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Yes. I teach AutoCAD, SolidWorks (including CSWA exam preparation), Inventor and Fusion 360, one-on-one, in small groups or for company teams, online or in person in Nairobi. See the training page to reserve a seat."
  },
  {
   "k": "faq",
   "t": "Do you work with clients outside Nairobi?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Yes. I work with clients remotely: briefs, files and reviews are shared online, and training can be delivered online or in person in Nairobi."
  },
  {
   "k": "faq",
   "t": "How do I join the free AutoCAD webinar?",
   "d": "",
-  "u": "index.html#faq",
+  "u": "pricing.html#faq",
   "x": "Tap Reserve a seat , fill in the short form, and I'll send you the details for the next weekly session."
  }
 ];

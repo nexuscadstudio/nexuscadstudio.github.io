@@ -392,7 +392,9 @@
                 '<div><dt>Quantity</dt><dd>' + r.n + '</dd></div>' +
                 (r.c.label ? '<div><dt>Complexity</dt><dd>' + esc(r.c.label) + '</dd></div>' : '') +
                 (r.u.label ? '<div><dt>Deadline</dt><dd>' + esc(r.u.label) + '</dd></div>' : '');
-            $('#est-brief').dataset.brief = state.cat === 'graphic' ? 'Graphic Design' : 'Engineering Design';
+            const briefType = state.cat === 'graphic' ? 'Graphic Design' : 'Engineering Design';
+            $('#est-brief').dataset.brief = briefType;
+            if (!document.getElementById('brief')) $('#est-brief').href = 'index.html?brief=' + encodeURIComponent(briefType) + '#brief';
         }
 
         estSection.addEventListener('change', (e) => {

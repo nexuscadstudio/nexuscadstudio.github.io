@@ -36,7 +36,7 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="preload" href="../fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../css/style.css?v=54">
+    <link rel="stylesheet" href="../css/style.css?v=55">
     <script>
         document.documentElement.classList.add('js');
         (function () {
@@ -125,29 +125,22 @@
             </a>
 
             <nav class="site-nav" id="site-nav" aria-label="Primary">
+                <a href="../work.html">Work</a>
                 <a href="../index.html#services">Services</a>
-                <a href="../index.html#work">Work</a>
                 <a href="../training/index.html" class="is-current" aria-current="page">Training</a>
-                <a href="../library/index.html">Library</a>
-                <a href="../calculators/index.html">Free tools</a>
-                <a href="../blog/index.html">CAD Tips</a>
-                <a href="../index.html#pricing">Pricing</a>
+                <a href="../resources.html">Resources</a>
                 <button type="button" class="nav-search" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Search</button>
                 <a href="../index.html#brief" class="btn btn-sun nav-cta">Start a project</a>
+                <div class="lang-switch nav-lang" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
+                </div>
             </nav>
 
             <div class="header-tools">
                 <button type="button" class="search-btn" data-search-open aria-label="Search the site" aria-keyshortcuts="Control+K /">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                </button>
-                <div class="lang-switch" role="group" aria-label="Language">
-                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
-                </div>
-                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-                    <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-                    <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                 </button>
             </div>
 
@@ -362,10 +355,10 @@
             <nav class="footer-col" aria-label="Hire">
                 <h2>Hire</h2>
                 <a href="../index.html#services">Services</a>
-                <a href="../index.html#work">Projects</a>
-                <a href="../index.html#pricing">Pricing</a>
+                <a href="../work.html">Projects</a>
+                <a href="../pricing.html">Pricing</a>
                 <a href="../index.html#brief">Start a project</a>
-                <a href="../index.html#faq">FAQ</a>
+                <a href="../pricing.html#faq">FAQ</a>
             </nav>
             <nav class="footer-col" aria-label="Learn">
                 <h2>Learn</h2>
@@ -391,7 +384,7 @@
                 <a href="../account/index.html#create">Create account</a>
                 <a href="../track/index.html">Track a project</a>
                 <a href="../pay/index.html">Make a payment</a>
-                <a href="../cv/index.html">About Edison</a>
+                <a href="../about.html">About Edison</a>
             </nav>
             <div class="footer-col footer-social">
                 <h2>Connect</h2>
@@ -404,6 +397,15 @@
         <div class="container footer-bottom">
             <p>&copy; <span id="year">2026</span> Nexus CAD Studio &middot; Edison Ochieng</p>
             <div class="footer-bottom-links">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
+                </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+                    <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
                 <a href="#main">Back to top &uarr;</a>
             </div>
         </div>
@@ -412,8 +414,8 @@
     <a class="fab-wa" href="https://wa.me/254708639473" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
 
     <script defer src="../js/course.js?v=1"></script>
-    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=41" data-sw="../js/i18n-sw.js?v=38" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
-    <script defer src="../js/pages.js?v=20"></script>
+    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=42" data-sw="../js/i18n-sw.js?v=39" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
+    <script defer src="../js/pages.js?v=21"></script>
     <script defer src="../js/account.js?v=6" data-api="https://script.google.com/macros/s/AKfycbzhZ6fb-p7uUTFm7GCl3dvCEaiIM1p___NvuTYyAhejrTvfyUEGOq5fXxVbpROj9ok0/exec"></script>
     <script defer src="../js/analytics.js?v=3" data-code="necuscad"></script>
     <script defer src="../js/search.js?v=2"></script>

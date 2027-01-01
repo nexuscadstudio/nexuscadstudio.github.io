@@ -339,6 +339,9 @@
 
         updateConditionals();
         show(0);
+        // Links from the pricing page: index.html?brief=Graphic%20Design#brief
+        const asked = new URLSearchParams(location.search).get('brief');
+        if (asked) window.BriefForm.preset(asked);
     }
 
     /* ======================================================================
@@ -379,7 +382,7 @@
     function renderReviews() {
         if (!grid) return;
         if (shown.length) {
-            grid.innerHTML = shown.map(reviewCard).join('');
+            grid.innerHTML = shown.slice(0, +grid.dataset.limit || shown.length).map(reviewCard).join('');
         } else {
             grid.innerHTML =
                 '<div class="review-empty" data-reveal>' +
@@ -440,7 +443,7 @@
             if (returnTo) returnTo.focus({ preventScroll: true });
         }
 
-        $('#open-review').addEventListener('click', openReview);
+        if ($('#open-review')) $('#open-review').addEventListener('click', openReview);
         rModal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeReview(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && rModal.classList.contains('is-open')) closeReview(); });
         const rClear = (e) => {

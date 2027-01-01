@@ -4,7 +4,8 @@
      projects/<id>.html   one case-study page per project in js/projects.js
      blog/<slug>.html     one page per article in content/blog/*.html
      blog/index.html      the CAD Tips list
-     index.html           refreshes the "Latest CAD tips" cards on the homepage
+     work.html, pricing.html, resources.html, about.html
+                          content/pages/*.html inside the homepage's own header, footer and popups
      sitemap.xml          every page above
      js/cv-master.js      the master CV for cv-tailor/ (tools/cv-master.js)
 
@@ -24,7 +25,7 @@ const vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://nexuscadstudio.github.io/';
 const WHATSAPP = '254708639473';
-const CSS_V = 'css/style.css?v=54';
+const CSS_V = 'css/style.css?v=55';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const written = {};   // every page built in this run, for the translation list at the end
@@ -234,8 +235,9 @@ ${read('content/cswp-cheat-sheet.html').replace(/^<!--[\s\S]*?-->\s*/, '')}
 }
 
 /* ---------- Shared page chrome ---------- */
-let index = read('index.html');   // the FAQ may be replaced from the Google Sheet below
-const indexOriginal = index;
+const index = read('index.html');
+// Pages that share the homepage's header, footer, popups and scripts. Only their <main> lives in content/pages/.
+const ROOT_PAGES = Object.fromEntries(['work', 'pricing', 'resources', 'about'].map((n) => [n, read('content/pages/' + n + '.html')]));
 const SPRITE = index.match(/<svg width="0" height="0"[\s\S]*?<\/defs>\s*<\/svg>/)[0];
 
 // Pixel size of a site image (JPEG or PNG), so link previews can lay out the card before the image loads
@@ -320,7 +322,9 @@ ${JSON.stringify(jsonld, null, 4).replace(/^/gm, '    ')}
 </head>`;
 }
 
-function header(current) {
+const NAV_GROUP = { library: 'resources', calculators: 'resources', blog: 'resources' };
+function header(page) {
+    const current = NAV_GROUP[page] || page;
     const a = (href, text, key) => `<a href="${href}"${key === current ? ' class="is-current" aria-current="page"' : ''}>${text}</a>`;
     return `<body class="subpage">
 
@@ -338,29 +342,22 @@ function header(current) {
             </a>
 
             <nav class="site-nav" id="site-nav" aria-label="Primary">
-                ${a('../index.html#services', 'Services')}
-                ${a('../index.html#work', 'Work', 'work')}
+                ${a('../work.html', 'Work', 'work')}
+                ${a('../index.html#services', 'Services', 'services')}
                 ${a('../training/index.html', 'Training', 'training')}
-                ${a('../library/index.html', 'Library', 'library')}
-                ${a('../calculators/index.html', 'Free tools', 'calculators')}
-                ${a('../blog/index.html', 'CAD Tips', 'blog')}
-                ${a('../index.html#pricing', 'Pricing')}
+                ${a('../resources.html', 'Resources', 'resources')}
                 <button type="button" class="nav-search" data-search-open><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Search</button>
                 <a href="../index.html#brief" class="btn btn-sun nav-cta">Start a project</a>
+                <div class="lang-switch nav-lang" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
+                </div>
             </nav>
 
             <div class="header-tools">
                 <button type="button" class="search-btn" data-search-open aria-label="Search the site" aria-keyshortcuts="Control+K /">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-                </button>
-                <div class="lang-switch" role="group" aria-label="Language">
-                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
-                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
-                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
-                </div>
-                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
-                    <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-                    <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                 </button>
             </div>
 
@@ -387,10 +384,10 @@ function footer(extraScripts = '') {
             <nav class="footer-col" aria-label="Hire">
                 <h2>Hire</h2>
                 <a href="../index.html#services">Services</a>
-                <a href="../index.html#work">Projects</a>
-                <a href="../index.html#pricing">Pricing</a>
+                <a href="../work.html">Projects</a>
+                <a href="../pricing.html">Pricing</a>
                 <a href="../index.html#brief">Start a project</a>
-                <a href="../index.html#faq">FAQ</a>
+                <a href="../pricing.html#faq">FAQ</a>
             </nav>
             <nav class="footer-col" aria-label="Learn">
                 <h2>Learn</h2>
@@ -416,7 +413,7 @@ function footer(extraScripts = '') {
                 <a href="../account/index.html#create">Create account</a>
                 <a href="../track/index.html">Track a project</a>
                 <a href="../pay/index.html">Make a payment</a>
-                <a href="../cv/index.html">About Edison</a>
+                <a href="../about.html">About Edison</a>
             </nav>
             <div class="footer-col footer-social">
                 <h2>Connect</h2>
@@ -429,6 +426,15 @@ function footer(extraScripts = '') {
         <div class="container footer-bottom">
             <p>&copy; <span id="year">2026</span> Nexus CAD Studio &middot; Edison Ochieng</p>
             <div class="footer-bottom-links">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+                    <button type="button" data-lang="sw" aria-pressed="false">SW</button>
+                </div>
+                <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+                    <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
                 <a href="#main">Back to top &uarr;</a>
             </div>
         </div>
@@ -436,8 +442,8 @@ function footer(extraScripts = '') {
 
     <a class="fab-wa" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${icon('whatsapp')}</a>
 
-${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=41" data-sw="../js/i18n-sw.js?v=38" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
-    <script defer src="../js/pages.js?v=20"></script>
+${extraScripts}    <script defer src="../js/i18n.js?v=6" data-fr="../js/i18n-fr.js?v=42" data-sw="../js/i18n-sw.js?v=39" data-fr-sheet="../js/i18n-sheet-fr.js" data-sw-sheet="../js/i18n-sheet-sw.js"></script>
+    <script defer src="../js/pages.js?v=21"></script>
     <script defer src="../js/account.js?v=6" data-api="${esc(CFG.trackerApi || CFG.reviewsApi || '')}"></script>${CFG.goatcounter ? `\n    <script defer src="../js/analytics.js?v=3" data-code="${esc(CFG.goatcounter)}"></script>` : ''}
     <script defer src="../js/search.js?v=2"></script>
 </body>
@@ -1182,7 +1188,7 @@ ${T.faq.map(([q, a], i) => `                        <details class="faq-item"${i
                         <h3>Seat request sent!</h3>
                         <p>Thank you. I'll get back to you within a day with the schedule and fees.</p>
                         <p class="seat-ref" hidden>Your reference: <strong data-no-i18n data-seat-ref></strong></p>
-${seatDeposit(T)}                        <a class="btn btn-outline" href="../index.html#webinar">Join the free webinar meanwhile</a>
+${seatDeposit(T)}                        <a class="btn btn-outline" href="../resources.html#webinar">Join the free webinar meanwhile</a>
                     </div>
                 </div>
             </div>
@@ -2091,14 +2097,14 @@ function trackPage() {
 ` + footer('    <script defer src="../js/config.js?v=14"></script>\n    <script defer src="../js/currency.js?v=1"></script>\n    <script defer src="../js/tracker-data.js"></script>\n    <script defer src="../js/tracker.js?v=10"></script>\n');
 }
 
-/* ---------- Choose your path: homepage section and /start/ ----------
+/* ---------- Choose your path: the /start/ page ----------
    Three routes through the site: hire me, learn CAD, practise for a SolidWorks exam.
    Links are relative to the site root; prefix is '' on the homepage and '../' on sub-pages. */
 const PATHS = [
     { id: 'hire', letter: 'A', theme: 'blue', icon: 'gear', kicker: 'For clients', title: 'Hire me for CAD & FEA',
         text: '3D models, manufacturing drawings and FEA simulation for your product, machine or fabrication job.',
         cta: ['index.html#brief', 'Send a project brief'],
-        links: [['index.html#services', 'Services'], ['index.html#estimator', 'Instant cost estimate'], ['index.html#pricing', 'Packages & prices'], ['index.html#work', 'Past projects']] },
+        links: [['index.html#services', 'Services'], ['pricing.html#estimator', 'Instant cost estimate'], ['pricing.html', 'Packages & prices'], ['work.html', 'Past projects']] },
     { id: 'train', letter: 'B', theme: 'teal', icon: 'cap', kicker: 'For learners', title: 'Join CAD training',
         text: 'SolidWorks, AutoCAD, Inventor, Fusion 360 and more: one-on-one, in small groups or for teams, online or in Nairobi.',
         cta: ['training/index.html#reserve', 'Reserve a seat'],
@@ -2119,20 +2125,6 @@ ${p.links.map((l) => `                            <li><a href="${prefix}${l[0]}"
                         </ul>
                         <a class="btn btn-sun btn-block" href="${prefix}${p.cta[0]}" data-track="path-${p.id}">${esc(p.cta[1])} ${icon('arrow')}</a>
                     </article>`).join('\n                    ');
-}
-function pathsSection() {
-    return `<section class="section paths" id="paths" aria-labelledby="paths-title">
-            <div class="container">
-                <header class="section-head center">
-                    <p class="kicker">Choose your path</p>
-                    <h2 class="section-title" id="paths-title">Where would you like to <em>start</em>?</h2>
-                    <p class="section-lede">Pick what you need and go straight there.</p>
-                </header>
-                <div class="path-grid">
-                    ${pathCards('')}
-                </div>
-            </div>
-        </section>`;
 }
 function startPage() {
     const url = SITE + 'start/';
@@ -2763,6 +2755,7 @@ function sitemap(projects, posts) {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[
         u('', '1.0', 'monthly'),
+        ...Object.keys(ROOT_PAGES).map((n) => u(n + '.html', '0.8', 'monthly')),
         u('start/', '0.8', 'monthly'),
         u('blog/', '0.8', 'weekly'),
         u('training/', '0.8', 'monthly'),
@@ -2785,6 +2778,58 @@ ${[
     ].join('\n')}
 </urlset>
 `;
+}
+
+/* ---------- Root pages: work, pricing, resources, about ---------- */
+// Which page a homepage-style section (#pricing, #faq, #brief, ...) is on
+const idsIn = (html) => new Set([...html.matchAll(/\sid="([\w-]+)"/g)].map((m) => m[1]));
+const sectionIds = (html) => [...html.matchAll(/<(?:section|h3|div)\b[^>]*\sid="([a-z][\w-]*)"/g)].map((m) => m[1]);
+const indexMain = index.match(/<main[\s\S]*?<\/main>/)[0];
+const SECTION_PAGES = {};
+[['index', indexMain], ...Object.entries(ROOT_PAGES)].forEach(([n, html]) => sectionIds(html).forEach((id) => { if (!SECTION_PAGES[id]) SECTION_PAGES[id] = n + '.html'; }));
+const sectionPage = (id) => SECTION_PAGES[id] || 'index.html';
+
+// Links to sections that are on another page, and a script that forwards old links such as /#pricing
+function linkSections(html) {
+    const here = idsIn(html), elsewhere = Object.fromEntries(Object.entries(SECTION_PAGES).filter(([id]) => !here.has(id)));
+    return html
+        .replace(/(<!-- MOVED:START[^>]*-->)[\s\S]*?(<!-- MOVED:END -->)/, (m, a, z) => a + `
+    <script>
+        window.SECTION_PAGES = ${JSON.stringify(elsewhere)};
+        (function () {
+            var p = window.SECTION_PAGES[location.hash.slice(1)];
+            if (p) location.replace(p + location.search + location.hash);
+        })();
+    </script>
+    ` + z)
+        .replace(/<a\b[^>]*\shref="#([a-z][\w-]*)"[^>]*>/g, (tag, id) => {
+            if (here.has(id)) return tag;
+            const brief = id === 'brief' && (tag.match(/data-brief="([^"]+)"/) || [])[1];
+            return tag.replace('href="#' + id + '"', 'href="' + sectionPage(id) + (brief ? '?brief=' + encodeURIComponent(brief) : '') + (id === 'home' ? '' : '#' + id) + '"');
+        });
+}
+function rootPage(name, posts) {
+    const src = ROOT_PAGES[name], meta = JSON.parse(src.match(/^<!-- (\{.*\}) -->/)[1]);
+    const url = SITE + name + '.html', body = src.replace(/^<!-- .* -->\n/, '')
+        .replace(/(<!-- BLOG-CARDS:START -->)[\s\S]*?(<!-- BLOG-CARDS:END -->)/, (m, a, z) => a + '\n                    ' + homeCards(posts) + '\n                    ' + z);
+    const attr = (html, re, v) => html.replace(re, (m, a, z) => a + esc(v) + z);
+    let html = index
+        .replace(/<main[\s\S]*?<\/main>/, () => '<main id="main">\n' + body + '    </main>')
+        .replace(/\s*<!-- Search engines: [^>]*-->\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')
+        .replace('</head>', () => (meta.faq ? '    ' + faqSchema() + '\n' : '') + '</head>')
+        .split(SITE + '?lang=').join(url + '?lang=')
+        .replace(/((?:rel="canonical"|hreflang="(?:en|x-default)") href=")[^"]*(")/g, (m, a, z) => a + url + z)
+        .replace(/(<a href="(?:\w+\/index|\w+)\.html(?:#\w+)?")(>)/g, (m, a, z) => a === '<a href="' + name + '.html"' ? a + ' data-here' + z : m);
+    html = attr(html, /(<title>)[^<]*(<\/title>)/, meta.title);
+    html = attr(html, /(<meta name="description" content=")[^"]*(")/, meta.description);
+    ['og:title', 'twitter:title'].forEach((k) => { html = attr(html, new RegExp('(="' + k + '" content=")[^"]*(")'), meta.title); });
+    ['og:description', 'twitter:description'].forEach((k) => { html = attr(html, new RegExp('(="' + k + '" content=")[^"]*(")'), meta.description); });
+    html = attr(html, /(="og:url" content=")[^"]*(")/, url);
+    // Mark this page in the main menu only
+    html = html.replace(/<nav class="site-nav"[\s\S]*?<\/nav>/, (nav) => nav.replace(' data-here', ' class="is-current" aria-current="page"')).replace(/ data-here/g, '');
+    // "Back to top" stays on this page; the logo goes to the homepage
+    html = html.replace('<a href="#home">Back to top', '<a href="#main">Back to top').replace('<a href="#home" class="fab-top"', '<a href="#main" class="fab-top"');
+    return linkSections(html);
 }
 
 /* ---------- Site search index (js/search-index.js) ---------- */
@@ -2811,10 +2856,10 @@ function searchIndex(projects, posts) {
     vm.runInNewContext(read('js/packages.js'), ctxP);
     vm.runInNewContext(read('js/sheet-data.js'), ctxP);   // Pricing tab of the Google Sheet
     const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-    const faqs = [...index.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div class="faq-body">([\s\S]*?)<\/div>/g)]
-        .map((m) => ({ k: 'faq', t: strip(m[1]), d: '', u: 'index.html#faq', x: strip(m[2]) }));
+    const faqs = [...ROOT_PAGES.pricing.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div class="faq-body">([\s\S]*?)<\/div>/g)]
+        .map((m) => ({ k: 'faq', t: strip(m[1]), d: '', u: 'pricing.html#faq', x: strip(m[2]) }));
     const items = [
-        ...SECTIONS.map(([t, d, h, x]) => ({ k: 'page', t, d, u: 'index.html' + h, x })),
+        ...SECTIONS.map(([t, d, h, x]) => ({ k: 'page', t, d, u: sectionPage(h.slice(1)) + h, x })),
         ...projects.map((p) => ({ k: 'project', t: p.title, d: p.subtitle || '', u: 'projects/' + p.id + '.html', x: [p.summary, (p.tags || []).join(' '), (p.points || []).join(' '), (p.meta || []).map((m) => m[1]).join(' '), p.category].join(' ') })),
         { k: 'page', t: 'CAD training courses', d: 'AutoCAD, SolidWorks, Inventor and Fusion 360 training. Reserve a seat.', u: 'training/index.html', x: 'training course class lessons learn autocad solidworks inventor fusion cswa tutor teacher student' },
         { k: 'page', t: 'Make a payment', d: 'Pay a deposit, an instalment or your balance by M-Pesa, against your project or training reference.', u: 'pay/index.html', x: 'pay payment mpesa m-pesa deposit balance instalment installment till lipa receipt invoice amount' },
@@ -2837,7 +2882,7 @@ function searchIndex(projects, posts) {
         ...PAID.map((c) => ({ k: 'page', t: c.pub.title + ' (online course)', d: ((c.pub.sales || {}).tagline || c.pub.lede) + ' ' + c.pub.lessons.length + ' lessons, ' + kesText((c.pub.sales || {}).price_kes) + '.',
             u: c.dir + '/index.html', x: 'solidworks course online paid buy masterclass premium configurations configuration design table excel family sizes variants derived configurations display states equations global variables assembly configurations speedpak tabulated drawing bom part numbers cswp ' + c.pub.lessons.map((l) => l.title).join(' ') })),
         ...posts.map((p) => ({ k: 'article', t: p.title, d: p.description, u: 'blog/' + p.slug + '.html', x: (p.tags || []).join(' ') + ' ' + strip(p.body).slice(0, 1200) })),
-        ...ctxP.window.PACKAGES.map((p) => ({ k: 'service', t: p.name, d: p.description, p: p.price ? 'From ' + p.price : '', u: 'index.html#pricing', x: (p.includes || []).join(' ') + ' ' + p.category })),
+        ...ctxP.window.PACKAGES.map((p) => ({ k: 'service', t: p.name, d: p.description, p: p.price ? 'From ' + p.price : '', u: 'pricing.html', x: (p.includes || []).join(' ') + ' ' + p.category })),
         ...faqs
     ];
     return '/* Generated by tools/build-pages.js: do not edit by hand. */\nwindow.SEARCH_INDEX = ' + JSON.stringify(items, null, 1) + ';\n';
@@ -2865,8 +2910,8 @@ function faqItemsHtml(list) {
     const ctx = { window: {} };
     vm.runInNewContext(read('js/sheet-data.js'), ctx);
     const faq = (ctx.window.SITE_FAQ || []).filter((f) => f && f.q && f.a);
-    if (faq.length && index.includes('<!-- FAQ:START -->')) {
-        index = index.replace(/(<!-- FAQ:START -->\n)[\s\S]*?(\s*<!-- FAQ:END -->)/, (m, a, b) => a + faqItemsHtml(faq) + b.replace(/^\n/, ''));
+    if (faq.length && ROOT_PAGES.pricing.includes('<!-- FAQ:START -->')) {
+        ROOT_PAGES.pricing = ROOT_PAGES.pricing.replace(/(<!-- FAQ:START -->\n)[\s\S]*?(\s*<!-- FAQ:END -->)/, (m, a, b) => a + faqItemsHtml(faq) + b.replace(/^\n/, ''));
     }
 }
 
@@ -2919,13 +2964,14 @@ write('cv/index.html', cvPage(loadCV()));
 }
 write('calculators/index.html', calculatorsPage());
 write('request-review/index.html', reviewLinkPage());
+Object.keys(ROOT_PAGES).forEach((n) => write(n + '.html', rootPage(n, posts)));
 write('sitemap.xml', sitemap(projects, posts));
 write('js/search-index.js', searchIndex(projects, posts));
 
-// FAQ structured data for Google, generated from the FAQ section of index.html
+// FAQ structured data for Google, generated from the FAQ section of pricing.html
 function faqSchema() {
     const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,:;])/g, '$1').trim();
-    const qa = [...index.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div class="faq-body">([\s\S]*?)<\/div>/g)];
+    const qa = [...ROOT_PAGES.pricing.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div class="faq-body">([\s\S]*?)<\/div>/g)];
     const data = {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
@@ -2934,19 +2980,13 @@ function faqSchema() {
     return '<script type="application/ld+json">\n    ' + JSON.stringify(data) + '\n    </script>';
 }
 
-const START = '<!-- BLOG-CARDS:START -->', END = '<!-- BLOG-CARDS:END -->';
-const PSTART = '<!-- PATHS:START -->', PEND = '<!-- PATHS:END -->';
 // The exams page is written by hand; only its cheat-sheet card comes from here
 {
     const LS = '<!-- CSWP-SHEET:START -->', LE = '<!-- CSWP-SHEET:END -->', ex = read('exams/index.html');
     if (ex.includes(LS)) { const next = ex.replace(new RegExp(LS + '[\\s\\S]*?' + LE), () => LS + '\n                    ' + leadMagnet('../', true) + '\n                    ' + LE); if (next !== ex) write('exams/index.html', next); }
 }
-const FSTART = '<!-- FAQ-SCHEMA:START -->', FEND = '<!-- FAQ-SCHEMA:END -->';
-let updated = index;
-if (updated.includes(START)) updated = updated.replace(new RegExp(START + '[\\s\\S]*?' + END), START + '\n                    ' + homeCards(posts) + '\n                    ' + END);
-if (updated.includes(PSTART)) updated = updated.replace(new RegExp(PSTART + '[\\s\\S]*?' + PEND), () => PSTART + '\n        ' + pathsSection() + '\n        ' + PEND);
-if (updated.includes(FSTART)) updated = updated.replace(new RegExp(FSTART + '[\\s\\S]*?' + FEND), () => FSTART + '\n    ' + faqSchema() + '\n    ' + FEND);
-if (updated !== indexOriginal) write('index.html', updated);
+const updated = linkSections(index);
+if (updated !== index) write('index.html', updated);
 /* ---------- Text still waiting for a French / Kiswahili translation ----------
    js/i18n-wanted.json lists every piece of text on the built pages (and in the CV and project data,
    which the homepage shows through JavaScript) that the hand-written dictionaries don't cover.
@@ -2989,7 +3029,7 @@ function wantedTranslations() {
    ?v=… they use. VERSION is a fingerprint of those files, so any change to them replaces the old
    cache (pages are always fetched fresh when online, so their own text is not part of it). */
 {
-    const OFFLINE_PAGES = ['index.html', 'offline.html', 'start/index.html', 'account/index.html', 'pay/index.html', 'exams/index.html', 'training/index.html', 'calculators/index.html', 'cv-tailor/index.html'];
+    const OFFLINE_PAGES = ['index.html', 'work.html', 'pricing.html', 'resources.html', 'about.html', 'offline.html', 'start/index.html', 'account/index.html', 'pay/index.html', 'exams/index.html', 'training/index.html', 'calculators/index.html', 'cv-tailor/index.html'];
     const DATA = /\/(tracker-data|projects|sheet-works|sheet-data|reviews|certificates|packages|config|i18n-sheet-fr|i18n-sheet-sw|search-index|cv-master)\.js$/;
     const list = ['./'], files = [];
     const addFile = (rel) => { const clean = rel.split('#')[0]; if (!list.includes(clean) && fs.existsSync(path.join(ROOT, clean.split('?')[0]))) { list.push(clean); files.push(clean.split('?')[0]); } };
